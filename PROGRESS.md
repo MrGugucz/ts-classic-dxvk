@@ -1,0 +1,48 @@
+# Přehled postupu
+
+Stav k 22. 12. 2026.
+
+`[x]` hotovo a ověřené, `[~]` rozdělané nebo ve hře neověřené, `[ ]` čeká, ~~přeškrtnuté~~ zamítnuto.
+
+## Právě teď: vlastní DXVK
+
+- [x] Záloha dosavadních DX9 efektů, ve hře jsou zase originální shadery
+- [~] Sestavit DXVK 3.1.1 beze změn. Sestavené, v noční i denní zkušební scéně mimo hru je obraz na pixel stejný. Chybí zkouška ve hře.
+- [ ] Změřit vytížení grafiky s naším DX9 AO a bez něj. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
+- [ ] Zachytit kreslení: modely, polohy, textury, shadery
+- [ ] Zkušební stínová mapa ze zachycených modelů, porovnat s herní
+- [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
+- [ ] Vlastní měkké stíny, herní stíny na minimu
+- [ ] AO v plném rozlišení, skládané z více snímků
+- [ ] Mlha osvětlená lampami
+- [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran
+- [ ] Balíček a zkouška na jiném počítači
+
+## Výkon procesoru (`rwzrychleni`)
+
+- [x] Profil hry: brzdí ji jedno jádro procesoru
+- [x] Rychlejší volání `Call` ze skriptů vozidel: 35–36 → 36–40 FPS
+- [x] Materiály bez zbytečného ukládání stavu grafiky: 41–42 → 47–48 FPS
+- [x] Levnější záblesky světel (Headlight Flares): 39 → 41 FPS
+- [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
+- [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
+- [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
+- [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.
+- [ ] Víc jader pro procházení scenérie
+- [ ] Ověřit na jiné verzi hry a jiném počítači
+
+FPS jsou z různých míst a nastavení, takže se nedají sčítat ani porovnávat mezi řádky.
+
+## DX9 efekty (odložené)
+
+Nahradí je DXVK. Co se povedlo a co ne, slouží jako zadání pro nové efekty.
+
+- [x] Barvy a bloom bez ztráty sytosti
+- [x] Lampy a reflektory bez skákání jasu
+- [x] Světlo v mlze podle počasí a denní doby
+- [x] Měkčí stíny slunce
+- [~] AO: při některých pohledech problikává a v menším rozlišení vypadá špatně
+- [~] Spojené světlo lamp: občas zhasne
+- [ ] Pruhované stíny v mlze
+- [ ] Malá světla v dálce zhasínají
+- [ ] Plynulé přepínání LOD

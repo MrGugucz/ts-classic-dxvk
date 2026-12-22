@@ -106,8 +106,8 @@ Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla
 
 Všechno jde vypnout v `rw_stiny.ini`. Zatím vyzkoušené jen na přehraných snímcích, ve hře ne.
 
-- **Stromy v dálce.** Hra má v nejvzdálenější vrstvě (dál než asi 170 m) jen terén. My tam kreslíme i stromy a stavby.
-- **Zeleň otočená ke kameře.** Materiály `TrainUprightViewFacingFlora` a `TrainViewFacingFlora` ve hře stín nevrhají. Do stínové mapy je otáčíme ke slunci kolem svislé osy a odsouváme o půl šířky, aby si samy nedělaly ostrou hranici.
+- **Stromy v dálce.** Hra má v nejvzdálenější vrstvě (dál než asi 170 m) jen terén. My tam kreslíme i stromy a stavby, do 450 m od kamery (`dosah`).
+- **Zeleň otočená ke kameře.** Materiály `TrainUprightViewFacingFlora` a `TrainViewFacingFlora` ve hře stín nevrhají. Do stínové mapy je otáčíme ke slunci kolem svislé osy. Strom, který je vidět, ale leží v jiné rovině, takže by si sám zastínil půlku koruny. Proto pixel shader zapisuje hloubku až té viditelné roviny, nejdál však kousek nad zemí. Odsunout celý strom nestačí: spodek i s kmenem zmizí pod zemí a stín má rovný úřez.
 - **Trolejové dráty.**
 - **Dvakrát jemnější mapa** (10240 × 2048) s polovičním posunem hloubky. Keříky proti slunci mají ve stínu 47–57 % plochy, s herní mapou 20–33 %.
 

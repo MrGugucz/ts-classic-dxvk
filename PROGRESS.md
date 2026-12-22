@@ -20,7 +20,7 @@ Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly 
 - [ ] Těžší případ: nízké slunce a vysoký předmět celý za kamerou
 - [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, v hustém lese v 1,37 %. První zkouška ve hře v Chebu přidala asi 4 FPS. Chybějící stíny řídkých stromů a bran nad kolejemi jsou opravené, ve hře zatím neověřené. Zbývá jedoucí vlak a kabina
 - [ ] Stíny navíc proti hře: stromy v dálce, zeleň otočená ke kameře, trolejové dráty, dvakrát jemnější mapa. Hotové na přehraných snímcích, zbývá ověřit ve hře a na jiné trati
-- [ ] Hra při našich stínech nepřipravuje svoje: vyzkoušeno za běhu, zbývá změřit zisk
+- [x] Hra při našich stínech nepřipravuje svoje: asi o 5 ms kratší snímek. Vlastní stíny jsou teď stejně rychlé jako herní
 - [ ] Vlastní stíny i pro nižší nastavení stínů (jiný počet vrstev)
 - [ ] Delší stíny kolejnic: ověřit s jemnější mapou
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr

@@ -119,7 +119,7 @@ Zahodit herní kreslení ve stínovém průchodu nestačí. Hra předtím stejn�
 
 Se scenérií zmizí i postavy, proto je kreslíme sami: matice kostí z hlavního průchodu vedou rovnou do světa.
 
-Přesný zisk FPS zatím neznáme, první měření moc kolísalo.
+Měřeno ve hře střídáním po 120 snímcích: snímek je asi o 5 ms kratší (zhruba 23,5 → 26,2 FPS na náročném místě). Vlastní stíny jsou tím stejně rychlé jako herní (27,0 a 26,6 FPS), i když mají dvakrát jemnější mapu a stínují víc věcí.
 
 #### Jiné mapy
 

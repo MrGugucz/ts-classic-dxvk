@@ -91,6 +91,16 @@ Ze zachyceného snímku jsme mimo hru spočítali dvě verze stínů: ze všech 
 
 Omezení: výpočet vynechává postavy. První tři pohledy jsou spočítané ještě bez průhlednosti. Nízké slunce s vysokým předmětem celým za kamerou zatím vyzkoušené není.
 
+### Na grafice v DXVK
+
+Naše mapa se kreslí do herní textury těsně před průchodem slunce. Zatím je vyzkoušená jen na snímcích přehraných mimo hru.
+
+- **Matice** jsou v konstantách `gData` herního shaderu slunce: od registru 4 po dvanácti projekce vrstev, od registru 107 převod z pohledu do světla.
+- **Paměť:** modely se ukládají s polohou ve světě. Když má být předmět v záběru a hra ho nenakreslí, zapomene se.
+- **Výsledek:** 1 312 kreslení místo 3 155, asi 0,6 ms procesoru na snímek. Obraz se liší v 0,04–0,32 % pixelů.
+- **Co hra do stínů nedává:** trávu a stromky natočené ke kameře, dráty a pražce.
+- **Kolejnice** stín vrhají, ale hra posouvá hloubku po vrstvách asi o 4, 9, 21 a 64 cm. Kolejnice je vysoká 17 cm, takže od třetí vrstvy její stín zmizí.
+
 Co bude těžké:
 
 - **Objekty mimo záběr.** Hra je nekreslí, ale jejich stín do záběru padat může.

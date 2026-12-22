@@ -14,7 +14,8 @@ Stav k 22. 12. 2026.
 - [x] Zkušební stínová mapa ze zachycených modelů, počítaná mimo hru: ve čtyřech pohledech chybí nejvýš 0,06 % stínů
 - [x] Průhledné textury ve stínech: listí a zábradlí
 - [ ] Těžší případ: nízké slunce a vysoký předmět celý za kamerou
-- [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice
+- [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, ve hře zatím nezkoušeno
+- [ ] Delší stíny kolejnic: jemnější mapa a menší posun hloubky
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
 - [ ] Vlastní měkké stíny, herní stíny na minimu
 - [ ] AO v plném rozlišení, skládané z více snímků

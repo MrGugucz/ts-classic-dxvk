@@ -40,7 +40,16 @@ Klíč je vlastník záblesku. Zásah platí jen tehdy, když se nezměnil zač�
 
 ## `Begin` bez ukládání stavu
 
-Jediné volání na `0x776330` dostane `D3DXFX_DONOTSAVESTATE`. Ostatní volání, tedy obloha, menu a post efekty, zůstávají. V noční scéně se obraz lišil jen počítadlem FPS, hodinami a chodci. Den, déšť a další tratě ještě systematicky ověřené nejsou.
+Jediné volání na `0x776330` dostane `D3DXFX_DONOTSAVESTATE`. Ostatní volání, třeba menu a post efekty, zůstávají. V noční scéně se obraz lišil jen počítadlem FPS, hodinami a chodci. Déšť a další tratě ještě systematicky ověřené nejsou.
+
+### Chyba: slunce jako bílý čtverec
+
+Ve dne se ukázalo, že tudy jde i obloha.
+
+- **Příčina:** hned po obloze hra kreslí dvě kartičky slunce bez vlastních shaderů a spoléhá na to, že je D3DX po obloze vypnul. Bez ukládání na nich zůstal pixel shader oblohy. Ten vrátí barvu vrcholu, tedy neprůhlednou bílou.
+- **Důkaz:** zachycený snímek s volbou 0, 1 a 2. Jen s 0 mají kartičky pixel shader vypnutý. Jiné kreslení se zbylým shaderem v těch snímcích není.
+- **Oprava:** efekt s parametrem `sunGlare` se pozná při `Begin`. Knihovna před ním vypne shadery a stav nechá uložit, takže ho `End` vrátí vypnutý. Samotné uložení nestačí, protože před oblohou je nastavený zbytek po předchozím materiálu.
+- **Cena:** asi 3 ns na materiál. Mimo hru vyzkoušeno se skutečným D3DX, naším DXVK i `d3d9.dll` z Windows. Ve hře oprava zatím nezkoušená.
 
 ## Jak se kód zapojuje
 

@@ -14,7 +14,7 @@ Stav k 22. 12. 2026.
 - [x] Zkušební stínová mapa ze zachycených modelů, počítaná mimo hru: ve čtyřech pohledech chybí nejvýš 0,06 % stínů
 - [x] Průhledné textury ve stínech: listí a zábradlí
 - [ ] Těžší případ: nízké slunce a vysoký předmět celý za kamerou
-- [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, ve hře zatím nezkoušeno
+- [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, první zkouška ve hře v Chebu přidala asi 4 FPS. Zbývá jedoucí vlak a kabina
 - [ ] Delší stíny kolejnic: jemnější mapa a menší posun hloubky
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
 - [ ] Vlastní měkké stíny, herní stíny na minimu
@@ -32,6 +32,7 @@ Stav k 22. 12. 2026.
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
+- [ ] **Rozdělané:** `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno, čeká na ověření ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.
 - [ ] Víc jader pro procházení scenérie
 - [ ] Ověřit na jiné verzi hry a jiném počítači

@@ -93,7 +93,7 @@ Omezení: výpočet vynechává postavy. První tři pohledy jsou spočítané j
 
 ### Na grafice v DXVK
 
-Naše mapa se kreslí do herní textury těsně před průchodem slunce. Zatím je vyzkoušená jen na snímcích přehraných mimo hru.
+Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla níž jsou ze snímků přehraných mimo hru. První zkouška ve hře (Cheb, den) přidala asi 4 FPS, jedoucí vlak a kabina ještě vyzkoušené nejsou.
 
 - **Matice** jsou v konstantách `gData` herního shaderu slunce: od registru 4 po dvanácti projekce vrstev, od registru 107 převod z pohledu do světla.
 - **Paměť:** modely se ukládají s polohou ve světě. Když má být předmět v záběru a hra ho nenakreslí, zapomene se.

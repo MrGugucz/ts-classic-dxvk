@@ -10,8 +10,10 @@ Stav k 22. 12. 2026.
 - [x] Sestavit DXVK 3.1.1 beze změn. Mimo hru je obraz na pixel stejný, ve hře vypadá jako originál.
 - [x] Výchozí měření s originálními shadery: 40–43 FPS, grafika v průměru na 44 %
 - [ ] Totéž s naším DX9 AO. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
-- [ ] **Rozdělané:** Zachytit kreslení: modely, polohy, textury, shadery. Mimo hru zápis přesně sedí, chybí snímek ze hry.
-- [ ] Zkušební stínová mapa ze zachycených modelů, porovnat s herní
+- [x] Zachytit kreslení: modely, polohy, textury, shadery. Jeden snímek má asi 11 000 kreslení.
+- [x] Zkušební stínová mapa ze zachycených modelů: od herní se liší v 0,13 % osvětlených pixelů (jeden pohled, počítáno mimo hru)
+- [ ] Totéž se sluncem za zády, kdy stín vrhají předměty mimo záběr
+- [ ] Stínová mapa přímo v DXVK na grafice
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
 - [ ] Vlastní měkké stíny, herní stíny na minimu
 - [ ] AO v plném rozlišení, skládané z více snímků

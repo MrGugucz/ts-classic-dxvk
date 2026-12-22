@@ -29,6 +29,17 @@ x86_64-w64-mingw32-strip -o d3d9.dll build/src/d3d9/d3d9.dll
 
 Výsledek závisí jen na systémových knihovnách. Ve zkušební scéně kreslí v noci i ve dne na pixel stejně jako předchozí sestavení. Ve hře běží a obraz vypadá stejně jako bez úprav.
 
+## Zachycení snímku
+
+Naše verze umí na povel zapsat celý snímek: každé kreslení se stavem, konstantami shaderů, texturami a použitou geometrií. Bez složky `rw_zachyt` vedle hry je vypnuté.
+
+Co se z toho dá poznat:
+
+- **Stínová mapa:** cíl R32F 5120 × 1024, vrstva podle výřezu.
+- **Scéna:** kreslení do čtyř cílů najednou.
+- **Kamera:** bajtkód shaderů obsahuje jména konstant, takže se dají najít `View`, `ViewProj` i `WorldView`. Poloha modelu ve světě je `inv(View) · WorldView`.
+- **Slunce:** stejný model je ve scéně i ve stínové mapě. Z obou poloh vyjde matice vrstvy.
+
 ## Kde se napojit
 
 Vše v `src/d3d9/d3d9_device.cpp`, řádky platí pro `v3.1.1`:

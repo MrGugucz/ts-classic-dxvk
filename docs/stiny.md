@@ -36,6 +36,20 @@ Nejvyšší kvalita má 5 vrstev:
 
 Nejdražší je čtvrtá vrstva, hrubým odhadem až 16 z 26,5 %. Je to horní mez: vzorky jsou po 1 ms a sousední vrstvy se v nich slévají.
 
+### Co ukázal zachycený snímek
+
+Nádraží ve dne, stíny na maximu, stojící kamera. Mapa je jedna textura 5120 × 1024 ve formátu R32F, vrstvy leží vedle sebe.
+
+| Vrstva | Šířka záběru | Kreslení | Trojúhelníků |
+|---|---|---|---|
+| 1 | 22,5 m | 183 | 507 tisíc |
+| 2 | 45 m | 379 | 720 tisíc |
+| 3 | 112 m | 763 | 929 tisíc |
+| 4 | 337 m | **2 946** | 1 643 tisíc |
+| 5 | 1 349 m | 48 | 38 tisíc |
+
+Skutečný dosah od středu je tedy 0,9násobek hodnot v předchozí tabulce. Čtvrtá vrstva má 68 % všech stínových kreslení, což potvrzuje odhad z profilu. Stíny celkem stojí 4 319 kreslení, samotná scéna 5 889.
+
 ## Zbytečná práce
 
 - `cShadowMapManager::v6` (`0x9632d0`) pozná objekt, který už celý pokryla menší vrstva. U scenérie se ale ptá až `cHcSGBoundingSphere::v1`, tedy po většině přípravy.
@@ -57,6 +71,12 @@ DXVK vidí každé vykreslení: geometrii, matice v konstantách shaderu i textu
 2. pamatovat si nehybné objekty mezi snímky;
 3. vykreslit z nich vlastní stínovou mapu mimo hlavní vlákno hry;
 4. použít ji místo herní, která zůstane na minimu.
+
+### První zkouška
+
+Ze zachyceného snímku jsme mimo hru spočítali dvě verze stínů: ze všech kreslení do herní mapy a **jen z modelů, které hra kreslí do obrazu**. Ve 1280 × 720 se lišily v 0,13 % osvětlených pixelů, stín chyběl v 0,10 %.
+
+Omezení: je to jeden pohled, kde většina předmětů vrhajících stín byla v záběru. Výpočet nezná průhlednost textur a vynechává postavy.
 
 Co bude těžké:
 

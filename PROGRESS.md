@@ -27,6 +27,7 @@ Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly 
 - [ ] Delší stíny kolejnic: ověřit s jemnější mapou
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
 - [ ] Vzdálená krajina: blízko kreslí dál hra, dál (zkusmo od 400 m) my, hromadně a s vlastními LOD
+  - Změřeno: bez scenérie za 430 m je snímek o 3,3 ms kratší (57 → 71 FPS), za 910 m o 1,8 ms. Je to horní mez, naše kreslení z ní část spotřebuje. Chybí měření na pomalém místě
   - [x] Polohy scenérie z tratě mimo hru: trať Ústí nad Labem – Cheb, 121 297 objektů za 18 s. 99,9 % zeleně stojí do 2,5 km od kolejí.
   - [ ] Najít v kódu hry, kde se rozhoduje o viditelnosti a LOD, a přeskočit tam vzdálené věci. Posuvník dohledu nechat nahoře, jinak se zhorší i LOD zblízka.
   - [ ] Zkouška jen se vzdálenými stromy: stejné světlo, mlha a noc, plynulý přechod, změřit FPS

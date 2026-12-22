@@ -102,6 +102,31 @@ Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla
 - **Listí číst jen z největší úrovně textury.** Ve zmenšených úrovních řídkému listí klesne alfa pod mez 0,5 (u jedné textury z 12 % plných bodů na 0,8 % ve čtvrté úrovni) a strom z mapy zmizí. Hra má `MIPFILTER` vypnutý. V lese to dělalo rozdíl 6,36 % pixelů proti 1,37 %.
 - **Kolejnice** stín vrhají, ale hra posouvá hloubku po vrstvách asi o 4, 9, 21 a 64 cm. Kolejnice je vysoká 17 cm, takže od třetí vrstvy její stín zmizí.
 
+#### Co přidáváme navíc
+
+Všechno jde vypnout v `rw_stiny.ini`. Zatím vyzkoušené jen na přehraných snímcích, ve hře ne.
+
+- **Stromy v dálce.** Hra má v nejvzdálenější vrstvě (dál než asi 170 m) jen terén. My tam kreslíme i stromy a stavby.
+- **Zeleň otočená ke kameře.** Materiály `TrainUprightViewFacingFlora` a `TrainViewFacingFlora` ve hře stín nevrhají. Do stínové mapy je otáčíme ke slunci kolem svislé osy a odsouváme o půl šířky, aby si samy nedělaly ostrou hranici.
+- **Trolejové dráty.**
+- **Dvakrát jemnější mapa** (10240 × 2048) s polovičním posunem hloubky. Keříky proti slunci mají ve stínu 47–57 % plochy, s herní mapou 20–33 %.
+
+Jemnější mapa se hernímu shaderu podstrčí jen na jedno kreslení. Nestačí změnit `gData.nativeTexelSize`: D3DX si z ní předpočítá převrácenou a poloviční hodnotu do registrů, které v tabulce konstant nemají jméno. Když se vynechají, stíny z obrazu úplně zmizí.
+
+#### Jiné mapy
+
+Modul nerozhoduje podle mapy ani názvu objektu, ale podle shaderu a stavů kreslení. Ve vzorku zeleně z nainstalovaných tratí převažují tyto materiály:
+
+| Materiál | Nálezů | Stín ve hře | Stín u nás |
+|---|---|---|---|
+| `TrainUprightViewFacingFlora` | 5 537 | ne | ano |
+| `TrainBasicObjectDiffuse` | 2 019 | ano | ano |
+| `TrainFlora` | 1 617 | ano | ano |
+| `TrainViewFacingFlora` | 1 476 | ne | ano |
+| `TrainLightMapWithDiffuse` | 685 | neověřeno | neověřeno |
+
+Omezení: počítá se s pěti vrstvami stínů, tedy s nastavením na maximum.
+
 Co bude těžké:
 
 - **Objekty mimo záběr.** Hra je nekreslí, ale jejich stín do záběru padat může.

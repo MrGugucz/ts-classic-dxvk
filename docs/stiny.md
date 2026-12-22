@@ -97,8 +97,9 @@ Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla
 
 - **Matice** jsou v konstantách `gData` herního shaderu slunce: od registru 4 po dvanácti projekce vrstev, od registru 107 převod z pohledu do světla.
 - **Paměť:** modely se ukládají s polohou ve světě. Když má být předmět v záběru a hra ho nenakreslí, zapomene se.
-- **Výsledek:** 1 312 kreslení místo 3 155, asi 0,6 ms procesoru na snímek. Obraz se liší v 0,04–0,32 % pixelů.
-- **Co hra do stínů nedává:** trávu a stromky natočené ke kameře, dráty a pražce.
+- **Výsledek:** 1 312 kreslení místo 3 155, asi 0,6 ms procesoru na snímek. Obraz se liší v 0,04–0,32 % pixelů, v hustém lese v 1,37 %. Tam je to šum v listí: hra do stínů kreslí jiný stupeň detailu stromu než do obrazu.
+- **Co hra do stínů nedává:** trávu a stromky natočené ke kameře, dráty a pražce. Brány nad kolejemi se od drátů poznají podle alfa testu, obojí se kreslí bez ořezu odvrácených stran.
+- **Listí číst jen z největší úrovně textury.** Ve zmenšených úrovních řídkému listí klesne alfa pod mez 0,5 (u jedné textury z 12 % plných bodů na 0,8 % ve čtvrté úrovni) a strom z mapy zmizí. Hra má `MIPFILTER` vypnutý. V lese to dělalo rozdíl 6,36 % pixelů proti 1,37 %.
 - **Kolejnice** stín vrhají, ale hra posouvá hloubku po vrstvách asi o 4, 9, 21 a 64 cm. Kolejnice je vysoká 17 cm, takže od třetí vrstvy její stín zmizí.
 
 Co bude těžké:

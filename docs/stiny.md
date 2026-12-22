@@ -113,6 +113,14 @@ Všechno jde vypnout v `rw_stiny.ini`. Zatím vyzkoušené jen na přehraných s
 
 Jemnější mapa se hernímu shaderu podstrčí jen na jedno kreslení. Nestačí změnit `gData.nativeTexelSize`: D3DX si z ní předpočítá převrácenou a poloviční hodnotu do registrů, které v tabulce konstant nemají jméno. Když se vynechají, stíny z obrazu úplně zmizí.
 
+#### Hra si svoje stíny připravovala dál
+
+Zahodit herní kreslení ve stínovém průchodu nestačí. Hra předtím stejně projde scenérii a koleje pro všech pět vrstev, na náročném místě kvůli tomu poslala 4 100 kreslení na snímek úplně zbytečně. Správce stínů se ale u každé vrstvy ptá bitové masky, co do ní patří (1 scenérie, 2 terén, 4 koleje). Modul za běhu v paměti vynuluje bit scenérie a kolejí v těch dvou testech, soubory hry nemění. Když bajty v okolí nesedí, nedělá nic. Po přepnutí na herní stíny vše vrátí. Zbylo 69 kreslení (terén).
+
+Se scenérií zmizí i postavy, proto je kreslíme sami: matice kostí z hlavního průchodu vedou rovnou do světa.
+
+Přesný zisk FPS zatím neznáme, první měření moc kolísalo.
+
 #### Jiné mapy
 
 Modul nerozhoduje podle mapy ani názvu objektu, ale podle shaderu a stavů kreslení. Ve vzorku zeleně z nainstalovaných tratí převažují tyto materiály:

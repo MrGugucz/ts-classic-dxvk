@@ -22,7 +22,7 @@ Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly 
 - [ ] Stíny navíc proti hře: stromy v dálce, zeleň otočená ke kameře, trolejové dráty, dvakrát jemnější mapa. Hotové na přehraných snímcích, zbývá ověřit ve hře a na jiné trati
 - [x] Hra při našich stínech nepřipravuje svoje: asi o 5 ms kratší snímek. Vlastní stíny jsou teď stejně rychlé jako herní
 - [x] Tma v tunelech: díly kolejí stíní z obou stran, vlaky a terén podle herního seznamu
-- [ ] Problikávání světla v kabině a kolísání FPS za jízdy: opravy nasazené, čeká na ověření
+- [x] Problikávání světla v kabině a kolísání FPS za jízdy: opravy nasazené, ve hře bez potíží (časy snímků za jízdy neměřené)
 - [ ] Vlastní stíny i pro nižší nastavení stínů (jiný počet vrstev)
 - [ ] Delší stíny kolejnic: ověřit s jemnější mapou
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr

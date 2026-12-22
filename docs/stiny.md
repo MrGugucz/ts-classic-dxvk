@@ -139,7 +139,7 @@ Další změny ze stejného rozboru:
 - **Kamera**, když v záběru není terén ani dost známých předmětů: otočení je v konstantě `WorldViewInverse` shaderu slunce, poloha se odhadne z `CameraPos` minulého snímku.
 - **Odraz ve vodě** se kreslí jako druhá zrcadlová scéna do menšího cíle (1024×576) a do stínů se nepočítá.
 
-Tunel je ověřený i ve hře. Zbývá vyzkoušet přiblížený pohled v kabině a plynulost za jízdy.
+Ověřeno i ve hře. Časy snímků za jízdy zatím změřené nejsou.
 
 #### Jiné mapy
 

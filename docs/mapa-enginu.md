@@ -27,6 +27,27 @@ snímek
 
 Podíly času jsou v [vykon.md](vykon.md).
 
+| RVA | Co to je |
+|---|---|
+| `0x5e97d0` | `cSchedulerModule::v24`, aktualizace |
+| `0x5eae40` | `cSchedulerModule::v27`, kreslení; záblesky volá smyčka kolem `0x5eb1bd` |
+| `0x95cdf0` | `cLightManager::v40`, slunce a lampy |
+| `0x9411d0` | `cNetworkRenderer::Network::v10`, koleje |
+| `0xa135c0` | průchod díly kolejí; seznam projde i u částí mimo záběr (`0xa13d63`, `0xa13d90`) |
+| `0xd03760` | `cScriptManager::v4`, skripty |
+| `0x9c76f0` | `cHeadLightFlareComponent::v1`, záblesky |
+
+## Čas a počítadlo snímků
+
+| Kde | Co to je |
+|---|---|
+| `0x17007f8` | ukazatel na `cTimeOfDay` (tabulka metod na `0x121e2c8`), dokud není načtená jízda, je nulový |
+| `cTimeOfDay` `+0x18` | herní čas, `double`, sekundy od půlnoci |
+| `0x60f860` | `cTimeOfDay::v15`, nastavení času: převede `float` na `double` a uloží ho na `+0x18`, nic dalšího nedělá |
+| `0x17034cc` | počítadlo snímků, 32 bitů |
+
+Zápis času se projeví hned: hodiny, slunce i osvětlení. Časy v jízdním řádu se nepřepočítají. Adresa se našla podle kódu, který posílá hodnoty 406–408 (hodiny, minuty, sekundy) do `RailDriver64.dll` (`0xd988d8`). Před zápisem je dobré ověřit tabulku metod a uložit jízdu.
+
 ## Kreslení scenérie
 
 | RVA | Co to je |
@@ -34,12 +55,17 @@ Podíly času jsou v [vykon.md](vykon.md).
 | `0x937cb0` | `cSceneryManager::v32`, zapne řadicí frontu a spustí průchod |
 | `0xa06640` | průchod pásem scenérie |
 | `0xa061e0` | blízký pás, volaný vždy z `0xa067bd` |
+| `0xa063e0` | jeden kruh buněk, pro každou volá `0xa061e0` |
+| `0xa06354` | uvnitř `0xa061e0`, volání ořezu záběrem; výsledek 2 = buňka mimo záběr |
+| `0xa06879`, `0xa068b3` | výpočet počtu kruhů; přepsáním se dá omezit dohled scenérie bez vlivu na LOD zblízka |
 | `0xa049b0` | průchod spojovým seznamem objektů, pro každý zavolá `cSceneryRender::v3` |
 | `0x76e177` | uvnitř `cHcSGBoundingSphere::v1`, ořez |
 | `0x76ee50` | uvnitř `cHcSGNodeMaterial::v1`, rozhodnutí fronta / přímé kreslení |
 | `0x75b780` | nastavení materiálu (správa, materiál, průchod, …) |
 | `0x78c3c0` | vložení do řadicí fronty |
 | `0x78c5e0` | vykreslení fronty |
+
+Scenérie je v mřížce 64 × 64 buněk po 96 m kolem kamery (`cSceneryManager` `+0x98`). Hra projde buňku kamery a pak kruhy 1 až 31.
 
 Každý objekt projde celý strom při každém průchodu, tedy i pro každou vrstvu stínů:
 
@@ -93,6 +119,8 @@ Hra používá Lua 5.0. Podle textů v knihovně hledá skript nejdřív jako `j
 ## Záblesky světel
 
 `cHeadLightFlareComponent::v1` se na `0x9c781c` každý snímek ptá vlastníka, jestli má reflektor (identifikátor rozhraní na `0x17b2808`). Když nemá, skončí. Samotný dotaz tvořil 8,4 z 10,7 % času, který záblesky braly.
+
+Potom se na `0x9c787e` zeptá reflektoru, jestli svítí (`vtable+0xa0`). Když ne, skončí bez jakékoli změny. Vzdálenost od kamery porovnává až na `0x9c7a86`. Funkce je v tabulce metod na `0x1275bc8`.
 
 ## Post efekty
 

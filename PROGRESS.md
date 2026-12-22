@@ -2,12 +2,12 @@
 
 Stav k 22. 12. 2026.
 
-`[x]` hotovo a ověřené, `[~]` rozdělané nebo ve hře neověřené, `[ ]` čeká, ~~přeškrtnuté~~ zamítnuto.
+`[x]` hotovo a ověřené, `[ ]` čeká nebo je rozdělané, ~~přeškrtnuté~~ zamítnuto.
 
 ## Právě teď: vlastní DXVK
 
 - [x] Záloha dosavadních DX9 efektů, ve hře jsou zase originální shadery
-- [~] Sestavit DXVK 3.1.1 beze změn. Sestavené, v noční i denní zkušební scéně mimo hru je obraz na pixel stejný. Chybí zkouška ve hře.
+- [ ] **Rozdělané:** Sestavit DXVK 3.1.1 beze změn. Sestavené, v noční i denní zkušební scéně mimo hru je obraz na pixel stejný. Chybí zkouška ve hře.
 - [ ] Změřit vytížení grafiky s naším DX9 AO a bez něj. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
 - [ ] Zachytit kreslení: modely, polohy, textury, shadery
 - [ ] Zkušební stínová mapa ze zachycených modelů, porovnat s herní
@@ -41,8 +41,8 @@ Nahradí je DXVK. Co se povedlo a co ne, slouží jako zadání pro nové efekty
 - [x] Lampy a reflektory bez skákání jasu
 - [x] Světlo v mlze podle počasí a denní doby
 - [x] Měkčí stíny slunce
-- [~] AO: při některých pohledech problikává a v menším rozlišení vypadá špatně
-- [~] Spojené světlo lamp: občas zhasne
+- [ ] **Rozdělané:** AO: při některých pohledech problikává a v menším rozlišení vypadá špatně
+- [ ] **Rozdělané:** Spojené světlo lamp: občas zhasne
 - [ ] Pruhované stíny v mlze
 - [ ] Malá světla v dálce zhasínají
 - [ ] Plynulé přepínání LOD

@@ -74,9 +74,18 @@ DXVK vidí každé vykreslení: geometrii, matice v konstantách shaderu i textu
 
 ### První zkouška
 
-Ze zachyceného snímku jsme mimo hru spočítali dvě verze stínů: ze všech kreslení do herní mapy a **jen z modelů, které hra kreslí do obrazu**. Ve 1280 × 720 se lišily v 0,13 % osvětlených pixelů, stín chyběl v 0,10 %.
+Ze zachyceného snímku jsme mimo hru spočítali dvě verze stínů: ze všech kreslení do herní mapy a **jen z modelů, které hra kreslí do obrazu**. Podíly jsou z osvětlených pixelů při 1280 × 720:
 
-Omezení: je to jeden pohled, kde většina předmětů vrhajících stín byla v záběru. Výpočet nezná průhlednost textur a vynechává postavy.
+| Pohled | Stín chybí | Stín navíc |
+|---|---|---|
+| podél kolejí | 0,04 % | 0,28 % |
+| kamera otočená, slunce za zády | 0,02 % | 0,26 % |
+| totéž s modely zapamatovanými z prvního pohledu | 0,00 % | 0,26 % |
+
+- **Nestačí brát jen hlavní průchod scény.** Brány a stožáry trakčního vedení hra kreslí až po mlze. Bez nich zmizel celý stín brány přes koleje.
+- Stín navíc dělají hlavně trolejové dráty. Hra je do stínové mapy nekreslí.
+
+Omezení: výpočet nezná průhlednost textur a vynechává postavy. Nízké slunce s vysokým předmětem celým za kamerou zatím vyzkoušené není.
 
 Co bude těžké:
 

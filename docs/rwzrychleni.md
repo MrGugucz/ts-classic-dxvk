@@ -44,7 +44,7 @@ Hra se ptá na záblesky všech vozidel na trati, ne jen těch v okolí. Na dlou
 | 12 345 | 2,2–3,2 ms | 2,45 ms | 0,27 ms |
 | 30 000 | 8,5–9,0 ms | 12,2 ms | 1,35 ms |
 
-Ve hře zatím neověřeno.
+Ve hře na stejném místě: znovu hledáno 0 %, světla 5,4 → 3,85 ms na snímek. Celkem 29,6 → 34,8 FPS, ale část rozdílu dělají skripty a nové spuštění hry.
 
 **Známé omezení:** zapnutí reflektoru u existující součásti se na seznamu nepozná, projeví se až při další kontrole.
 

@@ -49,7 +49,7 @@ Ve dne se ukázalo, že tudy jde i obloha.
 - **Příčina:** hned po obloze hra kreslí dvě kartičky slunce bez vlastních shaderů a spoléhá na to, že je D3DX po obloze vypnul. Bez ukládání na nich zůstal pixel shader oblohy. Ten vrátí barvu vrcholu, tedy neprůhlednou bílou.
 - **Důkaz:** zachycený snímek s volbou 0, 1 a 2. Jen s 0 mají kartičky pixel shader vypnutý. Jiné kreslení se zbylým shaderem v těch snímcích není.
 - **Oprava:** efekt s parametrem `sunGlare` se pozná při `Begin`. Knihovna před ním vypne shadery a stav nechá uložit, takže ho `End` vrátí vypnutý. Samotné uložení nestačí, protože před oblohou je nastavený zbytek po předchozím materiálu.
-- **Cena:** asi 3 ns na materiál. Mimo hru vyzkoušeno se skutečným D3DX, naším DXVK i `d3d9.dll` z Windows. Ve hře oprava zatím nezkoušená.
+- **Cena:** asi 3 ns na materiál. Mimo hru vyzkoušeno se skutečným D3DX, naším DXVK i `d3d9.dll` z Windows. Ve hře je slunce zase kulaté.
 
 ## Jak se kód zapojuje
 

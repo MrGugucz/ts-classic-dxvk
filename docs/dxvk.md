@@ -64,3 +64,26 @@ Vše v `src/d3d9/d3d9_device.cpp`, řádky platí pro `v3.1.1`:
 - **Nejde:** modely, textury a logika hry.
 
 Je to výčet možností, zatím nic z toho není v DXVK vyzkoušené.
+
+## Napodobené PBR
+
+Nápad, zatím nic hotového. Přijde na řadu po stínech a AO.
+
+DXVK vidí obsah textur i shader, který je kreslí. Může k nim tedy doplnit mapy, které hra nemá, bez zásahu do jejích souborů:
+
+1. **Výška** odhadnutá ze světlosti textury.
+2. **Normály** spočítané z výšky. Materiály, které už vlastní normálovou mapu mají, si ji nechají.
+3. **Lesklost** podle typu materiálu a textury: kolejnice a lak lesklé, beton a štěrk matné.
+4. **Osvětlení** sluncem a lampami novějším modelem, lesklé plochy odrážejí oblohu.
+5. **Parallax** zblízka na štěrku a dlažbě.
+
+Kde to má smysl: štěrk, nástupiště, silnice, cihly, pražce, kolejnice, lak vozidel. Vynechat stromy, trávu, cedule a postavy.
+
+Rizika:
+
+- Barva není výška. Skvrna od oleje by byla díra, nápis by vystupoval a stín namalovaný v textuře by vypadal jako prohlubeň.
+- Lesklost se z textury spolehlivě nepozná.
+- Příliš silný efekt vypadá jako plast.
+- Další mapy zaberou paměť grafiky, takže jen pro blízké a velké plochy.
+
+První zkouška: štěrk a nástupiště na zachyceném snímku, porovnání před a po mimo hru.

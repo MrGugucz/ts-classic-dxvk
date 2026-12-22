@@ -20,6 +20,7 @@ Stav k 22. 12. 2026.
 - [ ] Vlastní měkké stíny, herní stíny na minimu
 - [ ] AO v plném rozlišení, skládané z více snímků
 - [ ] Mlha osvětlená lampami
+- [ ] Napodobené PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)). Až po stínech a AO.
 - [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran
 - [ ] Balíček a zkouška na jiném počítači
 
@@ -32,7 +33,7 @@ Stav k 22. 12. 2026.
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
-- [ ] **Rozdělané:** `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno, čeká na ověření ve hře
+- [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.
 - [ ] Víc jader pro procházení scenérie
 - [ ] Ověřit na jiné verzi hry a jiném počítači

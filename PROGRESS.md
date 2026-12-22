@@ -11,9 +11,10 @@ Stav k 22. 12. 2026.
 - [x] Výchozí měření s originálními shadery: 40–43 FPS, grafika v průměru na 44 %
 - [ ] Totéž s naším DX9 AO. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
 - [x] Zachytit kreslení: modely, polohy, textury, shadery. Jeden snímek má asi 11 000 kreslení.
-- [x] Zkušební stínová mapa ze zachycených modelů, počítaná mimo hru: ve dvou pohledech chybí nejvýš 0,04 % stínů
+- [x] Zkušební stínová mapa ze zachycených modelů, počítaná mimo hru: ve čtyřech pohledech chybí nejvýš 0,06 % stínů
+- [x] Průhledné textury ve stínech: listí a zábradlí
 - [ ] Těžší případ: nízké slunce a vysoký předmět celý za kamerou
-- [ ] Stínová mapa přímo v DXVK na grafice
+- [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
 - [ ] Vlastní měkké stíny, herní stíny na minimu
 - [ ] AO v plném rozlišení, skládané z více snímků

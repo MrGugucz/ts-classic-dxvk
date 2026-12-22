@@ -81,11 +81,15 @@ Ze zachyceného snímku jsme mimo hru spočítali dvě verze stínů: ze všech 
 | podél kolejí | 0,04 % | 0,28 % |
 | kamera otočená, slunce za zády | 0,02 % | 0,26 % |
 | totéž s modely zapamatovanými z prvního pohledu | 0,00 % | 0,26 % |
+| strom zblízka, s průhledností textur | 0,06 % | 0,21 % |
+| zábradlí zblízka, s průhledností textur | 0,06 % | 0,20 % |
 
 - **Nestačí brát jen hlavní průchod scény.** Brány a stožáry trakčního vedení hra kreslí až po mlze. Bez nich zmizel celý stín brány přes koleje.
 - Stín navíc dělají hlavně trolejové dráty. Hra je do stínové mapy nekreslí.
 
-Omezení: výpočet nezná průhlednost textur a vynechává postavy. Nízké slunce s vysokým předmětem celým za kamerou zatím vyzkoušené není.
+- **Průhlednost** (listí, ploty) jde převzít ze scény: hra tam zahazuje body s alfou do 127, ve stínech do 0,498, tedy na stejné mezi. Barevná textura je v obou případech ve vzorkovači 0.
+
+Omezení: výpočet vynechává postavy. První tři pohledy jsou spočítané ještě bez průhlednosti. Nízké slunce s vysokým předmětem celým za kamerou zatím vyzkoušené není.
 
 Co bude těžké:
 

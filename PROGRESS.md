@@ -6,6 +6,10 @@ Stav k 22. 12. 2026.
 
 ## Právě teď: vlastní DXVK
 
+Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly najednou, a až potom vzhled.
+
+### Technika
+
 - [x] Záloha dosavadních DX9 efektů, ve hře jsou zase originální shadery
 - [x] Sestavit DXVK 3.1.1 beze změn. Mimo hru je obraz na pixel stejný, ve hře vypadá jako originál.
 - [x] Výchozí měření s originálními shadery: 40–43 FPS, grafika v průměru na 44 %
@@ -20,11 +24,24 @@ Stav k 22. 12. 2026.
 - [ ] Vlastní stíny i pro nižší nastavení stínů (jiný počet vrstev)
 - [ ] Delší stíny kolejnic: ověřit s jemnější mapou
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
-- [ ] Vlastní měkké stíny, herní stíny na minimu
+- [ ] Vzdálená krajina: blízko kreslí dál hra, dál (zkusmo od 400 m) my, hromadně a s vlastními LOD
+  - [x] Polohy scenérie z tratě mimo hru: trať Ústí nad Labem – Cheb, 121 297 objektů za 18 s. 99,9 % zeleně stojí do 2,5 km od kolejí.
+  - [ ] Najít v kódu hry, kde se rozhoduje o viditelnosti a LOD, a přeskočit tam vzdálené věci. Posuvník dohledu nechat nahoře, jinak se zhorší i LOD zblízka.
+  - [ ] Zkouška jen se vzdálenými stromy: stejné světlo, mlha a noc, plynulý přechod, změřit FPS
+  - [ ] Domy a ostatní nehybná scenérie. Vlaky, postavy, návěstidla a světla zůstanou hře.
+  - [ ] Stromy za hranicí dohledu hry (asi 2,5 km)
+  - [ ] Lesy tam, kde je autor tratě nepostavil, z mapových podkladů
+
+### Vzhled
+
+- [ ] Vlastní měkké stíny
 - [ ] AO v plném rozlišení, skládané z více snímků
 - [ ] Mlha osvětlená lampami
 - [ ] Napodobené PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)). Až po stínech a AO.
 - [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran
+
+### Nakonec
+
 - [ ] Balíček a zkouška na jiném počítači
 
 ## Výkon procesoru (`rwzrychleni`)

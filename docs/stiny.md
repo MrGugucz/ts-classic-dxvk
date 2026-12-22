@@ -121,6 +121,26 @@ Se scenérií zmizí i postavy, proto je kreslíme sami: matice kostí z hlavní
 
 Měřeno ve hře střídáním po 120 snímcích: snímek je asi o 5 ms kratší (zhruba 23,5 → 26,2 FPS na náročném místě). Vlastní stíny jsou tím stejně rychlé jako herní (27,0 a 26,6 FPS), i když mají dvakrát jemnější mapu a stínují víc věcí.
 
+#### Tunely, vlaky a terén
+
+Zkouška v tunelu na hlavním nádraží v Praze ukázala sluneční skvrny na kolejích, které s herními stíny nejsou. Trubka tunelu je díl kolejí a hra ho do stínové mapy kreslí z obou stran, i když ho v obraze kreslí jen z jedné. Pravidlo platí na všech zachycených snímcích: materiál s `normalSampler` a ořezem `D3DCULL_CCW` má ve stínech ořez vypnutý.
+
+Osvětlené body na zemi v tunelu ze zachyceného snímku (z 18 821):
+
+| | Osvětlených |
+|---|---|
+| Hra | 2 433 |
+| Vlastní stíny před opravou | 4 883 |
+| Vlastní stíny po opravě | 2 434 |
+
+Další změny ze stejného rozboru:
+
+- **Vlaky a terén** se berou z kreslení, která hra i s vypnutou přípravou dál posílá do své stínové mapy. Jsou v nich i části vlaku mimo záběr. V kabině hra stíní jen asi desetinu dílků, které jsou v obraze.
+- **Kamera**, když v záběru není terén ani dost známých předmětů: otočení je v konstantě `WorldViewInverse` shaderu slunce, poloha se odhadne z `CameraPos` minulého snímku.
+- **Odraz ve vodě** se kreslí jako druhá zrcadlová scéna do menšího cíle (1024×576) a do stínů se nepočítá.
+
+Tunel je ověřený i ve hře. Zbývá vyzkoušet přiblížený pohled v kabině a plynulost za jízdy.
+
 #### Jiné mapy
 
 Modul nerozhoduje podle mapy ani názvu objektu, ale podle shaderu a stavů kreslení. Ve vzorku zeleně z nainstalovaných tratí převažují tyto materiály:

@@ -54,7 +54,8 @@ Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly 
 - [x] Materiály bez zbytečného ukládání stavu grafiky: 41–42 → 47–48 FPS
 - [x] Levnější záblesky světel (Headlight Flares): 39 → 41 FPS
 - [x] Záblesky na dlouhých tratích: přes 12 000 světel přeteklo paměť s 8 192 místy. Po zvětšení 5,4 → 3,85 ms na snímek
-- [ ] Zhasnutá světla kontrolovat jen občas: odhad úspory do 3 ms
+- [x] Zhasnutá světla kontrolovat jen jednou za 8 snímků: 1,9 ms na snímek na dlouhé trati
+- [ ] Ověřit okem rozsvícení a zhasnutí reflektoru
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích

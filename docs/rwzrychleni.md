@@ -46,6 +46,8 @@ Hra se ptá na záblesky všech vozidel na trati, ne jen těch v okolí. Na dlou
 
 Ve hře na stejném místě: znovu hledáno 0 %, světla 5,4 → 3,85 ms na snímek. Celkem 29,6 → 34,8 FPS, ale část rozdílu dělají skripty a nové spuštění hry.
 
+Zhasnutá světla se navíc kontrolují jen jednou za 8 snímků (`svetla_po=8`, 1 = původní chování, mění se za běhu). Světlo, které svítilo v posledních 300 snímcích, se kontroluje pořád, takže rozsvícení se zpozdí nejvýš o 7 snímků. Střídáním za běhu na jednom místě: 29,4 → 27,6 ms na snímek (34,0 → 36,3 FPS). Z 12 300 světel jich hra 2 800 hlásí jako svítící i v poledne, zbylá cena je hlavně v nich.
+
 **Známé omezení:** zapnutí reflektoru u existující součásti se na seznamu nepozná, projeví se až při další kontrole.
 
 ## `Begin` bez ukládání stavu

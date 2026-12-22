@@ -79,3 +79,18 @@ U jedné složité lokomotivy jsme naměřili asi **60 000 volání `Call` za se
 
 - S našimi DX9 efekty včetně AO jsme viděli asi 20 FPS, bez nich asi 35, přitom grafika hlásila nejvýš 40 %. Příčinu neznáme.
 - Procházení stromu scenérie by teoreticky šlo rozdělit na víc jader. Skripty Lua ne, sahají přímo do enginu.
+
+## Dlouhá trať a terén
+
+Domněnka: na dlouhé trati je málo FPS, protože hra drží terén celé trati (4 706 dílků po 1 km). Měření hlavního vlákna na velkém nádraží (29,6 FPS, 33,8 ms na snímek) ji nepotvrdilo:
+
+| Část | Čas na snímek |
+|---|---|
+| scenérie | 8,4 ms |
+| záblesky světel | 5,4 ms |
+| skripty | 4,3 ms |
+| slunce a vlastní stíny | 3,9 ms |
+| koleje | 3,4 ms |
+| **terén** | **0,9 ms** |
+
+Vzdálený terén se kreslí desítky kilometrů daleko, je to ale jen 110–266 kreslení na snímek.

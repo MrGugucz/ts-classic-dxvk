@@ -36,6 +36,16 @@ Pamatují se i prázdné výsledky. Ty hlídá otisk kořene: tabulka metod, jm�
 
 Klíč je vlastník záblesku. Zásah platí jen tehdy, když se nezměnil začátek ani konec jeho seznamu součástí. Každý 64. zásah se ověří celým hledáním.
 
+Hra se ptá na záblesky všech vozidel na trati, ne jen těch v okolí. Na dlouhé trati jich bylo přes 12 000 na snímek, původních 8 192 míst přetékalo a 57 % dotazů se hledalo znovu. Paměť má teď 65 536 míst. Test mimo hru:
+
+| Světel | Bez paměti | 8 192 míst | 65 536 míst |
+|---|---|---|---|
+| 7 000 | 0,5 ms | 0,23 ms | 0,13 ms |
+| 12 345 | 2,2–3,2 ms | 2,45 ms | 0,27 ms |
+| 30 000 | 8,5–9,0 ms | 12,2 ms | 1,35 ms |
+
+Ve hře zatím neověřeno.
+
 **Známé omezení:** zapnutí reflektoru u existující součásti se na seznamu nepozná, projeví se až při další kontrole.
 
 ## `Begin` bez ukládání stavu

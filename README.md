@@ -1,6 +1,6 @@
 # Lepší grafika a výkon pro Train Simulator Classic
 
-Soukromý přehled postupu. Cíl: hezčí a rychlejší Train Simulator Classic (RailWorks, 64bit) **bez úpravy souborů hry**.
+Technické poznámky a přehled postupu. Cíl: hezčí a rychlejší Train Simulator Classic (RailWorks, 64bit) **bez úpravy souborů hry**.
 
 Projekt má dvě části:
 

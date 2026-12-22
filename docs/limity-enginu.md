@@ -1,4 +1,4 @@
-# Limity enginu pro shadery
+# Limity enginu pro shadery ~~TL:DR Vymrdanej starej engine kterej ti ani neřekne že se corruptuje~~
 
 Zjištěno z kódu hry (`cHcPostProcessingMaterialDx`) a zkoušením ve hře. **Hra překročení nehlásí**, jen přepíše vlastní paměť.
 

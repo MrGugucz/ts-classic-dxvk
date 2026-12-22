@@ -7,8 +7,9 @@ Stav k 22. 12. 2026.
 ## Právě teď: vlastní DXVK
 
 - [x] Záloha dosavadních DX9 efektů, ve hře jsou zase originální shadery
-- [ ] **Rozdělané:** Sestavit DXVK 3.1.1 beze změn. Sestavené, v noční i denní zkušební scéně mimo hru je obraz na pixel stejný. Chybí zkouška ve hře.
-- [ ] Změřit vytížení grafiky s naším DX9 AO a bez něj. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
+- [x] Sestavit DXVK 3.1.1 beze změn. Mimo hru je obraz na pixel stejný, ve hře vypadá jako originál.
+- [x] Výchozí měření s originálními shadery: 40–43 FPS, grafika v průměru na 44 %
+- [ ] Totéž s naším DX9 AO. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
 - [ ] Zachytit kreslení: modely, polohy, textury, shadery
 - [ ] Zkušební stínová mapa ze zachycených modelů, porovnat s herní
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr

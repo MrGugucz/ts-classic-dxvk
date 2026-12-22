@@ -1,26 +1,81 @@
-# Kde hra ztrácí výkon
+# Výkon
 
-Měřeno profilerem Windows na jedné trati s hustým nádražím. Ryzen 7 5800X, RTX 3060 Ti, 1440p, DXVK 3.1.1.
+Měřeno vzorkováním procesoru, postup je v [mereni.md](mereni.md). Sestava: Ryzen 7 5800X, RTX 3060 Ti, 2560×1440, DXVK 3.1.1. Místo: velké nádraží v noci.
 
-**Hlavní vlákno běží na 99,5 % jednoho jádra a grafika na něj čeká.** Ostatní vlákna hry skoro stojí.
+## Hlavní závěr
 
-| Co brzdilo | Podíl hlavního vlákna | Řešení | Výsledek |
+**Hlavní vlákno běží na 99,5 % jednoho jádra a grafika na něj čeká.** Ostatní vlákna hry skoro stojí. Vykreslovací vlákno DXVK bere asi 17 % jádra a nebrzdí.
+
+- `-threads 16` hlavní smyčku nerozdělí.
+- Vytížení grafiky bylo 33 až 59 %.
+- D3DX a d3d9 dohromady tvoří asi 17 % hlavního vlákna. I kdyby zmizely úplně, FPS by stouplo jen asi 1,2×.
+
+## Co pomohlo
+
+| Úprava | Podíl před úpravou | Výsledek ve hře |
+|---|---|---|
+| Stíny z maxima na minimum | 26,5 % | 23 → 35–38 FPS |
+| Headlight Flares vypnuté | 10,7 % | 36 → 40 FPS |
+| Paměť pro `Call` | 15 % | 35–36 → 36–40 FPS, 11 100 → 2 520 taktů na volání |
+| `Begin` bez ukládání stavu | asi 8 % | 41–42 → 47–48 FPS |
+| Paměť pro Headlight Flares | 10,7 % | 39 → 41 FPS, záblesky přitom zůstanou zapnuté |
+
+Řádky pocházejí z různých měření, takže se nesčítají.
+
+## Výchozí stav pro DXVK
+
+Vlastní sestavení DXVK beze změn, originální shadery, `rwzrychleni` zapnuté, stejné nádraží, 46 sekund na místě:
+
+| FPS | Vytížení grafiky | Takt grafiky | Příkon |
 |---|---|---|---|
-| Stíny na maximu | 26 % | nastavení na minimum, později vlastní stíny | 23 → 35–38 FPS |
-| Skripty vozidel: každé `Call` hledá součást vozidla podle jména | 15 % | paměť nalezených součástí | 4,4× levnější volání |
-| Ukládání a obnova stavu grafiky u každého materiálu | 8 % | vynechat u materiálů scény | 41–42 → 47–48 FPS |
-| Headlight Flares: opakované hledání reflektoru | 10,7 % | paměť výsledku | 39 → 41 FPS |
+| 40–43 | průměr 44 %, nejvýš 62 % | 1 950 MHz | 125 W |
 
-Podíly jsou z různých nahrávek, nesčítají se.
+Pro efekty v DXVK tedy na grafice zbývá místo, dokud nepřidají práci hlavnímu vláknu.
 
-## Stíny
+## Kam jde čas
 
-- Hra kreslí až 5 vrstev kolem kamery a všechny překresluje každý snímek.
-- Nejdražší je největší vrstva se scenérií, zhruba 60–190 m daleko.
-- Objekt pokrytý menší vrstvou hra sice vynechá, ale až po většině přípravy. U kolejnic výsledek kontroly nepoužije.
+Stíny na minimu, bez našich úprav:
 
-## Jak `rwzrychleni` funguje
+| Část | Podíl hlavního vlákna |
+|---|---|
+| kreslení celkem | 62,6 % |
+| scenérie | 33,6 % (procházení stromu 17,8 %, odesílání 14,5 %) |
+| koleje | 11,1 % |
+| záblesky světel | 10,7 % |
+| aktualizace celkem | 29,7 % |
+| skripty Lua | 17 % |
+| okna | 4,2 % |
+| zvuk | 2,7 % |
 
-- Načte se místo `dinput8.dll` a ostatní volání předává systému. Soubory hry nemění, upravuje jen paměť běžící hry.
-- Zapne se jen u verze hry, kterou zná. U jiné nechá všechno původní.
-- Každé zrychlení má přepínač v ini a občas se samo porovná s původním výpočtem. Ve hře zatím bez jediné neshody.
+### Volání D3DX a d3d9
+
+| Volání | Podíl |
+|---|---|
+| `BeginPass` | 2,9 % |
+| `End` | 2,2 % |
+| `DrawIndexedPrimitive` | 2,1 % |
+| `CommitChanges` | 2,0 % |
+| `Begin` | 1,9 % |
+| `SetStreamSource` | 0,9 % |
+
+V hustší scéně vyrostly `End` na 5,1 %, `BeginPass` na 4,4 % a `Begin` na 4,2 %.
+
+### Skripty vozidel
+
+U jedné složité lokomotivy jsme naměřili asi **60 000 volání `Call` za sekundu**. Zhruba 23 % z nich hledalo součást, která ve vozidle není, a pokaždé prošlo celý strom.
+
+## Co se nevyplatí
+
+**Řazení scenérie podle materiálů.** Zkusili jsme ho nejdřív spočítat, bez zásahu do kreslení:
+
+| Pohled | Průchod scenérií | Nastavení mimo frontu | Změn materiálu |
+|---|---|---|---|
+| kabina, 42 FPS | 7,5 ms | 1,15 ms | 1 680, z toho 1 117 různých |
+| venku, 46 FPS | 5,0–5,2 ms | 0,04 ms | 38–41 |
+
+Úspora by byla nejvýš 0,4 ms, tedy asi 1 FPS. Zbytek průchodu je rozptýlený mezi viditelnost, LOD a příkazy ke kreslení.
+
+## Otevřené otázky
+
+- S našimi DX9 efekty včetně AO jsme viděli asi 20 FPS, bez nich asi 35, přitom grafika hlásila nejvýš 40 %. Příčinu neznáme.
+- Procházení stromu scenérie by teoreticky šlo rozdělit na víc jader. Skripty Lua ne, sahají přímo do enginu.

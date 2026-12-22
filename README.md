@@ -10,13 +10,18 @@ Projekt má dvě části:
 | Dokument | Obsah |
 |---|---|
 | [PROGRESS.md](PROGRESS.md) | co je hotové, co se dělá a co čeká |
-| [docs/vykon.md](docs/vykon.md) | kde hra ztrácí výkon a co pomohlo |
-| [docs/limity-enginu.md](docs/limity-enginu.md) | limity shaderů a post efektů, na které jsme narazili |
-| [docs/dxvk.md](docs/dxvk.md) | plán vlastního DXVK a pravidla pro šíření |
+| [docs/mapa-enginu.md](docs/mapa-enginu.md) | hlavní smyčka, kreslení, entity a skripty, s adresami |
+| [docs/vykon.md](docs/vykon.md) | kde hra ztrácí výkon, co pomohlo a co se nevyplatí |
+| [docs/stiny.md](docs/stiny.md) | jak hra kreslí stíny a jak je chceme nahradit |
+| [docs/rwzrychleni.md](docs/rwzrychleni.md) | jak funguje naše DLL a jaké má pojistky |
+| [docs/limity-enginu.md](docs/limity-enginu.md) | limity shaderů a post efektů |
+| [docs/efekty-dx9.md](docs/efekty-dx9.md) | co jsme zkoušeli v DX9 shaderech |
+| [docs/dxvk.md](docs/dxvk.md) | plán, sestavení a místa k napojení |
+| [docs/mereni.md](docs/mereni.md) | jak měříme a rozebíráme hru bez symbolů |
 
 ## Co tu není a nebude
 
-- Soubory, shadery ani jiný kód hry. Patří Dovetail Games.
+- Soubory, shadery ani výpisy kódu hry. Patří Dovetail Games. Dokumentace popisuje jen chování, adresy a struktury.
 - Sestavené DLL, dokud neprojdou zkouškou na jiném počítači.
 - Osobní údaje. Cesty na disku, jména a účty jsou nahrazené `****`.
 

@@ -1,0 +1,56 @@
+# `rwzrychleni`
+
+Vlastní `dinput8.dll` ve složce hry. Hra si ji načte místo systémové, knihovna předá všechna volání dál a v paměti běžící hry upraví pár míst. **Soubory hry se nemění.**
+
+## Pojistky
+
+- Porovná `TimeDateStamp`, `SizeOfImage` a bajty na všech místech, která používá. Když něco nesedí, nezapojí nic.
+- Každá úprava má přepínač v `rwzrychleni.ini` a jde měnit za běhu hry.
+- Paměti pracují jen na hlavním vlákně, jiná vlákna jdou původní cestou.
+- Část odpovědí se pravidelně počítá i původním způsobem a porovnává. Neshody jdou do logu, ve hře jich bylo zatím 0.
+
+## Volby
+
+| Volba | Hodnoty |
+|---|---|
+| `call_pamet` | 0 vypnuto, 1 jen sleduje a porovnává, 2 zrychluje |
+| `bez_stavu` | 0 původní, 1 neukládá stav, 2 neukládá jen shadery a samplery |
+| `svetla` | 0 vypnuto, 1 sleduje, 2 zrychluje |
+| `scenerie` | 1 zapne počítadlo změn materiálu, kreslení nemění |
+
+Vyzkoušené nastavení: `call_pamet=2`, `bez_stavu=1`, `svetla=2`, `scenerie=0`.
+
+## Paměť pro `Call`
+
+Klíč je trojice kořen vozidla, jméno a metoda. Ukládá se **cesta** od kořene k uzlu, ne jen ukazatel.
+
+1. Při dalším volání se cesta projde po živých datech a ověří se každý krok i jméno uzlu.
+2. Když sedí, metoda se provede rovnou.
+3. Když nesedí, proběhne původní hledání a záznam se obnoví.
+
+Pamatují se i prázdné výsledky. Ty hlídá otisk kořene: tabulka metod, jméno a začátky seznamů dětí. Každý 256. zásah projde i původním hledáním, u prázdných výsledků každý 32.
+
+**Známé omezení:** když se ve vozidle objeví druhá součást se stejným jménem dřív ve stromu, může do další kontroly odpovídat ta původní. Ve hře se to nestalo.
+
+## Paměť pro záblesky
+
+Klíč je vlastník záblesku. Zásah platí jen tehdy, když se nezměnil začátek ani konec jeho seznamu součástí. Každý 64. zásah se ověří celým hledáním.
+
+**Známé omezení:** zapnutí reflektoru u existující součásti se na seznamu nepozná, projeví se až při další kontrole.
+
+## `Begin` bez ukládání stavu
+
+Jediné volání na `0x776330` dostane `D3DXFX_DONOTSAVESTATE`. Ostatní volání, tedy obloha, menu a post efekty, zůstávají. V noční scéně se obraz lišil jen počítadlem FPS, hodinami a chodci. Den, déšť a další tratě ještě systematicky ověřené nejsou.
+
+## Jak se kód zapojuje
+
+- Pětibajtové `call rel32` se přesměruje na kousek paměti do 2 GB od knihovny hry a odtud skokem do naší funkce.
+- Virtuální metody se mění v tabulce metod.
+- Před každým přepsáním se kontroluje původní cíl volání.
+
+## Zkoušky mimo hru
+
+- `Call`: 200 000 volání nad náhodně měněným stromem, včetně uvolněné a znovu použité paměti, vnořených volání a přerušení chybou Lua.
+- Záblesky: 2 miliony dotazů, změny seznamů a nahrazení součásti na stejném místě.
+
+Obě zkoušky ověřují hlavně to, že se nikdy nesáhne na objekt, který už neexistuje.

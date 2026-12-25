@@ -42,9 +42,10 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Výhybky a další kusy trati: hotové mimo hru, zbývá ověřit ve hře
 - [ ] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, obraz mimo hru stejný, zbývá ověřit ve hře
 - [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
-- [ ] Kabina: FPS jsou v ní nižší než venku. Hra ji kreslí po jednom kuse, 260 kreslení a asi 1,35 ms na snímek. Zbývá srovnání zvenku a převzetí
+- [ ] Kabina: FPS jsou v ní nižší než venku. Hra ji kreslí po jednom kuse, 260 kreslení a asi 1,35 ms na snímek. Proti pohledu zvenku je snímek o 2,8 ms delší
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, zbývá zkontrolovat za jízdy
+- [ ] Ovladače kabiny kreslí hra do všech pěti vrstev stínů, celkem přes 700 kreslení na snímek. Do dvou nejvzdálenějších už nepůjdou (`kabina_stiny=3`), hotové mimo hru, zbývá změřit ve hře
 - [ ] Skla vozidel a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
@@ -56,7 +57,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 
 - [ ] Vlastní mlha, hezčí než ve hře. Umožní převzít i průhledné části domů
 - [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
-- [ ] Vlastní měkké stíny s vrstvami nezávislými na nastavení hry
+- [ ] Vlastní měkké stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
 - [ ] AO v plném rozlišení, skládané z více snímků
 - [ ] Mlha osvětlená lampami
 - [ ] Napodobené PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)). Až po stínech a AO.

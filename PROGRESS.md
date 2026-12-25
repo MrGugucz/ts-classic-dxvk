@@ -84,7 +84,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] **Rozdělané:** Úseky trati mimo záběr, kde není co dělat, se neprocházejí. První verze ve hře nic nepřeskočila, opravená zatím není změřená
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
-- [ ] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: skripty trati a vlaků, z části hledání návěstidel po trati
+- [x] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: velkou část bralo zapomenuté měření skriptů (další řádek). Po jeho vypnutí už FPS na začátku nízké nejsou
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
 - [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Zbývá ověřit a změřit ve hře
 - [ ] Nápad: vzdálené vrstvy našich stínů překreslovat střídavě, blízké každý snímek

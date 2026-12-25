@@ -84,6 +84,10 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [ ] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: skripty trati a vlaků, z části hledání návěstidel po trati
+- [ ] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`), zbývá ověřit ve hře
+- [ ] Nápad: skripty návěstidel a tabulí spouštět jen několikrát za vteřinu. Pozor na zabezpečovače, které na návěstidla čekají
+- [ ] Nápad: vzdálené vrstvy našich stínů překreslovat střídavě, blízké každý snímek
+- [ ] Nápad: volání Direct3D přesunout na další jádro (naše DXVK teď zabírá na hlavním vlákně 5 až 6 ms)
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.

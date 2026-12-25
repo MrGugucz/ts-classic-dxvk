@@ -73,6 +73,14 @@ Myš a trať jsou vyzkoušené mimo hru na skutečném kódu hry. Ve hře na jed
 - `trat_mimo=1`: hra prochází i úseky trati, které nejsou vidět. Něco udělat tam může jen u mostů, tunelů a při dopočítání velikosti úseku. Kde nic z toho není, seznam dílků se přeskočí a občas se ověří znovu. První verze ve hře nic nepřeskočila, opravená zatím není změřená.
 - `predem=1`: předměty scenérie chodí každý snímek skoro ve stejném pořadí, takže se jejich paměť vyžádá dopředu.
 
+## Zapomenuté měření skriptů
+
+Hra umí měřit čas každého skriptu a vypsat ho na obrazovku. Měření zapíná jeden bajt ve správci skriptů, konstruktor ho ale nenastaví. Zůstane v něm náhodný zbytek paměti, a když není nula, hra měří všechny skripty v každém snímku a výsledek hned zahodí.
+
+- `casovac=1`: bajt se po vzniku správce vynuluje, kód hry se nemění. Střídáním za běhu na jednom místě 19,4 → 18,3 ms na snímek (51,5 → 54,7 FPS).
+- **Kde:** ukazatel na správce `0x1700ad8`, bajt `+8`, čte se na `0xd0ce6a`, čas ukládá `0xd046c0`, maže se na `0xd04639`.
+- Na chybu upozornil popis modu [Correctif de FPS pour TSC](https://www.rwcentral.com/files/file/897-correctif-de-fps-pour-tsc/) (Camel28310). Příčina a oprava jsou z vlastního rozboru.
+
 ## Tráva a terén
 
 Zatím vyzkoušené jen mimo hru.

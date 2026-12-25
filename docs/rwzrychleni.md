@@ -73,6 +73,13 @@ Myš a trať jsou vyzkoušené mimo hru na skutečném kódu hry. Ve hře na jed
 - `trat_mimo=1`: hra prochází i úseky trati, které nejsou vidět. Něco udělat tam může jen u mostů, tunelů a při dopočítání velikosti úseku. Kde nic z toho není, seznam dílků se přeskočí a občas se ověří znovu. První verze ve hře nic nepřeskočila, opravená zatím není změřená.
 - `predem=1`: předměty scenérie chodí každý snímek skoro ve stejném pořadí, takže se jejich paměť vyžádá dopředu.
 
+## Tráva a terén
+
+Zatím vyzkoušené jen mimo hru.
+
+- `trava=1`: hra každý snímek řadí podle vzdálenosti 1024 políček kolem kamery, i když většinou žádnou trávu nemají. Teď se řadí jen ta plná. Pořadí kreslení je stejné, řazení trvá v průměru necelou polovinu.
+- `teren=1`: knihovna jen řekne našemu DXVK, kdy se kreslí terén. Skládání popisuje [kreslení objektů](kresleni.md#výhybky-a-terén).
+
 ## Jak se kód zapojuje
 
 - Pětibajtové `call rel32` se přesměruje na kousek paměti do 2 GB od knihovny hry a odtud skokem do naší funkce.

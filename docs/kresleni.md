@@ -21,6 +21,16 @@ Naše stíny dostávají převzaté předměty stejnou cestou.
 - **Rušení předmětů při načítání** hledalo kolizní záznam v dlouhém seznamu. S rejstříkem trvá 2 000 zrušení 0,08 ms místo 64,6 ms (mimo hru).
 - **Generovaný les** hra zapíná celý podle vzdálenosti jeho kraje. Vybíráme stromy po jednom, takže naskakují postupně.
 
+## Výhybky a terén
+
+Obojí je zatím vyzkoušené jen mimo hru.
+
+- **Výhybky** hra kreslí jednu po druhé ze společné fronty. DXVK se naučí model z jejího kreslení a pak kreslí všechny stejné naráz.
+- **Terén** se nepřebírá po předmětech. Hra ho nakreslí jako vždycky, ale DXVK kreslení chvíli drží a ta, která se liší jen maticemi
+  a geometrií, složí do jednoho. Geometrie dílku se jednou zkopíruje do společného bufferu, matice se berou beze změny, a obraz je proto stejný.
+  Když se má změnit cokoli dalšího, nejdřív se nakreslí to, co čeká. Místo asi 370 kreslení jich zbude 10.
+- **Tráva** zůstává hře, kreslí se jen několika desítkami průhledných kusů. `rwzrychleni` jí zkrátil řazení políček.
+
 ## Přesná hloubka
 
 V dálce se praly koleje, zem a domy. Příčiny byly dvě:

@@ -39,9 +39,9 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Pražce se v dálce netopí v násypu
 - [x] Kolejnice a násyp po dávkách (samy FPS nepřidaly, hra na ně potřebovala jen 0,7 ms)
 - [x] Levnější naše kreslení: kolejnice už FPS neubírají
-- [ ] Výhybky a další kusy trati
-- [ ] Terén a vzdálená krajina
-- [ ] Tráva
+- [ ] Výhybky a další kusy trati: hotové mimo hru, zbývá ověřit ve hře
+- [ ] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, obraz mimo hru stejný, zbývá ověřit ve hře
+- [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci, vlaky, silniční provoz a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha

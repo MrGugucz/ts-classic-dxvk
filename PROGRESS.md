@@ -37,7 +37,8 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Trať se načítá do 2 km místo 1 km
 - [x] Přesná hloubka hlavní scény: v dálce už se neperou koleje, zem a domy
 - [x] Pražce se v dálce netopí v násypu
-- [ ] **Rozdělané:** Kolejnice a násyp po dávkách: mimo hru hotové, zbývá vyzkoušet a změřit ve hře
+- [x] Kolejnice a násyp po dávkách (samy FPS nepřidaly, hra na ně potřebovala jen 0,7 ms)
+- [ ] **Rozdělané:** Zrychlení našeho kreslení: mimo hru hotové, zbývá změřit ve hře
 - [ ] Výhybky a další kusy trati
 - [ ] Terén a vzdálená krajina
 - [ ] Tráva

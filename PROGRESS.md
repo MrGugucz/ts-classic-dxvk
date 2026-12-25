@@ -1,12 +1,12 @@
 # Přehled postupu
 
-Stav k 22. 12. 2026.
+Stav k 25. 12. 2026.
 
 `[x]` hotovo a ověřené, `[ ]` čeká nebo je rozdělané, ~~přeškrtnuté~~ zamítnuto.
 
 ## Právě teď: vlastní DXVK
 
-Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly najednou, a až potom vzhled.
+Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Pořadí: nejdřív kreslení všech objektů, vzhled až potom.
 
 ### Technika
 
@@ -26,25 +26,43 @@ Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly 
 - [ ] Vlastní stíny i pro nižší nastavení stínů (jiný počet vrstev)
 - [ ] Delší stíny kolejnic: ověřit s jemnější mapou
 - [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
-- [ ] Vzdálená krajina: blízko kreslí dál hra, dál (zkusmo od 400 m) my, hromadně a s vlastními LOD
-  - Změřeno: bez scenérie za 430 m je snímek o 3,3 ms kratší (57 → 71 FPS), za 910 m o 1,8 ms. Je to horní mez, naše kreslení z ní část spotřebuje. Na pomalém místě (velké nádraží z kabiny) 30,5 → 36,5 a 33 FPS
-  - [x] Polohy scenérie z tratě mimo hru: trať Ústí nad Labem – Cheb, 121 297 objektů za 18 s. 99,9 % zeleně stojí do 2,5 km od kolejí.
-  - [ ] Najít v kódu hry, kde se rozhoduje o viditelnosti a LOD, a přeskočit tam vzdálené věci. Posuvník dohledu nechat nahoře, jinak se zhorší i LOD zblízka.
-  - [ ] Zkouška jen se vzdálenými stromy: stejné světlo, mlha a noc, plynulý přechod, změřit FPS
-  - [ ] Domy a ostatní nehybná scenérie. Vlaky, postavy, návěstidla a světla zůstanou hře.
-  - [ ] Stromy za hranicí dohledu hry (asi 2,5 km)
-  - [ ] Lesy tam, kde je autor tratě nepostavil, z mapových podkladů
+
+### Kreslení objektů
+
+- [x] Záznam předmětů ze hry: co, kde a v jaké úrovni detailu se má kreslit
+- [x] Nehybná scenérie na všechny vzdálenosti: domy, stromy a drobnosti kreslí DXVK po dávkách, včetně stínů a přepínání úrovní detailu
+- [x] Zeleň, porosty v lesích a budovy vidět do 1,5 km (hra je často schová už na 250 až 500 m)
+- [x] Pražce a generované lesy po dávkách
+- [x] Stromy v generovaném lese naskakují po jednom, ne celý les naráz
+- [x] Trať se načítá do 2 km místo 1 km
+- [x] Přesná hloubka hlavní scény: v dálce už se neperou koleje, zem a domy
+- [x] Pražce se v dálce netopí v násypu
+- [ ] **Rozdělané:** Kolejnice a násyp, hra je kreslí po jednom kusu
+- [ ] Výhybky a další kusy trati
+- [ ] Terén a vzdálená krajina
+- [ ] Tráva
+- [ ] Pohyblivé věci, vlaky, silniční provoz a kabina
+- [ ] Voda, obloha, světla a efekty
+- [ ] Průhledné části domů, až bude vlastní mlha
+- [ ] Úrovně detailu v lese pro každý strom zvlášť
+- [ ] Vlastní načítání tratě místo čtverců hry
+- [ ] Stromy za hranicí načtené tratě
+- [ ] Lesy tam, kde je autor tratě nepostavil, z mapových podkladů
 
 ### Vzhled
 
-- [ ] Vlastní měkké stíny
+- [ ] Vlastní mlha, hezčí než ve hře. Umožní převzít i průhledné části domů
+- [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
+- [ ] Vlastní měkké stíny s vrstvami nezávislými na nastavení hry
 - [ ] AO v plném rozlišení, skládané z více snímků
 - [ ] Mlha osvětlená lampami
 - [ ] Napodobené PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)). Až po stínech a AO.
+- [ ] Přesná hloubka i pro průhledné věci
 - [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran
 
 ### Nakonec
 
+- [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
 - [ ] Balíček a zkouška na jiném počítači
 
 ## Výkon procesoru (`rwzrychleni`)
@@ -61,6 +79,8 @@ Pořadí: nejdřív technika (stíny, vzdálená krajina), aby se chyby hledaly 
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.
+- [x] Cukání při načítání, rušení kolizí: 2 000 zrušení 64,6 → 0,08 ms (mimo hru), ve hře ze záseků zmizely
+- [ ] Zbylé krátké záseky při rychlém letu nad tratí
 - [ ] Víc jader pro procházení scenérie
 - [ ] Ověřit na jiné verzi hry a jiném počítači
 

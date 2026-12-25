@@ -81,6 +81,23 @@ Hra umí měřit čas každého skriptu a vypsat ho na obrazovku. Měření zap�
 - **Kde:** ukazatel na správce `0x1700ad8`, bajt `+8`, čte se na `0xd0ce6a`, čas ukládá `0xd046c0`, maže se na `0xd04639`.
 - Na chybu upozornil popis modu [Correctif de FPS pour TSC](https://www.rwcentral.com/files/file/897-correctif-de-fps-pour-tsc/) (Camel28310). Příčina a oprava jsou z vlastního rozboru.
 
+## Vzdálené skripty
+
+Na velké trati hra každý snímek pouští i skripty přejezdů a návěstidel, které jsou mnoho kilometrů od kamery. Na jednom místě to bylo 416 přejezdů a 98 návěstidel dál než 5 km.
+
+- `skripty=1`: takový skript běží 8× za vteřinu a dostane nasčítaný čas. Skripty jsou rozložené do různých snímků. `skripty_dalka` je hranice v metrech, bez klíče 2000.
+- Zastavit je úplně nejde, závory se musí stihnout zavřít. Hlášení o blížícím se vlaku proto chodí beze změny.
+- Vozidla, neznámé skripty a vše blízko kamery běží jako ve hře. Při vypnutí se dlužný čas doplatí.
+- **Mimo hru:** se skutečnými skripty přejezdů a vlakem 60 a 160 km/h se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře zatím neměřené.
+- **Kde:** `cScriptComponent::v5` `0xd07710`, `cScriptState::v15` `0xd0d3f0`, čas snímku se čte na `0xd0d4a9`.
+
+## Vozidla a provoz
+
+- `hybne=1` (jen s naším DXVK): vlaky, vozidla a silniční provoz kreslí DXVK po dávkách, polohu dostává ze hry každý snímek.
+- Hra je posílá do společné fronty `0x78c5d0`. Provoz ji vyprazdňuje na `0xd578e8`, soupravy na `0xbc4e1b`, vozidla mezi domy na `0x937d70`.
+- Hře zůstávají skla, modely s kostmi, věci s vlastními hodnotami materiálu a věci s jinou projekcí.
+- **Mimo hru:** obraz se liší v desítkách osamocených bodů na hranách, i když vozidla mezi snímky poskočí. Ve hře zatím nezkoušené.
+
 ## Tráva a terén
 
 Zatím vyzkoušené jen mimo hru.

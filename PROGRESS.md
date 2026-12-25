@@ -44,7 +44,8 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
 - [ ] Kabina: FPS jsou v ní nižší než venku, zjistit proč
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
-- [ ] Pohyblivé věci, vlaky, silniční provoz a kabina
+- [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, zbývá ověřit ve hře
+- [ ] Skla vozidel a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
@@ -85,7 +86,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [ ] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: skripty trati a vlaků, z části hledání návěstidel po trati
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
-- [ ] Nápad: skripty návěstidel a tabulí spouštět jen několikrát za vteřinu. Pozor na zabezpečovače, které na návěstidla čekají
+- [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Zbývá ověřit a změřit ve hře
 - [ ] Nápad: vzdálené vrstvy našich stínů překreslovat střídavě, blízké každý snímek
 - [ ] Nápad: volání Direct3D přesunout na další jádro (naše DXVK teď zabírá na hlavním vlákně 5 až 6 ms)
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích

@@ -1,6 +1,6 @@
 # Přehled postupu
 
-Stav k 25. 12. 2026.
+Stav k 26. 12. 2026.
 
 `[x]` hotovo a ověřené, `[ ]` čeká nebo je rozdělané, ~~přeškrtnuté~~ zamítnuto.
 
@@ -42,9 +42,9 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Výhybky a další kusy trati: hotové mimo hru, zbývá ověřit ve hře
 - [ ] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, obraz mimo hru stejný, zbývá ověřit ve hře
 - [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
-- [ ] Kabina: FPS jsou v ní nižší než venku, zjistit proč
+- [ ] Kabina: FPS jsou v ní nižší než venku. Hra ji kreslí po jednom kuse, 260 kreslení a asi 1,35 ms na snímek. Zbývá srovnání zvenku a převzetí
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
-- [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, zbývá ověřit ve hře
+- [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, zbývá zkontrolovat za jízdy
 - [ ] Skla vozidel a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
@@ -67,6 +67,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 
 - [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
 - [ ] Balíček a zkouška na jiném počítači
+- [ ] Nápad: stavba tratí ve víc lidech po síti. Vývoj až po vydání stabilní v1. Nejdřív scenérie, protože ji už kreslí DXVK. Koleje, návěstidla a terén jsou těžší, počítá s nimi simulace
 
 ## Výkon procesoru (`rwzrychleni`)
 
@@ -86,7 +87,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [x] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: velkou část bralo zapomenuté měření skriptů (další řádek). Po jeho vypnutí už FPS na začátku nízké nejsou
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
-- [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Zbývá ověřit a změřit ve hře
+- [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře změřeno v kabině: 50,7 → 54,9 FPS. Zbývá se podívat na závory ve hře
 - [ ] Nápad: vzdálené vrstvy našich stínů překreslovat střídavě, blízké každý snímek
 - [ ] Nápad: volání Direct3D přesunout na další jádro (naše DXVK teď zabírá na hlavním vlákně 5 až 6 ms)
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích

@@ -46,13 +46,13 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, zbývá zkontrolovat za jízdy
 - [ ] Ovladače kabiny kreslila hra do všech pěti vrstev stínů, celkem přes 700 kreslení na snímek. Do dvou nejvzdálenějších už nejdou (`kabina_stiny=3`). Ve hře změřeno v kabině: 54,5 → 56,8 FPS. Zbývá se podívat na jejich stíny na slunci
-- [ ] Obsah displejů v kabině po rozjezdu zmizel, protože ho úprava brala jako stojící předmět. Teď se pohyb pozná hned v tom snímku. Mimo hru opravené, zbývá ověřit za jízdy
-- [ ] Reflektor mašiny neosvítí výhybky. Mimo hru se naše a herní kreslení neliší, zbývá prověřit ve hře se zapnutým reflektorem
+- [x] Obsah displejů v kabině po rozjezdu zmizel, protože ho úprava brala jako stojící předmět. Teď se pohyb pozná hned v tom snímku, ve hře ověřeno za jízdy
+- [ ] Reflektor mašiny skoro neosvítí výhybky. Dělá to i samotná hra: výhybky jsou plochá deska s namalovanými pražci, zatímco běžná kolej má pražce prostorové. Vylepšit spolu s vlastními světly
 - [ ] Skla vozidel a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
-- [ ] Rychlejší načítání jízdy: trvá asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptá, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`). Hotové mimo hru, zbývá změřit
+- [ ] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Dál vynechat poškozené soubory objektů, kvůli kterým hra při každém načtení staví celé knihovny znovu
 - [ ] Vlastní načítání tratě místo čtverců hry
 - [ ] Stromy za hranicí načtené tratě
 

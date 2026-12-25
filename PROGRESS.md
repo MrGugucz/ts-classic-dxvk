@@ -48,7 +48,6 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
 - [ ] Vlastní načítání tratě místo čtverců hry
 - [ ] Stromy za hranicí načtené tratě
-- [ ] Lesy tam, kde je autor tratě nepostavil, z mapových podkladů
 
 ### Vzhled
 

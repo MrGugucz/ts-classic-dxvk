@@ -45,11 +45,14 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Kabina: FPS jsou v ní nižší než venku. Hra ji kreslí po jednom kuse, 260 kreslení a asi 1,35 ms na snímek. Proti pohledu zvenku je snímek o 2,8 ms delší
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, zbývá zkontrolovat za jízdy
-- [ ] Ovladače kabiny kreslí hra do všech pěti vrstev stínů, celkem přes 700 kreslení na snímek. Do dvou nejvzdálenějších už nepůjdou (`kabina_stiny=3`), hotové mimo hru, zbývá změřit ve hře
+- [ ] Ovladače kabiny kreslila hra do všech pěti vrstev stínů, celkem přes 700 kreslení na snímek. Do dvou nejvzdálenějších už nejdou (`kabina_stiny=3`). Ve hře změřeno v kabině: 54,5 → 56,8 FPS. Zbývá se podívat na jejich stíny na slunci
+- [ ] Obsah displejů v kabině po rozjezdu zmizel, protože ho úprava brala jako stojící předmět. Teď se pohyb pozná hned v tom snímku. Mimo hru opravené, zbývá ověřit za jízdy
+- [ ] Reflektor mašiny neosvítí výhybky. Mimo hru se naše a herní kreslení neliší, zbývá prověřit ve hře se zapnutým reflektorem
 - [ ] Skla vozidel a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
+- [ ] Rychlejší načítání jízdy: trvá asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptá, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`). Hotové mimo hru, zbývá změřit
 - [ ] Vlastní načítání tratě místo čtverců hry
 - [ ] Stromy za hranicí načtené tratě
 

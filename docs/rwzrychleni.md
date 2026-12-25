@@ -48,7 +48,7 @@ Ve hře na stejném místě: znovu hledáno 0 %, světla 5,4 → 3,85 ms na sní
 
 Zhasnutá světla se navíc kontrolují jen jednou za 8 snímků (`svetla_po=8`, 1 = původní chování, mění se za běhu). Světlo, které svítilo v posledních 300 snímcích, se kontroluje pořád, takže rozsvícení se zpozdí nejvýš o 7 snímků. Střídáním za běhu na jednom místě: 29,4 → 27,6 ms na snímek (34,0 → 36,3 FPS). Z 12 300 světel jich hra 2 800 hlásí jako svítící i v poledne, zbylá cena je hlavně v nich.
 
-Záblesky dál, než je jejich dosah, hra zahodí až po všech dotazech. `svetla_daleko=1` si po kontrole pamatuje, o kolik je záblesk za hranicí, a ptá se znovu, až když tu vzdálenost mohla dohnat kamera (měří se každý snímek, i skok) nebo světlo samo (počítá se 8 m na snímek), nejdéle za 64 snímků. Zkouška mimo hru: vynechá se 93 % dotazů a nechybí ani jeden záblesk. Ve hře zatím neměřeno.
+Záblesky dál, než je jejich dosah, hra zahodí až po všech dotazech. `svetla_daleko=1` si po kontrole pamatuje, o kolik je záblesk za hranicí, a ptá se znovu, až když tu vzdálenost mohla dohnat kamera (měří se každý snímek, i skok) nebo světlo samo (počítá se 8 m na snímek), nejdéle za 64 snímků. Zkouška mimo hru: vynechá se 93 % dotazů a nechybí ani jeden záblesk. Ve hře na jednom místě ušetří 1,8 ms na snímek.
 
 **Známé omezení:** zapnutí reflektoru u existující součásti se na seznamu nepozná, projeví se až při další kontrole.
 
@@ -67,10 +67,10 @@ Ve dne se ukázalo, že tudy jde i obloha.
 
 ## Hledání pod myší a trať mimo záběr
 
-Ve hře zatím neměřeno, mimo hru vyzkoušeno na skutečném kódu hry.
+Myš a trať jsou vyzkoušené mimo hru na skutečném kódu hry. Ve hře na jednom místě ušetřila myš 1,0 ms a `predem` 0,6 ms na snímek.
 
 - `mys=1`: při pohledu zvenku hra každý druhý snímek hledá, na co ukazuje myš, a projde kvůli tomu trať i scenérii. Určuje tím jen tvar kurzoru. Stačí to po 4 snímcích při pohybu myši a jinak po 16.
-- `trat_mimo=1`: hra prochází i úseky trati, které nejsou vidět. Něco udělat tam může jen u mostů, tunelů a při dopočítání velikosti úseku. Kde nic z toho není, seznam dílků se přeskočí a občas se ověří znovu.
+- `trat_mimo=1`: hra prochází i úseky trati, které nejsou vidět. Něco udělat tam může jen u mostů, tunelů a při dopočítání velikosti úseku. Kde nic z toho není, seznam dílků se přeskočí a občas se ověří znovu. První verze ve hře nic nepřeskočila, opravená zatím není změřená.
 - `predem=1`: předměty scenérie chodí každý snímek skoro ve stejném pořadí, takže se jejich paměť vyžádá dopředu.
 
 ## Jak se kód zapojuje

@@ -38,7 +38,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Přesná hloubka hlavní scény: v dálce už se neperou koleje, zem a domy
 - [x] Pražce se v dálce netopí v násypu
 - [x] Kolejnice a násyp po dávkách (samy FPS nepřidaly, hra na ně potřebovala jen 0,7 ms)
-- [ ] **Rozdělané:** Zrychlení našeho kreslení: mimo hru hotové, zbývá změřit ve hře
+- [x] Levnější naše kreslení: kolejnice už FPS neubírají
 - [ ] Výhybky a další kusy trati
 - [ ] Terén a vzdálená krajina
 - [ ] Tráva
@@ -77,6 +77,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Rozsvícení a zhasnutí reflektoru ověřené ve hře v noci
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
+- [ ] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: skripty trati a vlaků, z části hledání návěstidel po trati
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.

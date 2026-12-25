@@ -74,6 +74,11 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Záblesky na dlouhých tratích: přes 12 000 světel přeteklo paměť s 8 192 místy. Po zvětšení 5,4 → 3,85 ms na snímek
 - [x] Zhasnutá světla kontrolovat jen jednou za 8 snímků: 1,9 ms na snímek na dlouhé trati
 - [x] Rozsvícení a zhasnutí reflektoru ověřené ve hře v noci
+- [ ] **Rozdělané:** Čtyři zrychlení najednou, mimo hru vyzkoušená, ve hře zatím neměřená:
+  - hledání předmětu pod myší jen občas místo každého druhého snímku
+  - záblesky dál, než jsou vidět, se nekontrolují, dokud k nim kamera nemůže dojet
+  - úseky trati mimo záběr, kde není co dělat, se neprocházejí
+  - paměť pro scenérii a naše kreslení se vyžádá dopředu
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [ ] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: skripty trati a vlaků, z části hledání návěstidel po trati

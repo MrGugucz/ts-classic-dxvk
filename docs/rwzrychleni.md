@@ -92,9 +92,9 @@ Zatím vyzkoušené jen mimo hru.
 
 Terén někdy zakryje ústí tunelu. Hra do terénu pro tunel vyřízne díru a po každé přestavbě kusu terénu ji má vyříznout znovu. Tunely se proto u terénu přihlásí k odběru hlášení o přestavbách. Terén ale potom celý seznam odběratelů smaže, takže se tunely o dalších přestavbách nedozví a kus postavený po prvním řezu zůstane celý.
 
-I kdyby hlášení chodila, může se kus přestavět zrovna ve chvíli, kdy se řeže. Poznámka o novém řezu se pak ztratí.
-
-- `tunely=1`: každý snímek se zkontroluje, že jsou tunely k odběru přihlášené. Když nejsou, přihlásí se znovu funkcí hry a všechny se vyříznou ještě jednou. Přestavba během řezání se pozná a tunel se vyřízne znovu. Obě chyby umí zkouška mimo hru se skutečným kódem hry vyvolat, s opravou nezůstal zazděný žádný tunel. První verze řešila jen přestavbu během řezání a ve hře nepomohla. Tahle ve hře zatím ověřená není.
+- `tunely=1`: každý snímek se zkontroluje, že jsou tunely k odběru přihlášené. Když nejsou, přihlásí se znovu funkcí hry a všechny se vyříznou ještě jednou. Zkouška mimo hru se skutečným kódem hry chybu vyvolá a s opravou zmizí.
+- **Ve hře ověřeno** na tunelu, který byl předtím zazděný. Za dvě minuty od načtení přišlo 1 149 hlášení o přestavbě, stačilo na ně 16 řezů a nejdelší trval 0,69 ms.
+- První verze hlídala jen přestavbu během řezání a ve hře nepomohla. Řez i přestavba tam běží na jednom vlákně, takže se nepotkají. Hlídání v kódu zůstalo.
 - **Související chyba v DXVK:** když se kreslí z bufferu, který hra právě přepisuje, dokončená změna se na grafiku už nenahrála. Naše DXVK ji teď po dopsání nahraje znovu.
 
 ## Jak se kód zapojuje

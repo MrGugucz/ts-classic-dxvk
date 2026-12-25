@@ -41,7 +41,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Levnější naše kreslení: kolejnice už FPS neubírají
 - [ ] Výhybky a další kusy trati: hotové mimo hru, zbývá ověřit ve hře
 - [ ] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, obraz mimo hru stejný, zbývá ověřit ve hře
-- [ ] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. První oprava mířila jinam a ve hře nepomohla, druhá je hotová mimo hru a zbývá ověřit ve hře
+- [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
 - [ ] Kabina: FPS jsou v ní nižší než venku, zjistit proč
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci, vlaky, silniční provoz a kabina

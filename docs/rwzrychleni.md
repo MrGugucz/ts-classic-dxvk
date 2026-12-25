@@ -80,6 +80,13 @@ Zatím vyzkoušené jen mimo hru.
 - `trava=1`: hra každý snímek řadí podle vzdálenosti 1024 políček kolem kamery, i když většinou žádnou trávu nemají. Teď se řadí jen ta plná. Pořadí kreslení je stejné, řazení trvá v průměru necelou polovinu.
 - `teren=1`: knihovna jen řekne našemu DXVK, kdy se kreslí terén. Skládání popisuje [kreslení objektů](kresleni.md#výhybky-a-terén).
 
+## Zazděné tunely
+
+Terén někdy zakryje ústí tunelu. Hra do terénu pro tunel vyřízne díru a po každé přestavbě kusu terénu si poznamená, že ji má vyříznout znovu. Když se ale kus přestaví zrovna ve chvíli, kdy se řeže, poznámka se ztratí a díra už nevznikne.
+
+- `tunely=1`: přestavba během řezání se pozná a tunel se vyřízne znovu. Zkouška mimo hru se skutečným kódem hry a dvěma vlákny: bez opravy zůstaly z milionu přestaveb desítky tunelů zazděné, s ní žádný. Ve hře zatím neověřeno.
+- **Související chyba v DXVK:** když se kreslí z bufferu, který hra právě přepisuje, dokončená změna se na grafiku už nenahrála. Naše DXVK ji teď po dopsání nahraje znovu.
+
 ## Jak se kód zapojuje
 
 - Pětibajtové `call rel32` se přesměruje na kousek paměti do 2 GB od knihovny hry a odtud skokem do naší funkce.

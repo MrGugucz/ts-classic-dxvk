@@ -41,6 +41,8 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Levnější naše kreslení: kolejnice už FPS neubírají
 - [ ] Výhybky a další kusy trati: hotové mimo hru, zbývá ověřit ve hře
 - [ ] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, obraz mimo hru stejný, zbývá ověřit ve hře
+- [ ] Tunely zakryté terénem: hra někdy ztratí díru, kterou pro tunel vyřízla. Opraveno mimo hru, zbývá ověřit ve hře
+- [ ] Kabina: FPS jsou v ní nižší než venku, zjistit proč
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci, vlaky, silniční provoz a kabina
 - [ ] Voda, obloha, světla a efekty

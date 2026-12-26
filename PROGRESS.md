@@ -47,13 +47,13 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, zbývá zkontrolovat za jízdy
 - [ ] Ovladače kabiny kreslila hra do všech pěti vrstev stínů, celkem přes 700 kreslení na snímek. Do dvou nejvzdálenějších už nejdou (`kabina_stiny=3`). Ve hře změřeno v kabině: 54,5 → 56,8 FPS. Zbývá se podívat na jejich stíny na slunci
 - [x] Obsah displejů v kabině po rozjezdu zmizel, protože ho úprava brala jako stojící předmět. Teď se pohyb pozná hned v tom snímku, ve hře ověřeno za jízdy
-- [ ] Reflektor mašiny skoro neosvítí výhybky, dělá to i samotná hra. Výhybky jsou plochá deska a hra počítá jas jen z úhlu dopadu. DXVK teď přidává, že hrubý povrch vrací část světla ke zdroji (`reflektor=35`). Mimo hru svítí výhybky jako okolní pražce, zbývá ověřit ve hře
-- [ ] Propad ze 120 na 15 FPS u velkých lesů. Měnitelné buffery se nevešly do 256 MB paměti karty, kam smí procesor přímo psát, a karta je četla přes sběrnici. Navíc šel do každé vrstvy stínů celý les. Buffery jdou teď do běžné paměti karty a les se kreslí po čtvercích. Přehraný snímek: 160 → 14 ms, obraz stejný. Zbývá ověřit ve hře
+- [x] Reflektor mašiny skoro neosvítil výhybky, dělá to i samotná hra. Výhybky jsou plochá deska a hra počítá jas jen z úhlu dopadu. DXVK teď přidává, že hrubý povrch vrací část světla ke zdroji (`reflektor=35`). Výhybky svítí jako okolní pražce
+- [x] Propad ze 120 na 15 FPS u velkých lesů. Měnitelné buffery se nevešly do 256 MB paměti karty, kam smí procesor přímo psát, a karta je četla přes sběrnici. Navíc šel do každé vrstvy stínů celý les. Buffery jdou teď do běžné paměti karty a les se kreslí po čtvercích. Přehraný snímek: 160 → 14 ms, obraz stejný. Ve hře v lesích 55 až 150 FPS
 - [ ] Skla vozidel a kabina
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
-- [ ] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Další dvě úpravy čekají na změření ve hře: poškozené soubory objektů se přeskočí, takže hra kvůli nim nestaví celé knihovny znovu (`knihovny=1`, asi 1,6 s), a knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`, odhad 6 s)
+- [ ] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`, zbývá ověřit ve hře). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`), ve hře běží, zbývá změřit přínos
 - [ ] Vlastní načítání tratě místo čtverců hry
 - [ ] Stromy za hranicí načtené tratě
 

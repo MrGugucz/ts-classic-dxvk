@@ -42,14 +42,14 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Výhybky a další kusy trati: hotové mimo hru, zbývá ověřit ve hře
 - [ ] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, obraz mimo hru stejný, zbývá ověřit ve hře
 - [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
-- [ ] Kabina: FPS jsou v ní nižší než venku, snímek je o 2,8 ms delší. Kreslení po dávkách by nepomohlo: z 1,35 ms je Direct3D jen asi 0,1 ms, zbytek je procházení modelů. Hra proto dostává části modelů připravené dopředu (`uzly_predem=1`) a páky a budíky kreslí do stínů jednou místo třikrát (`ovladace_jednou=1`). Zbývá změřit ve hře
+- [ ] Kabina: FPS jsou v ní nižší než venku, snímek je o 2,8 ms delší. Kreslení po dávkách by nepomohlo: z 1,35 ms je Direct3D jen asi 0,1 ms, zbytek je procházení modelů. Páky a budíky proto hra kreslí do stínů jednou místo třikrát (`ovladace_jednou=1`), ve hře to ušetří 0,65 ms na snímek. Příprava částí modelů dopředu (`uzly_predem`) ve hře nepomohla a je vypnutá
 - [ ] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Zbývá ověřit ve hře
 - [ ] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, zbývá zkontrolovat za jízdy
 - [ ] Ovladače kabiny kreslila hra do všech pěti vrstev stínů, celkem přes 700 kreslení na snímek. Do dvou nejvzdálenějších už nejdou (`kabina_stiny=3`). Ve hře změřeno v kabině: 54,5 → 56,8 FPS. Zbývá se podívat na jejich stíny na slunci
 - [x] Obsah displejů v kabině po rozjezdu zmizel, protože ho úprava brala jako stojící předmět. Teď se pohyb pozná hned v tom snímku, ve hře ověřeno za jízdy
 - [x] Reflektor mašiny skoro neosvítil výhybky, dělá to i samotná hra. Výhybky jsou plochá deska a hra počítá jas jen z úhlu dopadu. DXVK teď přidává, že hrubý povrch vrací část světla ke zdroji (`reflektor=35`). Výhybky svítí jako okolní pražce
 - [x] Propad ze 120 na 15 FPS u velkých lesů. Měnitelné buffery se nevešly do 256 MB paměti karty, kam smí procesor přímo psát, a karta je četla přes sběrnici. Navíc šel do každé vrstvy stínů celý les. Buffery jdou teď do běžné paměti karty a les se kreslí po čtvercích. Přehraný snímek: 160 → 14 ms, obraz stejný. Ve hře v lesích 55 až 150 FPS
-- [ ] Skla vozidel: kreslí je dál hra, protože záleží na pořadí a mlze. Kvůli sklu ale procházela i pevné části, které už kreslí DXVK, a ty se teď přeskakují (`skla=1`). Zbývá ověřit ve hře, celá skla převezmeme s vlastní mlhou
+- [ ] Skla vozidel: kreslí je dál hra, protože záleží na pořadí a mlze. Kvůli sklu ale procházela i pevné části, které už kreslí DXVK, a ty se teď přeskakují (`skla=1`), ve hře to ušetří 0,55 ms na snímek. Zbývá zkontrolovat obraz, celá skla převezmeme s vlastní mlhou
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
@@ -96,7 +96,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: velkou část bralo zapomenuté měření skriptů (další řádek). Po jeho vypnutí už FPS na začátku nízké nejsou
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
 - [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře změřeno v kabině: 50,7 → 54,9 FPS. Zbývá se podívat na závory ve hře
-- [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, zbývá ověřit ve hře
+- [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, ve hře zatím jen 0,23 ms, protože se obnovují zbytečně často. Oprava je hotová, zbývá ji změřit
 - [ ] Nápad: volání Direct3D přesunout na další jádro (naše DXVK teď zabírá na hlavním vlákně 5 až 6 ms)
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře

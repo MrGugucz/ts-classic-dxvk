@@ -153,7 +153,16 @@ Modul nerozhoduje podle mapy ani názvu objektu, ale podle shaderu a stavů kres
 | `TrainViewFacingFlora` | 1 476 | ne | ano |
 | `TrainLightMapWithDiffuse` | 685 | neověřeno | neověřeno |
 
-Omezení: počítá se s pěti vrstvami stínů, tedy s nastavením na maximum.
+Pět vrstev stínů máme i při nižší volbě ve hře (`stiny_plne=1` v `rwzrychleni.ini`).
+
+#### Vzdálené vrstvy z paměti a delší stíny
+
+Všechno je zatím zkoušené jen na přehraných snímcích.
+
+- **Vzdálené vrstvy** (`mezipamet=1`): první dvě vrstvy se kreslí každý snímek, další po 8, 16 a 32 snímcích nebo když se v nich něco změní. Vlaky se do nich kreslí pořád. Na procesoru to ušetří asi 1 ms na snímek.
+- **Nízké slunce** (`dlouhe=1`): předmět mimo dosah vrhá stín, když jeho délka podle výšky slunce dosáhne do obrazu.
+- **Kolejnice** (`rezerva_sklon=75`, `koleje_predsun=100`): jejich stín mazala rezerva proti vlastnímu zastínění, která počítala s dvakrát hrubší mapou hry. Teď pokračuje i dál než 44 m od kamery.
+- **Páky a budíky v kabině** (`ovladace_jednou=1`): hra je kreslí do jedné vrstvy a do bližších si je rozdělíme sami.
 
 Co bude těžké:
 

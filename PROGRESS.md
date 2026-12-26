@@ -19,7 +19,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Průhledné textury ve stínech: listí a zábradlí
 - [ ] Těžší případ: nízké slunce a vysoký předmět celý za kamerou. Hotové (`dlouhe=1`): předmět se nechá, když jeho stín podle výšky slunce dosáhne do obrazu. Zbývá ověřit ve hře. Předmět, který od načtení nebyl ani jednou v záběru, stín zatím nemá
 - [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, v hustém lese v 1,37 %. První zkouška ve hře v Chebu přidala asi 4 FPS. Chybějící stíny řídkých stromů a bran nad kolejemi jsou opravené, kabina i jízda ve hře bez chyb. Zbývají stíny vozů mimo záběr (další řádek)
-- [ ] Stíny věcí mimo záběr: držáky drátů a vozy ztrácely stín, jakmile na ně kamera neviděla. Držáky naše úprava považovala za jedoucí věc a vozy mimo záběr do stínů nikdo neposílal. Opravené (`vozy_mimo=1`), zbývá ověřit ve hře
+- [ ] Stíny věcí mimo záběr: držáky drátů a vozy ztrácely stín, jakmile na ně kamera neviděla. Držáky naše úprava považovala za jedoucí věc a vozy mimo záběr do stínů nikdo neposílal. Opravené (`vozy_mimo=1`). První verze stála ve hře 1,7 ms na snímek, levnější posílá jen vozy, jejichž stín dosáhne do obrazu. Zbývá ji změřit a ověřit ve hře
 - [ ] Stíny navíc proti hře: stromy v dálce, zeleň otočená ke kameře, trolejové dráty, dvakrát jemnější mapa. Hotové na přehraných snímcích, zbývá ověřit ve hře a na jiné trati
 - [x] Hra při našich stínech nepřipravuje svoje: asi o 5 ms kratší snímek. Vlastní stíny jsou teď stejně rychlé jako herní
 - [x] Tma v tunelech: díly kolejí stíní z obou stran, vlaky a terén podle herního seznamu
@@ -44,7 +44,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, za jízdy bez chyb
 - [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
 - [ ] Po druhém načtení jízdy bez restartu hry klesly FPS: asi 4 000 domů a stromů zůstalo na hře, protože se jejich polohy počítaly od středu světa z minulé jízdy. Opravené, zbývá ověřit ve hře
-- [ ] S herními stíny (`rezim=0`) mizely stožáry, stromy a domy: počítadlo částí si spletlo frontu stínů s hlavní. Opravené, zbývá ověřit ve hře
+- [x] S herními stíny (`rezim=0`) mizely stožáry, stromy a domy: počítadlo částí si spletlo frontu stínů s hlavní. Opravené, ve hře ověřené
 - [ ] Kabina: FPS jsou v ní nižší než venku, snímek je o 2,8 ms delší. Kreslení po dávkách by nepomohlo: z 1,35 ms je Direct3D jen asi 0,1 ms, zbytek je procházení modelů. Páky a budíky proto hra kreslí do stínů jednou místo třikrát (`ovladace_jednou=1`), ve hře to ušetří 0,65 ms na snímek. Příprava částí modelů dopředu (`uzly_predem`) ve hře nepomohla a je vypnutá
 - [x] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Za jízdy bez chyb
 - [x] Pohyblivé věci: vlaky, vozidla a silniční provoz kreslí DXVK s polohou ze hry v každém snímku (`hybne=1`). Mimo hru se liší jen v desítkách osamocených bodů, ve hře běží bez chyb. FPS v kabině nepřidaly, za jízdy bez chyb

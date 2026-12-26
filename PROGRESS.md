@@ -1,12 +1,19 @@
 # Přehled postupu
 
-Stav k 26. 12. 2026.
+Stav k 27. 12. 2026.
 
 `[x]` hotovo a ověřené, `[ ]` čeká nebo je rozdělané, ~~přeškrtnuté~~ zamítnuto.
 
 ## Právě teď: vlastní DXVK
 
 Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Pořadí: nejdřív kreslení všech objektů, vzhled až potom.
+
+### Důležité, na řadě jako první
+
+- [ ] Vlastní načítání: modely domů a stromů, jejich textury, materiály a polohy číst přímo ze souborů tratě na vedlejším vlákně. Dálka pak nebude čekat, až stejný předmět nakreslí hra
+- [ ] Rozdělit lesy na víc menších částí: každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz
+- [ ] Cukání za jízdy: 74 záseků po 50 až 90 ms za 41 s, většinou když hra po čtvercích přidává předměty na hlavním vlákně. Vlastní načítání jí má tuhle práci vzít
+- [ ] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km): lesy ve hře ověřené, domy a stromy z dálky zčásti chybí a objeví se až po přiblížení. Oprava hotová, zbývá ověřit ve hře
 
 ### Technika
 
@@ -63,9 +70,6 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`). Ve hře na stejné jízdě: 69 s → 14 s bez zbytečné stavby → 8 s na 4 jádrech
 - [ ] Velké tratě se pořád načítají asi 130 s
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
-- [ ] Vlastní načítání tratě místo čtverců hry
-- [ ] Stromy za hranicí načtené tratě
-- [ ] Modely, které hra poblíž nemá, si načíst přímo ze souborů (model, textury a materiál), aby se v dálce objevily i bez naučení ze hry
 
 ### Vzhled
 

@@ -17,10 +17,11 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Zachytit kreslení: modely, polohy, textury, shadery. Jeden snímek má asi 11 000 kreslení.
 - [x] Zkušební stínová mapa ze zachycených modelů, počítaná mimo hru: ve čtyřech pohledech chybí nejvýš 0,06 % stínů
 - [x] Průhledné textury ve stínech: listí a zábradlí
-- [ ] Těžší případ: nízké slunce a vysoký předmět celý za kamerou. Hotové (`dlouhe=1`): předmět se nechá, když jeho stín podle výšky slunce dosáhne do obrazu. Zbývá ověřit ve hře. Předmět, který od načtení nebyl ani jednou v záběru, stín zatím nemá
-- [ ] **Rozdělané:** Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, v hustém lese v 1,37 %. První zkouška ve hře v Chebu přidala asi 4 FPS. Chybějící stíny řídkých stromů a bran nad kolejemi jsou opravené, kabina i jízda ve hře bez chyb. Zbývají stíny vozů mimo záběr (další řádek)
+- [x] Těžší případ: nízké slunce a vysoký předmět celý za kamerou. Hotové (`dlouhe=1`): předmět se nechá, když jeho stín podle výšky slunce dosáhne do obrazu. Ve hře ověřeno v 18 hodin, stíny při otáčení kamery nemizí
+- [ ] Předmět, který od načtení jízdy nebyl ani jednou v záběru, stín zatím nemá
+- [x] Stínová mapa přímo v DXVK na grafice. Na přehraných snímcích se obraz od herního liší v 0,04–0,32 % pixelů, v hustém lese v 1,37 %. První zkouška ve hře v Chebu přidala asi 4 FPS. Chybějící stíny řídkých stromů a bran nad kolejemi jsou opravené, kabina i jízda ve hře bez chyb. Stíny vozů mimo záběr řeší další řádek
 - [x] Stíny věcí mimo záběr: držáky drátů a vozy ztrácely stín, jakmile na ně kamera neviděla. Držáky naše úprava považovala za jedoucí věc a vozy mimo záběr do stínů nikdo neposílal. Opravené (`vozy_mimo=1`). Ve hře ověřené. Posílají se jen vozy, jejichž stín dosáhne do obrazu, takže to místo 1,7 ms na snímek stojí asi 0,5 ms
-- [ ] Stíny navíc proti hře: stromy v dálce, zeleň otočená ke kameře, trolejové dráty, dvakrát jemnější mapa. Hotové na přehraných snímcích, zbývá ověřit ve hře a na jiné trati
+- [x] Stíny navíc proti hře: stromy v dálce, zeleň otočená ke kameře, trolejové dráty, dvakrát jemnější mapa. Ve hře projeté v Praze bez chyb
 - [x] Hra při našich stínech nepřipravuje svoje: asi o 5 ms kratší snímek. Vlastní stíny jsou teď stejně rychlé jako herní
 - [x] Tma v tunelech: díly kolejí stíní z obou stran, vlaky a terén podle herního seznamu
 - [x] Problikávání světla v kabině a kolísání FPS za jízdy: opravy nasazené, ve hře bez potíží (časy snímků za jízdy neměřené)
@@ -56,8 +57,11 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
-- [ ] Občasný pád při startu hry s hláškou „OUT OF MEMORY“: paměť nechybí. Hra při startu znovu ukládá odebírané scénáře ze Steam Workshopu na všech jádrech naráz a čtení XML na to není stavěné: vlákna si přepisují text i pozice v seznamech. Někdy spadne, a i když nespadne, texty ve scénářích často rozbije. Naše DLL to hlídá (`zamek_cteni=1`, `zamek_seznamu=1`). Mimo hru: bez opravy pád pokaždé, s ní 2 720 souborů bez chyby. První start ve hře v pořádku a scénáře se zapsaly správně, zbývá víc startů
-- [ ] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`). Ve hře na stejné jízdě: 69 s → 14 s bez zbytečné stavby → 8 s na 4 jádrech
+- [x] Díly mašiny (cedulka, světla, skla) při zoomu a pohybu kamery poskakovaly: naše DXVK je mělo až o 3 cm jinde než hra a při zoomu je hře vracelo. Opraveno a ve hře ověřeno
+- [x] Reflektor při pohledu od mašiny přestal svítit na zem: hra má na světlo tři shadery a naše úprava znala jen jeden. Opraveno a ve hře ověřeno
+- [ ] Občasný pád při startu hry s hláškou „OUT OF MEMORY“: paměť nechybí. Hra při startu znovu ukládá odebírané scénáře ze Steam Workshopu na všech jádrech naráz a čtení XML na to není stavěné: vlákna si přepisují text i pozice v seznamech. Někdy spadne, a i když nespadne, texty ve scénářích často rozbije. Naše DLL to hlídá (`zamek_cteni=1`, `zamek_seznamu=1`). Mimo hru: bez opravy pád pokaždé, s ní 2 720 souborů bez chyby. Ve hře zatím dva starty v pořádku a scénáře se zapisují správně. Pád byl jen občasný, takže zbývá víc startů
+- [x] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`). Ve hře na stejné jízdě: 69 s → 14 s bez zbytečné stavby → 8 s na 4 jádrech
+- [ ] Velké tratě se pořád načítají asi 130 s
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
 - [ ] Vlastní načítání tratě místo čtverců hry
 - [ ] Stromy za hranicí načtené tratě
@@ -94,14 +98,14 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
   - záblesky dál, než jsou vidět, se nekontrolují, dokud k nim kamera nemůže dojet: 1,8 ms na snímek
   - hledání předmětu pod myší jen občas místo každého druhého snímku: 1,0 ms
   - paměť pro scenérii se vyžádá dopředu: 0,6 ms
-- [ ] **Rozdělané:** Úseky trati mimo záběr, kde není co dělat, se neprocházejí. První verze ve hře nic nepřeskočila, opravená zatím není změřená
+- [x] Úseky trati mimo záběr, kde není co dělat, se neprocházejí. Ve hře ušetří 0,55 ms na snímek
 - [x] Rozbor scenérie. ~~Řazení podle materiálů~~ by dalo asi 1 FPS, nevyplatí se.
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [x] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: velkou část bralo zapomenuté měření skriptů (další řádek). Po jeho vypnutí už FPS na začátku nízké nejsou
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
 - [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře změřeno v kabině: 50,7 → 54,9 FPS. Zbývá se podívat na závory ve hře
-- [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, ve hře zatím jen 0,23 ms, protože se obnovují zbytečně často. Oprava je hotová, zbývá ji změřit
-- [x] Naše kreslení scenerie a stínů běží na dalších jádrech procesoru (`vlakna=7`): v kabině na velkém nádraží 22,3 → 17,7 ms na snímek, asi 45 → 56 FPS. Zbývá projet za jízdy
+- [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, ve hře zatím jen 0,23 ms, protože se obnovují zbytečně často. Po opravě se obnovují skoro tak zřídka, jak mají, ale od té doby, co stíny běží na jiném jádru, to snímek nezkracuje (13,4 ms zapnuté, 12,7 ms vypnuté, kolísání asi 1 ms). Změřit znovu a případně vypnout
+- [x] Naše kreslení scenerie a stínů běží na dalších jádrech procesoru (`vlakna=7`): v kabině na velkém nádraží 22,3 → 17,7 ms na snímek, asi 45 → 56 FPS. Projeté z hlavního nádraží do Libně
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.

@@ -157,11 +157,13 @@ Pět vrstev stínů máme i při nižší volbě ve hře (`stiny_plne=1` v `rwzr
 
 #### Vzdálené vrstvy z paměti a delší stíny
 
-Všechno je zatím zkoušené jen na přehraných snímcích.
+Vrstvy z paměti, kolejnice a ovladače jsou vyzkoušené i při jízdě ve hře, vozy mimo záběr zatím ne.
 
 - **Vzdálené vrstvy** (`mezipamet=1`): první dvě vrstvy se kreslí každý snímek, další po 8, 16 a 32 snímcích nebo když se v nich něco změní. Vlaky se do nich kreslí pořád. Na procesoru to ušetří asi 1 ms na snímek.
 - **Nízké slunce** (`dlouhe=1`): předmět mimo dosah vrhá stín, když jeho délka podle výšky slunce dosáhne do obrazu.
 - **Kolejnice** (`rezerva_sklon=75`, `koleje_predsun=100`): jejich stín mazala rezerva proti vlastnímu zastínění, která počítala s dvakrát hrubší mapou hry. Teď pokračuje i dál než 44 m od kamery.
+- **Vozy mimo záběr** (`vozy_mimo=1`): hra je do stínů pošle jednou, jen ty, které se už někdy pohnuly, a do ostatních vrstev si je rozdělíme sami.
+- **Co je pohyb:** kus, který zmizí a vedle se objeví stejný, se za pohyb počítá až po dvou podobných krocích. Držáky trolejového vedení visí po dvou a při otáčení kamery vypadaly jako jedoucí věc, takže jejich stín mimo záběr mizel.
 - **Páky a budíky v kabině** (`ovladace_jednou=1`): hra je kreslí do jedné vrstvy a do bližších si je rozdělíme sami.
 
 Co bude těžké:

@@ -65,6 +65,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
 - [ ] Vlastní načítání tratě místo čtverců hry
 - [ ] Stromy za hranicí načtené tratě
+- [ ] Modely, které hra poblíž nemá, si načíst přímo ze souborů (model, textury a materiál), aby se v dálce objevily i bez naučení ze hry
 
 ### Vzhled
 

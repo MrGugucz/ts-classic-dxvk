@@ -56,6 +56,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Voda, obloha, světla a efekty
 - [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
+- [ ] Občasný pád při startu hry s hláškou „OUT OF MEMORY“: paměť nechybí. Hra při startu znovu ukládá odebírané scénáře ze Steam Workshopu na všech jádrech naráz a čtení XML na to není stavěné: vlákna si přepisují text i pozice v seznamech. Někdy spadne, a i když nespadne, texty ve scénářích často rozbije. Naše DLL to hlídá (`zamek_cteni=1`, `zamek_seznamu=1`). Mimo hru: bez opravy pád pokaždé, s ní 2 720 souborů bez chyby. První start ve hře v pořádku a scénáře se zapsaly správně, zbývá víc startů
 - [ ] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`). Ve hře na stejné jízdě: 69 s → 14 s bez zbytečné stavby → 8 s na 4 jádrech
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
 - [ ] Vlastní načítání tratě místo čtverců hry
@@ -100,7 +101,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
 - [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře změřeno v kabině: 50,7 → 54,9 FPS. Zbývá se podívat na závory ve hře
 - [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, ve hře zatím jen 0,23 ms, protože se obnovují zbytečně často. Oprava je hotová, zbývá ji změřit
-- [ ] Nápad: volání Direct3D přesunout na další jádro (naše DXVK teď zabírá na hlavním vlákně 5 až 6 ms)
+- [x] Naše kreslení scenerie a stínů běží na dalších jádrech procesoru (`vlakna=7`): v kabině na velkém nádraží 22,3 → 17,7 ms na snímek, asi 45 → 56 FPS. Zbývá projet za jízdy
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
 - [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.

@@ -15,8 +15,8 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - ~~Vlastní načítání domů a předmětů i zblízka~~ Není potřeba. Měření ukázalo, že čtverce s domy hra skládá na vedlejším vlákně. Cukalo jejich umísťování a mazání, a to řeší opravy níž. Co hra ještě nemá, kreslí dálka už od 250 m
 - [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows. Hotové a mimo hru ověřené: profily kolejí a silnic (přes tisíc souborů) na víc jádrech (`prurezy=1`). Zbývá zjistit, na co hra asi 2 s jen čeká
 - [ ] Delší dohled kolejí a náspů (`dohled_trati=2000`), ať v dálce nekončí dřív než krajina kolem nich. Hotové do 2 km, dál je hra nestaví. Čeká na vyzkoušení ve hře
-- [ ] Rozdělit lesy na víc menších částí (128 m a míň): každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz. Hotové, čeká na vyzkoušení ve hře
-- [ ] Všechny lesy kreslit sami od kabiny do 6 km, i ve stínech a v odrazu ve vodě (`lesy_vlastni=1`). Hra z každého lesa postaví jen pár stromů na ukázku. Mimo hru je obraz proti původním lesům stejný až na desítky bodů, ve hře se zkouší
+- [x] Rozdělit lesy na víc menších částí (128 m a míň): každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz. Ve hře ověřené
+- [x] Všechny lesy kreslit sami od kabiny do 6 km, i ve stínech a v odrazu ve vodě (`lesy_vlastni=1`). Hra z každého lesa postaví jen pár stromů na ukázku. Mimo hru je obraz proti původním lesům stejný až na desítky bodů. Ve hře ověřené
 - [x] Lesy a keře při velkém přiblížení mizely i zblízka. Kamera se počítala jen ze vzdáleného terénu a modely byly vypůjčené od hry. Opraveno, ve hře ověřeno
 - [x] Stromy při prvním načtení čtverce problikly. Hra les postaví dřív, než zapíše druhý druh stromu, a naše části se kvůli tomu skládaly dvakrát. Opraveno, ve hře ověřeno
 - [x] Kruh bez domů a stromů kolem 1,5 až 2 km. Skupina domů je v trati jeden předmět, ve hře je ale každý dům zvlášť: jakmile se první přiblížil, dálka přestala kreslit všechny. Teď se rozhoduje po domech. Ve hře ověřeno: z 2 510 předmětů v záběru nechybí žádný
@@ -31,10 +31,11 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Skrytý přepínač hry `-Multicore` (spouštěcí parametry ve Steamu): terén se počítá na 8 dalších vláknech. Ve hře změřeno: běžný snímek 17,9 → 14,5 ms, záseků o něco míň, ale stejně dlouhé
 - [ ] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`), čeká na vyzkoušení ve hře
 - [ ] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Čeká na vyzkoušení ve hře
-- [ ] Hlavní nádraží v Praze a další velké budovy mizely mezi 1 000 a 1 400 m. Předměty s poloměrem nad 90 m hra kreslí zvlášť a naše úprava o nich nevěděla. Opravené (`velke=1`), čeká na vyzkoušení ve hře
+- [ ] Hlavní nádraží v Praze a další velké budovy. Mizení mezi 1 000 a 1 400 m je opravené (`velke=1`), při pohybu ale dál problikávají, každá v jiné vzdálenosti. Příčina se hledá, zatím nejspíš částečně nakreslená budova, kterou dálka považuje za celou
 - [x] Odraz lesů ve vodě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Ve hře ověřené
-- [ ] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Čeká na vyzkoušení ve hře
-- [ ] Zbylé cukání při letu: v dálce se při něm vymění dílek terénu za podrobnější. Při létání po stejném kilometru to neseká, po delší době na stejném místě znovu ano. Najít příčinu
+- [x] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Ve hře ověřené
+- [ ] Zbylé cukání při letu: přichází ve shlucích asi po 1,3 s, vždy při přeletu dílku terénu 256 m. Přibývá v nich mazání předmětů, kolejí a nástupišť za kamerou. Zbývá rozložit do víc snímků i koleje a nástupiště
+- [ ] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina nalezená: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Oprava napsaná, čeká na vyzkoušení
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 
 ### Technika

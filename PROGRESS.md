@@ -32,7 +32,9 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`), čeká na vyzkoušení ve hře
 - [ ] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Čeká na vyzkoušení ve hře
 - [ ] Hlavní nádraží v Praze a další velké budovy mizely mezi 1 000 a 1 400 m. Předměty s poloměrem nad 90 m hra kreslí zvlášť a naše úprava o nich nevěděla. Opravené (`velke=1`), čeká na vyzkoušení ve hře
-- [ ] Odraz lesů ve vodě: náhrada byla hotová, ale ve hře se nespouštěla ani po první opravě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Zapojené tam, čeká na vyzkoušení ve hře
+- [x] Odraz lesů ve vodě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Ve hře ověřené
+- [ ] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Čeká na vyzkoušení ve hře
+- [ ] Zbylé cukání při letu: v dálce se při něm vymění dílek terénu za podrobnější. Při létání po stejném kilometru to neseká, po delší době na stejném místě znovu ano. Najít příčinu
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 
 ### Technika
@@ -107,6 +109,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 ### Nakonec
 
 - [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
+  - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
 - [ ] Balíček a zkouška na jiném počítači
 - [ ] Nápad: stavba tratí ve víc lidech po síti. Vývoj až po vydání stabilní v1. Nejdřív scenérie, protože ji už kreslí DXVK. Koleje, návěstidla a terén jsou těžší, počítá s nimi simulace
 

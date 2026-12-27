@@ -17,7 +17,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Delší dohled kolejí a náspů, ať v dálce nekončí dřív než krajina kolem nich. Dělá se spolu s lesy
 - [ ] Rozdělit lesy na víc menších částí: každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz
 - [ ] Cukání za jízdy: 74 záseků po 50 až 90 ms za 41 s, většinou když hra po čtvercích přidává předměty na hlavním vlákně. Vlastní načítání jí má tuhle práci vzít
-- [ ] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km): lesy ve hře ověřené, domy a stromy teď řeší vlastní načítání výš
+- [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 
 ### Technika
 
@@ -72,7 +72,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Reflektor při pohledu od mašiny přestal svítit na zem: hra má na světlo tři shadery a naše úprava znala jen jeden. Opraveno a ve hře ověřeno
 - [ ] Občasný pád při startu hry s hláškou „OUT OF MEMORY“: paměť nechybí. Hra při startu znovu ukládá odebírané scénáře ze Steam Workshopu na všech jádrech naráz a čtení XML na to není stavěné: vlákna si přepisují text i pozice v seznamech. Někdy spadne, a i když nespadne, texty ve scénářích často rozbije. Naše DLL to hlídá (`zamek_cteni=1`, `zamek_seznamu=1`). Mimo hru: bez opravy pád pokaždé, s ní 2 720 souborů bez chyby. Ve hře zatím dva starty v pořádku a scénáře se zapisují správně. Pád byl jen občasný, takže zbývá víc startů
 - [x] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`). Ve hře na stejné jízdě: 69 s → 14 s bez zbytečné stavby → 8 s na 4 jádrech
-- [ ] Velké tratě se pořád načítají asi 130 s
+- [x] ~~Velké tratě se pořád načítají asi 130 s~~ Číslo bylo špatně: byl to odhad ze záznamu, ne změřené načítání. Záznam z 27. 12. na trati se 172 tisíci předměty: od spuštění hry po první obraz tratě asi 48 s i s menu, samotné načtení jízdy z toho nejvýš asi 20 s
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
 
 ### Vzhled

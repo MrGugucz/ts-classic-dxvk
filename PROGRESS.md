@@ -14,7 +14,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Správné pořadí v dálce (`hloubka_spolecna=1`): domy a náspy prosvítaly přes stromy a naopak, protože hra kreslí blízké a vzdálené věci dvěma různými projekcemi. Ve hře ověřené
 - ~~Vlastní načítání domů a předmětů i zblízka~~ Není potřeba. Měření ukázalo, že čtverce s domy hra skládá na vedlejším vlákně. Cukalo jejich umísťování a mazání, a to řeší opravy níž. Co hra ještě nemá, kreslí dálka už od 250 m
 - [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows. Hotové a mimo hru ověřené: profily kolejí a silnic (přes tisíc souborů) na víc jádrech (`prurezy=1`). Zbývá zjistit, na co hra asi 2 s jen čeká
-- [ ] Delší dohled kolejí a náspů (`dohled_trati=2000`), ať v dálce nekončí dřív než krajina kolem nich. Hotové do 2 km, dál je hra nestaví. Čeká na vyzkoušení ve hře
+- [x] Delší dohled kolejí a náspů (`dohled_trati=2000`), ať v dálce nekončí dřív než krajina kolem nich. Hotové do 2 km, dál je hra nestaví. Ve hře ověřené
 - [x] Rozdělit lesy na víc menších částí (128 m a míň): každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz. Ve hře ověřené
 - [x] Všechny lesy kreslit sami od kabiny do 6 km, i ve stínech a v odrazu ve vodě (`lesy_vlastni=1`). Hra z každého lesa postaví jen pár stromů na ukázku. Mimo hru je obraz proti původním lesům stejný až na desítky bodů. Ve hře ověřené
 - [x] Lesy a keře při velkém přiblížení mizely i zblízka. Kamera se počítala jen ze vzdáleného terénu a modely byly vypůjčené od hry. Opraveno, ve hře ověřeno
@@ -74,7 +74,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Výhybky a další kusy trati, za jízdy bez chyb
 - [x] Terén a vzdálená krajina: asi 370 kreslení složeno do 10, za jízdy bez chyb
 - [x] Tunely zakryté terénem: hra si maže seznam, podle kterého má díru po přestavbě terénu vyříznout znovu. Oprava seznam vrací (`tunely=1`), ústí tunelu v Praze je ve hře otevřené
-- [ ] Po druhém načtení jízdy bez restartu hry klesly FPS: asi 4 000 domů a stromů zůstalo na hře, protože se jejich polohy počítaly od středu světa z minulé jízdy. Opravené, zbývá ověřit ve hře
+- [x] Po druhém načtení jízdy bez restartu hry klesly FPS: asi 4 000 domů a stromů zůstalo na hře, protože se jejich polohy počítaly od středu světa z minulé jízdy. Opravené, ve hře ověřené
 - [x] S herními stíny (`rezim=0`) mizely stožáry, stromy a domy: počítadlo částí si spletlo frontu stínů s hlavní. Opravené, ve hře ověřené
 - [ ] Kabina: FPS jsou v ní nižší než venku, snímek je o 2,8 ms delší. Kreslení po dávkách by nepomohlo: z 1,35 ms je Direct3D jen asi 0,1 ms, zbytek je procházení modelů. Páky a budíky proto hra kreslí do stínů jednou místo třikrát (`ovladace_jednou=1`), ve hře to ušetří 0,65 ms na snímek. Příprava částí modelů dopředu (`uzly_predem`) ve hře nepomohla a je vypnutá
 - [x] Tráva: hra ji rychleji řadí, kreslení jí zatím zůstává. Za jízdy bez chyb

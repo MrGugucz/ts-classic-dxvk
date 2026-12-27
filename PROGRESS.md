@@ -16,7 +16,8 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows
 - [ ] Delší dohled kolejí a náspů (`dohled_trati=2000`), ať v dálce nekončí dřív než krajina kolem nich. Hotové do 2 km, dál je hra nestaví. Čeká na vyzkoušení ve hře
 - [ ] Rozdělit lesy na víc menších částí (128 m a míň): každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz. Hotové, čeká na vyzkoušení ve hře
-- [ ] Všechny lesy kreslit sami od kabiny do 6 km, i ve stínech a v odrazu ve vodě (`lesy_vlastni=1`). Hra z každého lesa postaví jen pár stromů na ukázku. Mimo hru je obraz proti původním lesům stejný až na desítky bodů, čeká na vyzkoušení ve hře
+- [ ] Všechny lesy kreslit sami od kabiny do 6 km, i ve stínech a v odrazu ve vodě (`lesy_vlastni=1`). Hra z každého lesa postaví jen pár stromů na ukázku. Mimo hru je obraz proti původním lesům stejný až na desítky bodů, ve hře se zkouší
+- [ ] Lesy na chvíli mizely při načítání dalších čtverců a při velkém přiblížení i zblízka. Příčiny byly tři (stavba lesa na dvakrát, kamera počítaná jen ze vzdáleného terénu, modely vypůjčené od hry), opravené, zbývá ověřit ve hře
 - [ ] Krajina při letu dozadu na chvilku nezmizí a nenačte se znovu. Příčiny opravené, čeká na vyzkoušení ve hře
 - [ ] V launcheru: vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, má to být jeden přepínač
 - [ ] Cukání za jízdy: 74 záseků po 50 až 90 ms za 41 s, většinou když hra po čtvercích přidává předměty na hlavním vlákně. Vlastní načítání jí má tuhle práci vzít

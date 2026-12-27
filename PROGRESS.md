@@ -10,11 +10,13 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 
 ### Důležité, na řadě jako první
 
-- [ ] Vlastní načítání: modely domů a stromů, jejich textury, materiály a polohy číst přímo ze souborů tratě na vedlejším vlákně. Dálka pak nebude čekat, až stejný předmět nakreslí hra
+- [ ] Vlastní načítání do dálky (`krajina_soubory=1`): modely domů a stromů, jejich textury a polohy se čtou přímo ze souborů na vedlejším vlákně, dálka nečeká, až stejný předmět nakreslí hra. Model má 99 % viditelných předmětů 1,9 až 6 km daleko, dřív 49 %. Mimo hru ověřené, zbývá ověřit ve hře
+- [ ] Správné pořadí v dálce (`hloubka_spolecna=1`): domy a náspy prosvítaly přes stromy a naopak, protože hra kreslí blízké a vzdálené věci dvěma různými projekcemi. Na zachyceném snímku opravené, zbývá ověřit ve hře
+- [ ] Vlastní načítání i blízko: podrobné úrovně modelů ze souborů, hra pak nemusí přidávat předměty po čtvercích
 - [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows
 - [ ] Rozdělit lesy na víc menších částí: každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz
 - [ ] Cukání za jízdy: 74 záseků po 50 až 90 ms za 41 s, většinou když hra po čtvercích přidává předměty na hlavním vlákně. Vlastní načítání jí má tuhle práci vzít
-- [ ] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km): lesy ve hře ověřené, domy a stromy z dálky zčásti chybí a objeví se až po přiblížení. Oprava hotová, zbývá ověřit ve hře
+- [ ] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km): lesy ve hře ověřené, domy a stromy teď řeší vlastní načítání výš
 
 ### Technika
 

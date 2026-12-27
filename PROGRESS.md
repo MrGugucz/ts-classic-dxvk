@@ -11,6 +11,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 ### Důležité, na řadě jako první
 
 - [ ] Vlastní načítání: modely domů a stromů, jejich textury, materiály a polohy číst přímo ze souborů tratě na vedlejším vlákně. Dálka pak nebude čekat, až stejný předmět nakreslí hra
+- [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows
 - [ ] Rozdělit lesy na víc menších částí: každá se načte a zahodí sama podle vzdálenosti, místo aby naskočil celý les nebo čtverec naráz
 - [ ] Cukání za jízdy: 74 záseků po 50 až 90 ms za 41 s, většinou když hra po čtvercích přidává předměty na hlavním vlákně. Vlastní načítání jí má tuhle práci vzít
 - [ ] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km): lesy ve hře ověřené, domy a stromy z dálky zčásti chybí a objeví se až po přiblížení. Oprava hotová, zbývá ověřit ve hře

@@ -32,7 +32,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`), čeká na vyzkoušení ve hře
 - [ ] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Čeká na vyzkoušení ve hře
 - [ ] Hlavní nádraží v Praze a další velké budovy mizely mezi 1 000 a 1 400 m. Předměty s poloměrem nad 90 m hra kreslí zvlášť a naše úprava o nich nevěděla. Opravené (`velke=1`), čeká na vyzkoušení ve hře
-- [ ] Odraz lesů ve vodě: náhrada byla hotová, ale ve hře se nespouštěla. Opravené, čeká na vyzkoušení ve hře
+- [ ] Odraz lesů ve vodě: náhrada byla hotová, ale ve hře se nespouštěla ani po první opravě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Zapojené tam, čeká na vyzkoušení ve hře
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 
 ### Technika

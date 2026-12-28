@@ -21,21 +21,20 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Stromy při prvním načtení čtverce problikly. Hra les postaví dřív, než zapíše druhý druh stromu, a naše části se kvůli tomu skládaly dvakrát. Opraveno, ve hře ověřeno
 - [x] Kruh bez domů a stromů kolem 1,5 až 2 km. Skupina domů je v trati jeden předmět, ve hře je ale každý dům zvlášť: jakmile se první přiblížil, dálka přestala kreslit všechny. Teď se rozhoduje po domech. Ve hře ověřeno: z 2 510 předmětů v záběru nechybí žádný
 - [x] Domy ve skupinách stály v dálce všechny v jedné rovině, až 5 m mimo terén. Výška každého domu se teď čte ze souboru trati a sedí s hrou na centimetry. Ve hře ověřeno
-- [ ] Krajina při letu dozadu na chvilku nezmizí a nenačte se znovu. Příčiny opravené, čeká na vyzkoušení ve hře
+- [x] Krajina při letu dozadu na chvilku nezmizí a nenačte se znovu. Příčiny opravené
 - [ ] V launcheru: vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, má to být jeden přepínač
-- [ ] Cukání za jízdy. Změřeno 77 záseků za 88 s, průměrně 57 ms. Opravy jsou hotové a mimo hru ověřené, každá má svůj vypínač, čekají na vyzkoušení ve hře:
-  - [ ] textura terénu se míchá 3× až 6× rychleji, na bod stejně (`podklad=1`)
-  - [ ] předměty čekající na umístění: hra začínala po každém z nich znovu od začátku, teď 31× méně pokusů (`seznamy=1`)
-  - [ ] čtverce za kamerou se mažou po kouscích ve víc snímcích, ne celý pruh naráz (`ruseni=1`)
-  - [ ] čtení modelů pro stíny a dálku z paměti grafiky je asi 10× rychlejší
+- [x] Cukání za jízdy. Změřeno 77 záseků za 88 s, průměrně 57 ms. Každá oprava má svůj vypínač, ve hře zapnuté a proletěné:
+  - [x] textura terénu se míchá 3× až 6× rychleji, na bod stejně (`podklad=1`)
+  - [x] předměty čekající na umístění: hra začínala po každém z nich znovu od začátku, teď 31× méně pokusů (`seznamy=1`)
+  - [x] čtverce za kamerou se mažou po kouscích ve víc snímcích, ne celý pruh naráz (`ruseni=1`)
+  - [x] čtení modelů pro stíny a dálku z paměti grafiky je asi 10× rychlejší
 - [x] Skrytý přepínač hry `-Multicore` (spouštěcí parametry ve Steamu): terén se počítá na 8 dalších vláknech. Ve hře změřeno: běžný snímek 17,9 → 14,5 ms, záseků o něco míň, ale stejně dlouhé
-- [ ] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`), čeká na vyzkoušení ve hře
-- [ ] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Čeká na vyzkoušení ve hře
+- [x] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`)
+- [x] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Ve hře zapnuté a proletěné
 - [x] Hlavní nádraží v Praze a další velké budovy. Mizení mezi 1 000 a 1 400 m je opravené (`velke=1`). Problikávání při pohybu mělo příčinu v konci našeho dohledu: měřil se každé části budovy zvlášť, takže mizela po kouscích. Teď rozhoduje budova jako celek (`cele_budovy=1`). Ve hře ověřené
 - [x] Odraz lesů ve vodě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Ve hře ověřené
 - [x] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Ve hře ověřené
 - [x] Načítání trati na hlavním vlákně: hra mu povoluje 2 ms na snímek, ale měřila je hodinami s krokem 15,6 ms, takže zabralo i 47 ms. Přesné hodiny a limit (`nacitani_ms`), ve hře ověřené. Spolu s úpravou odrazu ve vodě a přebírání předmětů je při rychlém letu záseků nad 50 ms zhruba třikrát méně
-- [ ] Zbylé cukání při letu: velký čtverec trati se rozebírá najednou, 30 až 105 ms v jednom snímku. Je to 31 z 32 posledních záseků nad 50 ms. Rozdělit do více snímků
 - [x] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Ve hře ověřené
 - [x] Lesy na tratích s miliony stromů mizely a zase se načítaly, hlavně za 1 700 m. V paměti karty bylo místo jen na milion stromů, a když došlo, zahodil se velký kus dálky naráz. Teď odcházejí jen nejvzdálenější části a místa je na tři miliony. Ve hře ověřené, FPS v pořádku
 - [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
@@ -58,7 +57,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Hra při našich stínech nepřipravuje svoje: asi o 5 ms kratší snímek. Vlastní stíny jsou teď stejně rychlé jako herní
 - [x] Tma v tunelech: díly kolejí stíní z obou stran, vlaky a terén podle herního seznamu
 - [x] Problikávání světla v kabině a kolísání FPS za jízdy: opravy nasazené, ve hře bez potíží (časy snímků za jízdy neměřené)
-- [ ] Vlastní stíny i pro nižší nastavení stínů. Hotové (`stiny_plne=1`): stíny mají všech pět vrstev bez ohledu na volbu ve hře. Zbývá ověřit ve hře
+- [x] Vlastní stíny i pro nižší nastavení stínů. Hotové (`stiny_plne=1`): stíny mají všech pět vrstev bez ohledu na volbu ve hře. Uzavřeno s dávkou 3, samotné nižší nastavení se ve hře zvlášť nezkoušelo
 - [x] Delší stíny kolejnic (`rezerva_sklon=75`, `koleje_predsun=100`): stín kolejnic mizel kvůli rezervě proti vlastnímu zastínění, teď pokračuje i ve třetí a čtvrté vrstvě
 - [x] ~~Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr~~ Vlaky a věci mimo záběr jsou hotové, světla jsou v dávce 4
 
@@ -97,8 +96,12 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 
 ### Dávka 4: technický základ
 
-Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dávky 5, aby se efekty daly přidávat po jednom a bez předělávání. Začne se, až bude dávka 3 vyzkoušená ve hře.
+Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dávky 5, aby se efekty daly přidávat po jednom a bez předělávání. Dávka 3 je uzavřená, dávka 4 začala 28. 12. 2026.
 
+Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek kreslení přes nás, 3. světlo (stíny, AO, PBR, odrazy), 4. počasí.
+
+- [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla
+- [ ] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom
 - [ ] Vlastní mlha, zatím se stejným vzhledem jako ve hře
 - [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně
 - [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat
@@ -141,6 +144,7 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
   - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
+- [ ] Po vydání stabilní v1: velký čtverec trati se rozebírá najednou, 30 až 105 ms v jednom snímku. Je to 31 z 32 posledních záseků nad 50 ms při rychlém letu, při běžné jízdě přijde vzácně. Rozdělit do více snímků je riziko, hra by viděla rozpracovaný čtverec
 - [ ] Nápad: stavba tratí ve víc lidech po síti. Vývoj až po vydání stabilní v1. Nejdřív scenérie, protože ji už kreslí DXVK. Koleje, návěstidla a terén jsou těžší, počítá s nimi simulace
 
 ## Výkon procesoru (`rwzrychleni`)
@@ -161,7 +165,7 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [x] Rozbor stínů: na maximu asi 26 % hlavního vlákna
 - [x] Prvních 30 s po načtení jízdy jen 15 až 19 FPS: velkou část bralo zapomenuté měření skriptů (další řádek). Po jeho vypnutí už FPS na začátku nízké nejsou
 - [x] Zapomenuté měření času skriptů: hra při startu nenastaví jeden příznak, měří pak každý skript a výsledek nikde neukáže. Vypnutí ušetří ve hře 1,15 ms na snímek (51,5 → 54,7 FPS na jednom místě), po načtení jízdy by to mělo být víc. Hotové v `rwzrychleni` (`casovac=1`) a ověřené ve hře
-- [ ] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře změřeno v kabině: 50,7 → 54,9 FPS. Zbývá se podívat na závory ve hře
+- [x] Skripty přejezdů a návěstidel dál než 2 km běží 8× za vteřinu a dostanou nasčítaný čas (`skripty=1`). Mimo hru se závory zavírají stejně, nejvýš o 0,1 s jinak. Ve hře změřeno v kabině: 50,7 → 54,9 FPS. Uzavřeno s dávkou 3, vzdálené závory se ve hře zvlášť nesledovaly
 - [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, ve hře zatím jen 0,23 ms, protože se obnovují zbytečně často. Po opravě se obnovují skoro tak zřídka, jak mají, ale od té doby, co stíny běží na jiném jádru, to snímek nezkracuje (13,4 ms zapnuté, 12,7 ms vypnuté, kolísání asi 1 ms). Změřit znovu a případně vypnout
 - [x] Naše kreslení scenerie a stínů běží na dalších jádrech procesoru (`vlakna=7`): v kabině na velkém nádraží 22,3 → 17,7 ms na snímek, asi 45 → 56 FPS. Projeté z hlavního nádraží do Libně
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích

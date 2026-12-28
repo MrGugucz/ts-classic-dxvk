@@ -130,6 +130,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 
 - [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem
 - [ ] Sníh, který se opravdu usazuje: na náraznících, střechách vozů a na okolí
+- [ ] Vysoký sníh: skutečná vrstva 20 až 30 cm i víc, ne jen bílá barva. Výška a síla sněhu půjde nastavit. Kde chodí lidé (perony, přechody, cesty), tam sníh není nebo je vyšlapaný, a koleje zůstanou vyjeté
 - [ ] Sníh zvířený za soupravou a rozfoukaný větrem
 - [ ] Zamlžená a namrzlá skla
 - [ ] Déšť: kapky a stékání po sklech, mokré povrchy, voda zvířená za vlakem

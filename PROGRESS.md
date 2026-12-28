@@ -36,8 +36,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Ve hře ověřené
 - [ ] Zbylé cukání při letu, ve shlucích asi po 1,3 s při přeletu dílku terénu 256 m. Největší kus bylo odpojení čtverce předmětů ze scény, až 44 ms v kuse: hra každý předmět hledala odzačátku v seznamu až 13 000 čekajících. Teď se hledá v rejstříku, odpojuje se po kouscích a koleje se mažou po čtvercích. Ve hře to pořád trochu kouše. Část je zátěž zvenku: i při stání se snímek protáhne až na trojnásobek, když ostatní programy (prohlížeč, hudba) obsadí procesor. Kolik zbývá na naší straně, se měří
 - [x] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Ve hře ověřené
-- [ ] Lesy na tratích s miliony stromů mizely a zase se načítaly, hlavně za 1 700 m. V paměti karty bylo místo jen na milion stromů, a když došlo, zahodil se velký kus dálky naráz. Teď odcházejí jen nejvzdálenější části a místa je na tři miliony. Mimo hru ověřené, čeká na vyzkoušení ve hře
-- [x] Husté lesy nemizí: v kartě je místo na 3 miliony stromů (`krajina_stromu`), a když dojde, ubere se jen nejvzdálenější část. Ve hře ověřené, FPS v pořádku
+- [x] Lesy na tratích s miliony stromů mizely a zase se načítaly, hlavně za 1 700 m. V paměti karty bylo místo jen na milion stromů, a když došlo, zahodil se velký kus dálky naráz. Teď odcházejí jen nejvzdálenější části a místa je na tři miliony. Ve hře ověřené, FPS v pořádku
 - [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 

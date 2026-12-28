@@ -31,12 +31,13 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Skrytý přepínač hry `-Multicore` (spouštěcí parametry ve Steamu): terén se počítá na 8 dalších vláknech. Ve hře změřeno: běžný snímek 17,9 → 14,5 ms, záseků o něco míň, ale stejně dlouhé
 - [ ] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`), čeká na vyzkoušení ve hře
 - [ ] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Čeká na vyzkoušení ve hře
-- [ ] Hlavní nádraží v Praze a další velké budovy. Mizení mezi 1 000 a 1 400 m je opravené (`velke=1`). Problikávání při pohybu mělo příčinu v konci našeho dohledu: měřil se každé části budovy zvlášť, takže mizela po kouscích. Teď rozhoduje budova jako celek (`cele_budovy=1`). Mimo hru ověřené, čeká na vyzkoušení ve hře
+- [x] Hlavní nádraží v Praze a další velké budovy. Mizení mezi 1 000 a 1 400 m je opravené (`velke=1`). Problikávání při pohybu mělo příčinu v konci našeho dohledu: měřil se každé části budovy zvlášť, takže mizela po kouscích. Teď rozhoduje budova jako celek (`cele_budovy=1`). Ve hře ověřené
 - [x] Odraz lesů ve vodě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Ve hře ověřené
 - [x] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Ve hře ověřené
-- [ ] Zbylé cukání při letu, ve shlucích asi po 1,3 s při přeletu dílku terénu 256 m. Největší kus bylo odpojení čtverce předmětů ze scény, až 44 ms v kuse: hra každý předmět hledala odzačátku v seznamu až 13 000 čekajících. Teď se hledá v rejstříku, odpojuje se po kouscích a koleje se mažou po čtvercích. Mimo hru ověřené, čeká na vyzkoušení ve hře
-- [ ] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Opravené, na zachycených snímcích hry ověřené, čeká na vyzkoušení ve hře
+- [ ] Zbylé cukání při letu, ve shlucích asi po 1,3 s při přeletu dílku terénu 256 m. Největší kus bylo odpojení čtverce předmětů ze scény, až 44 ms v kuse: hra každý předmět hledala odzačátku v seznamu až 13 000 čekajících. Teď se hledá v rejstříku, odpojuje se po kouscích a koleje se mažou po čtvercích. Ve hře to pořád trochu kouše. Část je zátěž zvenku: i při stání se snímek protáhne až na trojnásobek, když ostatní programy (prohlížeč, hudba) obsadí procesor. Kolik zbývá na naší straně, se měří
+- [x] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Ve hře ověřené
 - [ ] Lesy na tratích s miliony stromů mizely a zase se načítaly, hlavně za 1 700 m. V paměti karty bylo místo jen na milion stromů, a když došlo, zahodil se velký kus dálky naráz. Teď odcházejí jen nejvzdálenější části a místa je na tři miliony. Mimo hru ověřené, čeká na vyzkoušení ve hře
+- [x] Husté lesy nemizí: v kartě je místo na 3 miliony stromů (`krajina_stromu`), a když dojde, ubere se jen nejvzdálenější část. Ve hře ověřené, FPS v pořádku
 - [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 
@@ -132,7 +133,8 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [ ] Co využije PBR: mokré povrchy, námraza, lesk laku, skla a kolejnic
 - [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor
 - [ ] Rozmazání pohybem, s vypínačem
-- [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran
+- [ ] Nový bloom: když se v obraze překryje víc světel (lampy, reflektory vlaku), nesmí se slít do bílé nebo do čisté červené. Světla se musí sčítat s rezervou jasu a teprve nakonec stlačit tak, aby jim zůstala barva
+- [ ] Další efekty: expozice, odrazy, vyhlazování hran
 
 ### Nakonec
 

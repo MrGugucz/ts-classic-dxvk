@@ -102,7 +102,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 
 - [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla (kamera, slunce a mlha naprogramované, světla zbývají)
 - [ ] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
-- [ ] Vlastní mlha, zatím se stejným vzhledem jako ve hře (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
+- [x] Vlastní mlha, zatím se stejným vzhledem jako ve hře
 - [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně
 - [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit

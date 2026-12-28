@@ -120,10 +120,9 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Displeje a kontrolky v kabině jako zdroj světla. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny
 - [x] Oprava: při rychlé změně pohledu problikávaly kontrolky. Zapnutí každého dílu se teď ověřuje v každém snímku (28. 12. ověřeno ve hře)
 - [x] Oprava: při rychlé změně pohledu visela lyžina sběrače chvíli ve vzduchu. Poloha každého dílu se teď ověřuje v každém snímku (28. 12. ověřeno ve hře)
-- [ ] Oprava: v noci spadlo FPS v hustých lesích na polovinu, protože se do stínů nízkého měsíce kreslily skoro všechny stromy v okolí (hotové, čeká na vyzkoušení ve hře)
+- [x] Oprava: v noci na nádraží v lesích spadlo FPS na polovinu, protože se stromy kreslily znovu do stínů uvnitř kabiny. Na stejném místě teď 30 → 61 FPS
 - [ ] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (hotové, čeká na vyzkoušení ve hře)
 - [ ] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (hotové, čeká na vyzkoušení ve hře)
-- [ ] V noci na nádraží je FPS poloviční proti dni (27 proti 56 na stejném místě) a brzdí to karta. Zjistit, která část kreslení to je
 - [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí
 

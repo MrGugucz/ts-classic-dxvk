@@ -110,6 +110,10 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
 - [ ] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, zůstane barva ze hry
+- [ ] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO
+- [ ] Základ AO: výpočet v plném rozlišení, skládaný z více snímků
+- [ ] Základ odrazů: odkud se vezme obraz okolí pro lesklé a mokré věci
+- [ ] Displeje a kontrolky v kabině jako zdroj světla. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí
 
 ### Dávka 5: grafika
@@ -123,10 +127,9 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [ ] Volumetrické mraky
 - [ ] Měnící se počasí s vlastní oblohou
 - [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
-- [ ] Měkké stíny
-- [ ] AO v plném rozlišení, skládané z více snímků
-- [ ] Napodobené PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)). Až po stínech a AO.
-- [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny
+- [ ] Měkké stíny a doladění vzhledu AO
+- [ ] Co využije PBR: mokré povrchy, námraza, lesk laku, skla a kolejnic
+- [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor
 - [ ] Rozmazání pohybem, s vypínačem
 - [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran
 

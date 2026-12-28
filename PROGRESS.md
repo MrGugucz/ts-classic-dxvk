@@ -107,13 +107,13 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit
 - [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost. Vychází z počasí hry a čtou ho všechny efekty
-- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem
+- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS)
 - [ ] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu)
 - [ ] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně
 - [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
-- [ ] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
+- [x] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku
 - [ ] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO
 - [ ] Základ AO: výpočet v plném rozlišení, skládaný z více snímků
 - [ ] Základ odrazů: odkud se vezme obraz okolí pro lesklé a mokré věci

@@ -100,24 +100,28 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 
 Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek kreslení přes nás, 3. světlo (stíny, AO, PBR, odrazy), 4. počasí.
 
-- [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla (kamera, slunce a mlha naprogramované, světla zbývají)
-- [ ] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
+- [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom
 - [x] Vlastní mlha, zatím se stejným vzhledem jako ve hře
 - [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně
 - [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit
-- [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost. Vychází z počasí hry a čtou ho všechny efekty
-- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS)
-- [ ] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu)
+- [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost a roční období trati. Vychází z počasí hry a čtou ho všechny efekty (první verze hotová, čeká na vyzkoušení ve hře)
+- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS) (první verze hotová, čeká na vyzkoušení ve hře)
+- [ ] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu) (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně
-- [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem
+- [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
 - [x] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku
 - [ ] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO
-- [ ] Základ AO: výpočet v plném rozlišení, skládaný z více snímků
+- [ ] Základ AO: výpočet v plném rozlišení, skládaný z více snímků (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Základ odrazů: odkud se vezme obraz okolí pro lesklé a mokré věci
 - [ ] Displeje a kontrolky v kabině jako zdroj světla. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny
+- [ ] Oprava: při rychlé změně pohledu visela lyžina sběrače chvíli ve vzduchu a kontrolky problikávaly. Poloha i zapnutí každého dílu se teď ověřují v každém snímku (hotové, čeká na vyzkoušení ve hře)
+- [ ] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (hotové, čeká na vyzkoušení ve hře)
+- [ ] V noci na nádraží je FPS poloviční proti dni (27 proti 56 na stejném místě) a brzdí to karta. Zjistit, která část kreslení to je
+- [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí
 
 ### Dávka 5: grafika
@@ -143,6 +147,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 
 - [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
   - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
+  - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Po vydání stabilní v1: velký čtverec trati se rozebírá najednou, 30 až 105 ms v jednom snímku. Je to 31 z 32 posledních záseků nad 50 ms při rychlém letu, při běžné jízdě přijde vzácně. Rozdělit do více snímků je riziko, hra by viděla rozpracovaný čtverec
 - [ ] Nápad: stavba tratí ve víc lidech po síti. Vývoj až po vydání stabilní v1. Nejdřív scenérie, protože ji už kreslí DXVK. Koleje, návěstidla a terén jsou těžší, počítá s nimi simulace

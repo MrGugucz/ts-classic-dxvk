@@ -89,7 +89,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
 - [x] Díly mašiny (cedulka, světla, skla) při zoomu a pohybu kamery poskakovaly: naše DXVK je mělo až o 3 cm jinde než hra a při zoomu je hře vracelo. Opraveno a ve hře ověřeno
 - [x] Reflektor při pohledu od mašiny přestal svítit na zem: hra má na světlo tři shadery a naše úprava znala jen jeden. Opraveno a ve hře ověřeno
-- [ ] Občasný pád při startu hry s hláškou „OUT OF MEMORY“: paměť nechybí. Hra při startu znovu ukládá odebírané scénáře ze Steam Workshopu na všech jádrech naráz a čtení XML na to není stavěné: vlákna si přepisují text i pozice v seznamech. Někdy spadne, a i když nespadne, texty ve scénářích často rozbije. Naše DLL to hlídá (`zamek_cteni=1`, `zamek_seznamu=1`). Mimo hru: bez opravy pád pokaždé, s ní 2 720 souborů bez chyby. Ve hře zatím dva starty v pořádku a scénáře se zapisují správně. Pád byl jen občasný, takže zbývá víc startů
+- [ ] Občasný pád při startu hry s hláškou „OUT OF MEMORY“: paměť nechybí. Hra při startu znovu ukládá odebírané scénáře ze Steam Workshopu na všech jádrech naráz a čtení XML na to není stavěné: vlákna si přepisují text i pozice v seznamech. Někdy spadne, a i když nespadne, texty ve scénářích často rozbije. Naše DLL to hlídá (`zamek_cteni=1`, `zamek_seznamu=1`). Mimo hru: bez opravy pád pokaždé, s ní 2 720 souborů bez chyby. Ve hře zatím dva starty v pořádku a scénáře se zapisují správně. Pád byl jen občasný, takže zbývá víc startů Zkouška mimo hru po opravě výjimečně přečte jeden soubor ze tří tisíc jinak, příčina zatím není známá
 - [x] Rychlejší načítání jízdy: trvalo asi 28 s a brzdí ho procesor, ne disk. Hra se u každého modelu znovu ptala, jestli ve složkách nejsou archivy, teď si odpověď pamatuje (`archivy=1`): první měření asi 25 s. Hra navíc při každém načtení znovu staví celé knihovny, ve kterých je jediný soubor bez použitelného objektu. U jedné velké knihovny to bylo 47 s. Teď se staví, jen když se obsah opravdu změní (`knihovny=1`). Knihovny objektů se čtou na 4 jádrech místo jednoho (`knihovny_vlaken=4`). Ve hře na stejné jízdě: 69 s → 14 s bez zbytečné stavby → 8 s na 4 jádrech
 - [x] ~~Velké tratě se pořád načítají asi 130 s~~ Číslo bylo špatně: byl to odhad ze záznamu, ne změřené načítání. Záznam z 27. 12. na trati se 172 tisíci předměty: od spuštění hry po první obraz tratě asi 48 s i s menu, samotné načtení jízdy z toho nejvýš asi 20 s
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
@@ -100,9 +100,9 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 
 Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek kreslení přes nás, 3. světlo (stíny, AO, PBR, odrazy), 4. počasí.
 
-- [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla
-- [ ] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom
-- [ ] Vlastní mlha, zatím se stejným vzhledem jako ve hře
+- [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla (kamera, slunce a mlha naprogramované, světla zbývají)
+- [ ] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
+- [ ] Vlastní mlha, zatím se stejným vzhledem jako ve hře (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
 - [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně
 - [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit
@@ -113,7 +113,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
-- [ ] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, zůstane barva ze hry
+- [ ] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku (naprogramované, mimo hru ověřené, čeká na vyzkoušení ve hře)
 - [ ] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO
 - [ ] Základ AO: výpočet v plném rozlišení, skládaný z více snímků
 - [ ] Základ odrazů: odkud se vezme obraz okolí pro lesklé a mokré věci

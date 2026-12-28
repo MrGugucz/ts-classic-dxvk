@@ -1,8 +1,8 @@
 # Přehled postupu
 
-Stav k 27. 12. 2026.
+Stav k 28. 12. 2026.
 
-`[x]` hotovo a ověřené, `[ ]` čeká nebo je rozdělané, ~~přeškrtnuté~~ zamítnuto.
+`[x]` hotovo a ověřené, `[ ]` čeká nebo je rozdělané, ~~přeškrtnuté~~ se dělat nebude, nebo to řeší jiný bod.
 
 ## Právě teď: vlastní DXVK
 
@@ -31,11 +31,11 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Skrytý přepínač hry `-Multicore` (spouštěcí parametry ve Steamu): terén se počítá na 8 dalších vláknech. Ve hře změřeno: běžný snímek 17,9 → 14,5 ms, záseků o něco míň, ale stejně dlouhé
 - [ ] Nástupiště: při příjezdu ke stanici hra počítala cesty pro cestující všem najednou, zásek až 77 ms. Teď jedno nástupiště za snímek (`nastupiste=1`), čeká na vyzkoušení ve hře
 - [ ] Druhé kolo proti cukání: velký čtverec (až 1 200 předmětů) se maže po jednotlivých předmětech a čekající předměty mají strop 1,2 ms na snímek. Čeká na vyzkoušení ve hře
-- [ ] Hlavní nádraží v Praze a další velké budovy. Mizení mezi 1 000 a 1 400 m je opravené (`velke=1`), při pohybu ale dál problikávají, každá v jiné vzdálenosti. Příčina se hledá, zatím nejspíš částečně nakreslená budova, kterou dálka považuje za celou
+- [ ] Hlavní nádraží v Praze a další velké budovy. Mizení mezi 1 000 a 1 400 m je opravené (`velke=1`). Problikávání při pohybu mělo příčinu v konci našeho dohledu: měřil se každé části budovy zvlášť, takže mizela po kouscích. Teď rozhoduje budova jako celek (`cele_budovy=1`). Mimo hru ověřené, čeká na vyzkoušení ve hře
 - [x] Odraz lesů ve vodě. Odraz kreslí samostatná část hry (`cWaterRenderer`) mimo správce scenérie. Ve hře ověřené
 - [x] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Ve hře ověřené
-- [ ] Zbylé cukání při letu: přichází ve shlucích asi po 1,3 s, vždy při přeletu dílku terénu 256 m. Přibývá v nich mazání předmětů, kolejí a nástupišť za kamerou. Zbývá rozložit do víc snímků i koleje a nástupiště
-- [ ] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina nalezená: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Oprava napsaná, čeká na vyzkoušení
+- [ ] Zbylé cukání při letu, ve shlucích asi po 1,3 s při přeletu dílku terénu 256 m. Největší kus bylo odpojení čtverce předmětů ze scény, až 44 ms v kuse: hra každý předmět hledala odzačátku v seznamu až 13 000 čekajících. Teď se hledá v rejstříku, odpojuje se po kouscích a koleje se mažou po čtvercích. Mimo hru ověřené, čeká na vyzkoušení ve hře
+- [ ] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Opravené, na zachycených snímcích hry ověřené, čeká na vyzkoušení ve hře
 - [ ] Lesy na tratích s miliony stromů mizely a zase se načítaly, hlavně za 1 700 m. V paměti karty bylo místo jen na milion stromů, a když došlo, zahodil se velký kus dálky naráz. Teď odcházejí jen nejvzdálenější části a místa je na tři miliony. Mimo hru ověřené, čeká na vyzkoušení ve hře
 - [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
@@ -45,7 +45,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Záloha dosavadních DX9 efektů, ve hře jsou zase originální shadery
 - [x] Sestavit DXVK 3.1.1 beze změn. Mimo hru je obraz na pixel stejný, ve hře vypadá jako originál.
 - [x] Výchozí měření s originálními shadery: 40–43 FPS, grafika v průměru na 44 %
-- [ ] Totéž s naším DX9 AO. Hlášený propad 35 → 20 FPS zatím nemá vysvětlení.
+- [x] ~~Totéž s naším DX9 AO~~ DX9 efekty se už dělat nebudou, AO bude nové v DXVK (dávka 4)
 - [x] Zachytit kreslení: modely, polohy, textury, shadery. Jeden snímek má asi 11 000 kreslení.
 - [x] Zkušební stínová mapa ze zachycených modelů, počítaná mimo hru: ve čtyřech pohledech chybí nejvýš 0,06 % stínů
 - [x] Průhledné textury ve stínech: listí a zábradlí
@@ -59,7 +59,7 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Problikávání světla v kabině a kolísání FPS za jízdy: opravy nasazené, ve hře bez potíží (časy snímků za jízdy neměřené)
 - [ ] Vlastní stíny i pro nižší nastavení stínů. Hotové (`stiny_plne=1`): stíny mají všech pět vrstev bez ohledu na volbu ve hře. Zbývá ověřit ve hře
 - [x] Delší stíny kolejnic (`rezerva_sklon=75`, `koleje_predsun=100`): stín kolejnic mizel kvůli rezervě proti vlastnímu zastínění, teď pokračuje i ve třetí a čtvrté vrstvě
-- [ ] Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr
+- [x] ~~Propojit DXVK s `rwzrychleni`: slunce, lampy, vlaky a objekty mimo záběr~~ Vlaky a věci mimo záběr jsou hotové, světla jsou v dávce 4
 
 ### Kreslení objektů
 
@@ -100,7 +100,7 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 
 - [ ] Vlastní mlha, zatím se stejným vzhledem jako ve hře
 - [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně
-- [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás
+- [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit
 - [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost. Vychází z počasí hry a čtou ho všechny efekty
 - [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem
@@ -126,6 +126,7 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [ ] Slunce: paprsky, oslnění, záře v mlze
 - [ ] Volumetrické mraky
 - [ ] Měnící se počasí s vlastní oblohou
+- [ ] Plynulé přepínání úrovní detailu, bez poskočení
 - [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
 - [ ] Měkké stíny a doladění vzhledu AO
 - [ ] Co využije PBR: mokré povrchy, námraza, lesk laku, skla a kolejnic
@@ -137,7 +138,7 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 
 - [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
   - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
-- [ ] Balíček a zkouška na jiném počítači
+- [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Nápad: stavba tratí ve víc lidech po síti. Vývoj až po vydání stabilní v1. Nejdřív scenérie, protože ji už kreslí DXVK. Koleje, návěstidla a terén jsou těžší, počítá s nimi simulace
 
 ## Výkon procesoru (`rwzrychleni`)
@@ -163,24 +164,10 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 - [x] Naše kreslení scenerie a stínů běží na dalších jádrech procesoru (`vlakna=7`): v kabině na velkém nádraží 22,3 → 17,7 ms na snímek, asi 45 → 56 FPS. Projeté z hlavního nádraží do Libně
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [x] `bez_stavu`: ve dne bylo slunce bílý čtverec. Opraveno a ověřeno ve hře
-- [ ] Levnější herní stíny. Odloženo, nahradí je vlastní stíny v DXVK.
+- [x] ~~Levnější herní stíny~~ Nahradily je vlastní stíny v DXVK
 - [x] Cukání při načítání, rušení kolizí: 2 000 zrušení 64,6 → 0,08 ms (mimo hru), ve hře ze záseků zmizely
-- [ ] Zbylé krátké záseky při rychlém letu nad tratí
+- [x] ~~Zbylé krátké záseky při rychlém letu nad tratí~~ Řeší bod „Zbylé cukání při letu“ nahoře
 - [ ] Víc jader pro procházení scenérie
-- [ ] Ověřit na jiné verzi hry a jiném počítači
+- [x] ~~Ověřit na jiné verzi hry a jiném počítači~~ Je v části „Nakonec“
 
 FPS jsou z různých míst a nastavení, takže se nedají sčítat ani porovnávat mezi řádky.
-
-## DX9 efekty (odložené)
-
-Nahradí je DXVK. Co se povedlo a co ne, slouží jako zadání pro nové efekty.
-
-- [x] Barvy a bloom bez ztráty sytosti
-- [x] Lampy a reflektory bez skákání jasu
-- [x] Světlo v mlze podle počasí a denní doby
-- [x] Měkčí stíny slunce
-- [ ] **Rozdělané:** AO: při některých pohledech problikává a v menším rozlišení vypadá špatně
-- [ ] **Rozdělané:** Spojené světlo lamp: občas zhasne
-- [ ] Pruhované stíny v mlze
-- [ ] Malá světla v dálce zhasínají
-- [ ] Plynulé přepínání LOD

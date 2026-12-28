@@ -36,6 +36,8 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Domy, 3D stromy a jednotlivé stromy v odrazu ve vodě. Hra do něj bere jen předměty z koule 250 až 625 m podle kvality vody, zbytek do 2 km dokreslí DXVK (`odraz_dohled=2000`). Ve hře ověřené
 - [ ] Zbylé cukání při letu: přichází ve shlucích asi po 1,3 s, vždy při přeletu dílku terénu 256 m. Přibývá v nich mazání předmětů, kolejí a nástupišť za kamerou. Zbývá rozložit do víc snímků i koleje a nástupiště
 - [ ] Tečky za obzorem (předměty kreslené kilometry mimo mapu). Příčina nalezená: nový předmět na uvolněném místě tabulky zdědil naučený tvar po předchozím. Oprava napsaná, čeká na vyzkoušení
+- [ ] Lesy na tratích s miliony stromů mizely a zase se načítaly, hlavně za 1 700 m. V paměti karty bylo místo jen na milion stromů, a když došlo, zahodil se velký kus dálky naráz. Teď odcházejí jen nejvzdálenější části a místa je na tři miliony. Mimo hru ověřené, čeká na vyzkoušení ve hře
+- [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
 - [x] Stromy, stavby a lesy za hranicí načtené tratě (`krajina=1`, dohled 6 km). Ve hře ověřené
 
 ### Technika
@@ -84,8 +86,6 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] Reflektor mašiny skoro neosvítil výhybky, dělá to i samotná hra. Výhybky jsou plochá deska a hra počítá jas jen z úhlu dopadu. DXVK teď přidává, že hrubý povrch vrací část světla ke zdroji (`reflektor=35`). Výhybky svítí jako okolní pražce
 - [x] Propad ze 120 na 15 FPS u velkých lesů. Měnitelné buffery se nevešly do 256 MB paměti karty, kam smí procesor přímo psát, a karta je četla přes sběrnici. Navíc šel do každé vrstvy stínů celý les. Buffery jdou teď do běžné paměti karty a les se kreslí po čtvercích. Přehraný snímek: 160 → 14 ms, obraz stejný. Ve hře v lesích 55 až 150 FPS
 - [x] Skla vozidel: kreslí je dál hra, protože záleží na pořadí a mlze. Kvůli sklu ale procházela i pevné části, které už kreslí DXVK, a ty se teď přeskakují (`skla=1`), ve hře to ušetří 0,55 ms na snímek. Celá skla převezmeme s vlastní mlhou
-- [ ] Voda, obloha, světla a efekty
-- [ ] Průhledné části domů, až bude vlastní mlha
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
 - [x] Díly mašiny (cedulka, světla, skla) při zoomu a pohybu kamery poskakovaly: naše DXVK je mělo až o 3 cm jinde než hra a při zoomu je hře vracelo. Opraveno a ve hře ověřeno
 - [x] Reflektor při pohledu od mašiny přestal svítit na zem: hra má na světlo tři shadery a naše úprava znala jen jeden. Opraveno a ve hře ověřeno
@@ -94,15 +94,38 @@ Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Poř
 - [x] ~~Velké tratě se pořád načítají asi 130 s~~ Číslo bylo špatně: byl to odhad ze záznamu, ne změřené načítání. Záznam z 27. 12. na trati se 172 tisíci předměty: od spuštění hry po první obraz tratě asi 48 s i s menu, samotné načtení jízdy z toho nejvýš asi 20 s
 - [x] Editor scénářů: když kamera stojí a je vidět kurzor, hra každý snímek hledá předmět pod ním a prochází celou kolejovou síť. Snímek tak trvá 23 ms místo 15 (43 místo 65 FPS). Teď hledá po 4 snímcích při pohybu kurzoru a po 16 v klidu (`editor=1`). Ve hře ověřeno
 
-### Vzhled
+### Dávka 4: technický základ
 
-- [ ] Vlastní mlha, hezčí než ve hře. Umožní převzít i průhledné části domů
+Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dávky 5, aby se efekty daly přidávat po jednom a bez předělávání. Začne se, až bude dávka 3 vyzkoušená ve hře.
+
+- [ ] Vlastní mlha, zatím se stejným vzhledem jako ve hře
+- [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně
+- [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás
+- [ ] Vlastní obloha, kterou jde za jízdy plynule měnit
+- [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost. Vychází z počasí hry a čtou ho všechny efekty
+- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem
+- [ ] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu)
+- [ ] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně
+- [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem
+- [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu
+- [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
+- [ ] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, zůstane barva ze hry
+- [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí
+
+### Dávka 5: grafika
+
+- [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem
+- [ ] Sníh, který se opravdu usazuje: na náraznících, střechách vozů a na okolí
+- [ ] Sníh zvířený za soupravou a rozfoukaný větrem
+- [ ] Zamlžená a namrzlá skla
+- [ ] Déšť: kapky a stékání po sklech, mokré povrchy, voda zvířená za vlakem
+- [ ] Slunce: paprsky, oslnění, záře v mlze
+- [ ] Volumetrické mraky
+- [ ] Měnící se počasí s vlastní oblohou
 - [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
-- [ ] Vlastní měkké stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry
+- [ ] Měkké stíny
 - [ ] AO v plném rozlišení, skládané z více snímků
-- [ ] Mlha osvětlená lampami
 - [ ] Napodobené PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)). Až po stínech a AO.
-- [ ] Přesná hloubka i pro průhledné věci
 - [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny
 - [ ] Rozmazání pohybem, s vypínačem
 - [ ] Další efekty: bloom, expozice, odrazy, vyhlazování hran

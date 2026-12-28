@@ -137,6 +137,8 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Slunce: paprsky, oslnění, záře v mlze
 - [ ] Volumetrické mraky
 - [ ] Měnící se počasí s vlastní oblohou
+- [ ] Vítr ve sněhu a dešti: zafoukané srážky se dostanou i tam, kde nad místem něco je, třeba šikmo pod střechu nebo na nástupiště z boku, čím silnější vítr, tím dál. Za překážkou po větru zůstane méně sněhu, před ní závěj
+- [ ] Vlastní počasí místo herního: launcher ho půjde vynutit a autoři tratí a scénářů do něj budou moct převést to svoje (až později)
 - [ ] Plynulé přepínání úrovní detailu, bez poskočení
 - [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
 - [ ] Měkké stíny a doladění vzhledu AO

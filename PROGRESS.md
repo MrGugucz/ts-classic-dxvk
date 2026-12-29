@@ -124,12 +124,12 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (hotové, čeká na vyzkoušení ve hře)
 - [ ] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (hotové, čeká na vyzkoušení ve hře)
 - [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Opravy po zkoušce deště a sněhu 29. 12. (hotové, čekají na vyzkoušení ve hře):
-  - [ ] kapky při rychlé jízdě letěly jiným směrem, než mířila jejich čárka
-  - [ ] tmavé čáry přes celý obraz za rychlého letu v dešti: kapka s jedním koncem za kamerou se roztáhla přes obrazovku
-  - [ ] kapky a lesk na vozech zmizí, když začne sněžit
-  - [ ] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
-  - [ ] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)
+- [x] Opravy po zkoušce deště a sněhu, 29. 12. ověřeno ve hře:
+  - [x] kapky při rychlé jízdě letěly jiným směrem, než mířila jejich čárka
+  - [x] tmavé čáry přes celý obraz za rychlého letu v dešti: kapka s jedním koncem za kamerou se roztáhla přes obrazovku
+  - [x] kapky a lesk na vozech zmizí, když začne sněžit
+  - [x] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
+  - [x] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí
 
 ### Dávka 5: grafika

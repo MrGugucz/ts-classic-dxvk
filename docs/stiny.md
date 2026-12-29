@@ -58,14 +58,14 @@ Skutečný dosah od středu je tedy 0,9násobek hodnot v předchozí tabulce. Č
 
 ## Možné úpravy herních stínů
 
-Nic z toho není vyzkoušené. Odložili jsme je kvůli vlastním stínům v DXVK.
+Nic z toho není vyzkoušené a dělat se nebude, herní stíny nahradily vlastní stíny v DXVK.
 
 1. Zahazovat pokryté objekty hned na začátku. Obraz by se neměl změnit.
 2. Překreslovat čtvrtou vrstvu jen každý druhý snímek. Musela by se zachovat mapa i její matice a při rychlém otočení ji překreslit hned.
 
 ## Vlastní stíny v DXVK
 
-DXVK vidí každé vykreslení: geometrii, matice v konstantách shaderu i textury. Plán:
+DXVK vidí každé vykreslení: geometrii, matice v konstantách shaderu i textury. Postup:
 
 1. zachytit kreslení a poznat modely a jejich polohy ve světě;
 2. pamatovat si nehybné objekty mezi snímky;
@@ -93,7 +93,7 @@ Omezení: výpočet vynechává postavy. První tři pohledy jsou spočítané j
 
 ### Na grafice v DXVK
 
-Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla níž jsou ze snímků přehraných mimo hru. První zkouška ve hře (Cheb, den) přidala asi 4 FPS, jedoucí vlak a kabina ještě vyzkoušené nejsou.
+Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla níž jsou ze snímků přehraných mimo hru. První zkouška ve hře (Cheb, den) přidala asi 4 FPS. Jízda i kabina jsou od té doby také vyzkoušené.
 
 - **Matice** jsou v konstantách `gData` herního shaderu slunce: od registru 4 po dvanácti projekce vrstev, od registru 107 převod z pohledu do světla.
 - **Paměť:** modely se ukládají s polohou ve světě. Když má být předmět v záběru a hra ho nenakreslí, zapomene se.
@@ -104,7 +104,7 @@ Naše mapa se kreslí do herní textury těsně před průchodem slunce. Čísla
 
 #### Co přidáváme navíc
 
-Všechno jde vypnout v `rw_stiny.ini`. Zatím vyzkoušené jen na přehraných snímcích, ve hře ne.
+Všechno jde vypnout v `rw_stiny.ini`. Vyzkoušené na přehraných snímcích i ve hře.
 
 - **Stromy v dálce.** Hra má v nejvzdálenější vrstvě (dál než asi 170 m) jen terén. My tam kreslíme i stromy a stavby, do 450 m od kamery (`dosah`).
 - **Zeleň otočená ke kameře.** Materiály `TrainUprightViewFacingFlora` a `TrainViewFacingFlora` ve hře stín nevrhají. Do stínové mapy je otáčíme ke slunci kolem svislé osy. Strom, který je vidět, ale leží v jiné rovině, takže by si sám zastínil půlku koruny. Proto pixel shader zapisuje hloubku až té viditelné roviny, nejdál však kousek nad zemí. Odsunout celý strom nestačí: spodek i s kmenem zmizí pod zemí a stín má rovný úřez.
@@ -157,7 +157,7 @@ Pět vrstev stínů máme i při nižší volbě ve hře (`stiny_plne=1` v `rwzr
 
 #### Vzdálené vrstvy z paměti a delší stíny
 
-Vrstvy z paměti, kolejnice a ovladače jsou vyzkoušené i při jízdě ve hře, vozy mimo záběr zatím ne.
+Všechno je vyzkoušené i při jízdě ve hře.
 
 - **Vzdálené vrstvy** (`mezipamet=1`): první dvě vrstvy se kreslí každý snímek, další po 8, 16 a 32 snímcích nebo když se v nich něco změní. Vlaky se do nich kreslí pořád. Na procesoru to ušetří asi 1 ms na snímek.
 - **Nízké slunce** (`dlouhe=1`): předmět mimo dosah vrhá stín, když jeho délka podle výšky slunce dosáhne do obrazu.
@@ -166,7 +166,7 @@ Vrstvy z paměti, kolejnice a ovladače jsou vyzkoušené i při jízdě ve hře
 - **Co je pohyb:** kus, který zmizí a vedle se objeví stejný, se za pohyb počítá až po dvou podobných krocích. Držáky trolejového vedení visí po dvou a při otáčení kamery vypadaly jako jedoucí věc, takže jejich stín mimo záběr mizel.
 - **Páky a budíky v kabině** (`ovladace_jednou=1`): hra je kreslí do jedné vrstvy a do bližších si je rozdělíme sami.
 
-Co bude těžké:
+Na co bylo potřeba dát pozor:
 
 - **Objekty mimo záběr.** Hra je nekreslí, ale jejich stín do záběru padat může.
 - **Pohyblivé věci.** Vlaky se nesmí zapamatovat na staré poloze.

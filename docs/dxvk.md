@@ -61,13 +61,20 @@ Vše v `src/d3d9/d3d9_device.cpp`, řádky platí pro `v3.1.1`:
 
 - **Samo DXVK:** stíny, AO, osvětlení, objemová mlha, bloom, barvy, odrazy, vyhlazování hran, hloubka ostrosti.
 - **S daty z `rwzrychleni`:** objekty mimo záběr, plynulé LOD, déšť a 3D počasí.
-- **Nejde:** modely, textury a logika hry.
+- **Nejde:** logika hry.
 
-Je to výčet možností, zatím nic z toho není v DXVK vyzkoušené.
+Stav k 29. 12. 2026:
+
+- **Ve hře ověřené:** vlastní stíny, mlha, kreslení scenérie, lesů, kolejí, terénu a vozidel, krajina do dálky, barvy země v dálce, větší rozsah jasu, déšť a sníh, mokro, louže a jejich odrazy.
+- **Napsané, ve hře se teprve zkouší:** AO, světlo lamp ve vzduchu, displeje jako zdroj světla, stín a odraz lamp v kabině, vodní hladina.
+- **Zatím vypnuté:** vlastní obloha a základ PBR.
+- **Ještě neexistuje:** bloom, vyhlazování hran, hloubka ostrosti, rozmazání pohybem.
+
+Úplný seznam je v [PROGRESS.md](../PROGRESS.md).
 
 ## Napodobené PBR
 
-Nápad, zatím nic hotového. Přijde na řadu po stínech a AO.
+Základ je napsaný, ale vypnutý (`pbr=0`): odhad lesku z barvy a drobné nerovnosti z textury. Naplno přijde na řadu s grafickými efekty.
 
 DXVK vidí obsah textur i shader, který je kreslí. Může k nim tedy doplnit mapy, které hra nemá, bez zásahu do jejích souborů:
 

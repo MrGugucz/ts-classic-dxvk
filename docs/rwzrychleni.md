@@ -9,7 +9,9 @@ Vlastní `dinput8.dll` ve složce hry. Hra si ji načte místo systémové, knih
 - Paměti pracují jen na hlavním vlákně, jiná vlákna jdou původní cestou.
 - Část odpovědí se pravidelně počítá i původním způsobem a porovnává. Neshody jdou do logu, ve hře jich bylo zatím 0.
 
-## Volby
+## Vypínače prvních úprav
+
+Nastavení pro uživatele popisují [volby pro aplikaci](volby.md).
 
 | Volba | Hodnoty |
 |---|---|
@@ -101,7 +103,7 @@ Na velké trati hra každý snímek pouští i skripty přejezdů a návěstidel
 
 ## Tráva a terén
 
-Zatím vyzkoušené jen mimo hru.
+Vyzkoušené i ve hře za jízdy, bez chyb.
 
 - `trava=1`: hra každý snímek řadí podle vzdálenosti 1024 políček kolem kamery, i když většinou žádnou trávu nemají. Teď se řadí jen ta plná. Pořadí kreslení je stejné, řazení trvá v průměru necelou polovinu.
 - `teren=1`: knihovna jen řekne našemu DXVK, kdy se kreslí terén. Skládání popisuje [kreslení objektů](kresleni.md#výhybky-a-terén).

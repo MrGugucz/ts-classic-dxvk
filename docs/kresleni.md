@@ -9,7 +9,8 @@ a rozhoduje, co kde je. Každý kus má vlastní vypínač, takže se dá za bě
 2. Neznámý předmět nakreslí hra. DXVK si přitom zapamatuje model, materiál a polohu.
 3. Když je na dvou snímcích na stejném místě, hra ho přeskočí a na konci scenérie ho nakreslí DXVK v dávce se stejnými předměty.
 4. Občas se předmět nechá znovu projít hrou, aby se poznala změna, třeba osvětlená okna v noci.
-5. Věci, které se hýbou nebo jsou průhledné, zůstávají zatím hře.
+5. Vlaky, vozidla a provoz kreslí také DXVK, polohu dostává ze hry v každém snímku. Skla a další průhledné věci zůstávají hře.
+6. Lesy a krajinu za hranicí načtené trati si DXVK kreslí samo, polohy a modely čte ze souborů trati.
 
 Naše stíny dostávají převzaté předměty stejnou cestou.
 
@@ -23,7 +24,7 @@ Naše stíny dostávají převzaté předměty stejnou cestou.
 
 ## Výhybky a terén
 
-Obojí je zatím vyzkoušené jen mimo hru.
+Obojí běží ve hře za jízdy bez chyb.
 
 - **Výhybky** hra kreslí jednu po druhé ze společné fronty. DXVK se naučí model z jejího kreslení a pak kreslí všechny stejné naráz.
 - **Terén** se nepřebírá po předmětech. Hra ho nakreslí jako vždycky, ale DXVK kreslení chvíli drží a ta, která se liší jen maticemi

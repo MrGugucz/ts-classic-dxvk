@@ -126,6 +126,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Opravy po zkoušce deště a sněhu 29. 12. (hotové, čekají na vyzkoušení ve hře):
   - [ ] kapky při rychlé jízdě letěly jiným směrem, než mířila jejich čárka
+  - [ ] tmavé čáry přes celý obraz za rychlého letu v dešti: kapka s jedním koncem za kamerou se roztáhla přes obrazovku
   - [ ] kapky a lesk na vozech zmizí, když začne sněžit
   - [ ] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
   - [ ] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)

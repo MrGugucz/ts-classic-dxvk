@@ -146,8 +146,8 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [ ] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
   - [ ] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
   - [x] stěny tunelu nejsou zevnitř bílé. 31. 12. ověřeno ve hře
-- [ ] Opravy po čtvrté zkoušce, napsané, čekají na přehrání snímků a na vyzkoušení ve hře:
-  - [ ] v tunelu jsou okna kabiny tmavá, ne šedá. Hra na skle nechávala 15 % denního světla (`sklo_tunel=90`)
+- [ ] Opravy po čtvrté zkoušce, hotové, čekají na vyzkoušení ve hře:
+  - [ ] v tunelu jsou okna kabiny tmavá, ne šedá. Hra vrstvě s kapkami na oknech nedává vědět, že je v tunelu (`sklo_tunel=90`)
   - [ ] kolik sněhu vlak smete z koleje, záleží na rychlosti
   - [ ] vozy mají paměť, i když je hra zrovna neposílá: drží se sousedů v soupravě. Sníh jim v dešti roztaje a víření ani mlha neodskočí stranou nebo na vedlejší kolej
   - [ ] zvířený sníh je hustší, z větších a průhledných chomáčů, a je vidět na dvojnásobnou dálku

@@ -134,20 +134,26 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [ ] vločky visí ve světě a kamera mezi nimi proletí, dřív se hýbaly s obrazem
   - [ ] kolem vysoko položené kamery nezůstává čtverec bez sněhu
   - [ ] jemnější sníh na malých věcech, třeba na návěstidlech
-  - [ ] zem pod vlakem nebliká mezi bílou a holou
+  - [ ] zem pod vlakem nebliká mezi bílou a holou, ani když vlak dlouho stojí
   - [ ] vůz po průjezdu tunelem neztratí svůj sníh
   - [x] okraj sněhu u střech nástupišť je rovný. Zuby dělal starý překladač shaderů. 31. 12. ověřeno ve hře
   - [ ] po kraji nástupiště podél vlaku nejezdí s kamerou zuby
   - [ ] s vypnutým bloomem sněží také náš sníh a zastaví ho střecha
-- [ ] Za sněhu jsou stěny tunelu zevnitř bílé. Příčina se hledá
+- [ ] Opravy po třetí zkoušce, hotové, čekají na vyzkoušení ve hře:
+  - [ ] AO za jízdy nedělá na vozech tmavé stíny, které po nich jezdí
+  - [ ] sníh se víří kolem celého vlaku najednou, ne u každého vozu zvlášť
+  - [ ] vločky a zvířený sníh jsou bílé, dřív měly modrý odstín mlhy
+  - [ ] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
+  - [ ] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
+  - [ ] stěny tunelu nejsou zevnitř bílé
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika
 
-- [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem
+- [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem. Sněhová mlha za vlakem (`snih_mlha`) už se počítá ve stejném prostoru a má se s ní spojit do jedné
 - [ ] Sníh, který se opravdu usazuje: na náraznících, střechách vozů a na okolí
 - [ ] Vysoký sníh: skutečná vrstva 20 až 30 cm i víc, ne jen bílá barva. Výška a síla sněhu půjde nastavit. Kde chodí lidé (perony, přechody, cesty), tam sníh není nebo je vyšlapaný, a koleje zůstanou vyjeté. Ostrá mez sklonu (asi 35°) platí až pro něj, bílá barva sahá do 60° a pomalu slábne
-- [ ] Sníh zvířený za soupravou a rozfoukaný větrem
+- [ ] Sníh zvířený za soupravou a rozfoukaný větrem. Základ je hotový v dávce 4, zbývá vítr
 - [ ] Tlaková vlna kolem rychlého vlaku: čelo odhodí sníh do stran, podél vozů ho to strhává a za posledním vozem se točí, takže průjezd 160 km/h sfoukne sníh i z kraje nástupiště. Jen jednoduchý vzorec podle rychlosti laděný od oka, žádná simulace proudění
 - [ ] Projíždějící vlak smete z koleje kus sněhu a za sněžení se zase pomalu zapadne. Pro bílou vrstvu se připravuje, stejně se musí chovat i pozdější vysoký sníh
 - [ ] Zamlžená a namrzlá skla

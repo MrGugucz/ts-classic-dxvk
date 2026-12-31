@@ -92,6 +92,7 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 | `srazky` | 0 / 1 | 1 | 1 | Déšť, sníh a kroupy kreslí naše DXVK, pod střechou neprší. 0 = jako hra. |
 | `srazky_mnozstvi` | 0–300 % | 100 | 100 | Kolik kapek a vloček. |
 | `srazky_vlak` | 0–300 % | 100 | 100 | Jak silně jedoucí vlak víří déšť a sníh kolem sebe a za sebou, zvedá ho ze země a smetá z koleje. 0 = vypnuto. |
+| `snih_mlha` | 0–300 % | 100 | 100 | Sněhová mlha podél jedoucího vlaku a za ním, když leží sníh. 0 = vypnuto. |
 | `srazky_svetla` | 0–400 % | 100 | 100 | Jak moc na ně svítí lampy. |
 | `povrch_snih` | 0–100 % | 100 | 100 | Nejvyšší síla sněhu na zemi a věcech. |
 | `voda` | 0 / 1 | 1 | 1 | Vodní hladinu kreslí náš shader, za deště s kruhy od kapek. |

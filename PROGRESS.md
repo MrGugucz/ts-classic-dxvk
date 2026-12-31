@@ -136,7 +136,8 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [ ] jemnější sníh na malých věcech, třeba na návěstidlech
   - [ ] zem pod vlakem nebliká mezi bílou a holou
   - [ ] vůz po průjezdu tunelem neztratí svůj sníh
-  - [ ] okraj sněhu u střech nástupišť je rovný. Zuby dělal starý překladač shaderů
+  - [x] okraj sněhu u střech nástupišť je rovný. Zuby dělal starý překladač shaderů. 31. 12. ověřeno ve hře
+  - [ ] po kraji nástupiště podél vlaku nejezdí s kamerou zuby
   - [ ] s vypnutým bloomem sněží také náš sníh a zastaví ho střecha
 - [ ] Za sněhu jsou stěny tunelu zevnitř bílé. Příčina se hledá
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)

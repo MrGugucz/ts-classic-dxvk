@@ -130,30 +130,30 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] kapky a lesk na vozech zmizí, když začne sněžit
   - [x] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
   - [x] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)
-- [ ] Opravy po druhé zkoušce sněhu, zbývá vyzkoušet jen paměť vozů:
+- [x] Opravy po druhé zkoušce sněhu, 31. 12. ověřeno ve hře:
   - [x] vločky visí ve světě a kamera mezi nimi proletí, dřív se hýbaly s obrazem. 31. 12. ověřeno ve hře
   - [x] kolem vysoko položené kamery nezůstává čtverec bez sněhu. 31. 12. ověřeno ve hře
   - [x] jemnější sníh na malých věcech, třeba na návěstidlech. 31. 12. ověřeno ve hře
   - [x] zem pod vlakem nebliká mezi bílou a holou, ani když vlak dlouho stojí. 31. 12. ověřeno ve hře
-  - [ ] vůz po průjezdu tunelem neztratí svůj sníh
+  - [x] vůz po průjezdu tunelem neztratí svůj sníh
   - [x] okraj sněhu u střech nástupišť je rovný. Zuby dělal starý překladač shaderů. 31. 12. ověřeno ve hře
   - [x] po kraji nástupiště podél vlaku nejezdí s kamerou zuby. 31. 12. ověřeno ve hře
   - [x] s vypnutým bloomem sněží také náš sníh a zastaví ho střecha. 31. 12. ověřeno ve hře
-- [ ] Opravy po třetí zkoušce, zbytek se dodělává ve čtvrtém kole:
+- [x] Opravy po třetí zkoušce, 31. 12. ověřeno ve hře:
   - [x] AO za jízdy nedělá na vozech tmavé stíny, které po nich jezdí. 31. 12. ověřeno ve hře
-  - [ ] sníh se víří kolem celého vlaku najednou, ne u každého vozu zvlášť
+  - [x] sníh se víří kolem celého vlaku najednou, ne u každého vozu zvlášť
   - [x] vločky a zvířený sníh jsou bílé, dřív měly modrý odstín mlhy. 31. 12. ověřeno ve hře
-  - [ ] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
-  - [ ] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
+  - [x] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
+  - [x] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
   - [x] stěny tunelu nejsou zevnitř bílé. 31. 12. ověřeno ve hře
-- [ ] Opravy po čtvrté zkoušce. Sníh je ověřený ve hře, déšť se zkouší:
+- [ ] Opravy po čtvrté zkoušce. Sníh i déšť jsou 31. 12. ověřené ve hře, zbývají poslední dva body:
   - [x] v tunelu jsou okna kabiny tmavá, ne šedá. Hra vrstvě s kapkami na oknech nedává vědět, že je v tunelu (`sklo_tunel=90`)
   - [x] kolik sněhu vlak smete z koleje, záleží na rychlosti
-  - [ ] vozy mají paměť, i když je hra zrovna neposílá: drží se sousedů v soupravě. Sníh jim v dešti roztaje a víření ani mlha neodskočí stranou nebo na vedlejší kolej
+  - [x] vozy mají paměť, i když je hra zrovna neposílá: drží se sousedů v soupravě. Sníh jim v dešti roztaje a víření ani mlha neodskočí stranou nebo na vedlejší kolej
   - [x] zvířený sníh je hustší, z větších a průhledných chomáčů, a je vidět na dvojnásobnou dálku
   - [x] sněhová mlha sahá podél celého vlaku a za posledním vozem se ohýbá podle trati
-  - [ ] zvířená voda je tmavší a průhlednější, svítí v ní jen lampy
-  - [ ] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
+  - [x] zvířená voda je tmavší a průhlednější, svítí v ní jen lampy
+  - [x] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
   - [x] AO se z ostrého úhlu na okamžik nenatáhne
   - [ ] mlha a srážky přejdou plynule i tehdy, když hra při přepnutí počasí na chvíli zatuhne (napsané, zbývá přehrát snímky, nainstalovat a vyzkoušet)
   - [ ] víření a sněhová mlha za vlakem začínají až kolem 40 km/h, volba `vir_od` (napsané, zbývá totéž)
@@ -168,7 +168,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Tlaková vlna kolem rychlého vlaku: čelo odhodí sníh do stran, podél vozů ho to strhává a za posledním vozem se točí, takže průjezd 160 km/h sfoukne sníh i z kraje nástupiště. Jen jednoduchý vzorec podle rychlosti laděný od oka, žádná simulace proudění
 - [ ] Projíždějící vlak smete z koleje kus sněhu a za sněžení se zase pomalu zapadne. Pro bílou vrstvu se připravuje, stejně se musí chovat i pozdější vysoký sníh
 - [ ] Zamlžená a namrzlá skla
-- [ ] Déšť: kapky a stékání po sklech, mokré povrchy, voda zvířená za vlakem
+- [ ] Déšť: kapky a stékání po sklech, mokré povrchy, voda zvířená za vlakem. Zvířená voda je teď skoro neviditelná, najít střed mezi ní a původní moc světlou
 - [ ] Animované kapky na vozech: přibývají, stékají po bocích a za jízdy je vítr žene dozadu
 - [ ] Slunce: paprsky, oslnění, záře v mlze
 - [ ] Volumetrické mraky

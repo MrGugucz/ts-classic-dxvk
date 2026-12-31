@@ -146,15 +146,15 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [ ] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
   - [ ] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
   - [x] stěny tunelu nejsou zevnitř bílé. 31. 12. ověřeno ve hře
-- [ ] Opravy po čtvrté zkoušce, hotové, čekají na vyzkoušení ve hře:
-  - [ ] v tunelu jsou okna kabiny tmavá, ne šedá. Hra vrstvě s kapkami na oknech nedává vědět, že je v tunelu (`sklo_tunel=90`)
-  - [ ] kolik sněhu vlak smete z koleje, záleží na rychlosti
+- [ ] Opravy po čtvrté zkoušce. Sníh je ověřený ve hře, déšť se zkouší:
+  - [x] v tunelu jsou okna kabiny tmavá, ne šedá. Hra vrstvě s kapkami na oknech nedává vědět, že je v tunelu (`sklo_tunel=90`)
+  - [x] kolik sněhu vlak smete z koleje, záleží na rychlosti
   - [ ] vozy mají paměť, i když je hra zrovna neposílá: drží se sousedů v soupravě. Sníh jim v dešti roztaje a víření ani mlha neodskočí stranou nebo na vedlejší kolej
-  - [ ] zvířený sníh je hustší, z větších a průhledných chomáčů, a je vidět na dvojnásobnou dálku
-  - [ ] sněhová mlha sahá podél celého vlaku a za posledním vozem se ohýbá podle trati
+  - [x] zvířený sníh je hustší, z větších a průhledných chomáčů, a je vidět na dvojnásobnou dálku
+  - [x] sněhová mlha sahá podél celého vlaku a za posledním vozem se ohýbá podle trati
   - [ ] zvířená voda je tmavší a průhlednější, svítí v ní jen lampy
   - [ ] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
-  - [ ] AO se z ostrého úhlu na okamžik nenatáhne
+  - [x] AO se z ostrého úhlu na okamžik nenatáhne
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika
@@ -162,7 +162,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem. Sněhová mlha za vlakem (`snih_mlha`) už se počítá ve stejném prostoru a má se s ní spojit do jedné
 - [ ] Sníh, který se opravdu usazuje: na náraznících, střechách vozů a na okolí
 - [ ] Vysoký sníh: skutečná vrstva 20 až 30 cm i víc, ne jen bílá barva. Výška a síla sněhu půjde nastavit. Kde chodí lidé (perony, přechody, cesty), tam sníh není nebo je vyšlapaný, a koleje zůstanou vyjeté. Ostrá mez sklonu (asi 35°) platí až pro něj, bílá barva sahá do 60° a pomalu slábne
-- [ ] Sníh zvířený za soupravou a rozfoukaný větrem. Základ je hotový v dávce 4, zbývá vítr
+- [ ] Sníh zvířený za soupravou a rozfoukaný větrem. Základ je hotový v dávce 4, zbývá vítr a doladit průhlednost
 - [ ] Tlaková vlna kolem rychlého vlaku: čelo odhodí sníh do stran, podél vozů ho to strhává a za posledním vozem se točí, takže průjezd 160 km/h sfoukne sníh i z kraje nástupiště. Jen jednoduchý vzorec podle rychlosti laděný od oka, žádná simulace proudění
 - [ ] Projíždějící vlak smete z koleje kus sněhu a za sněžení se zase pomalu zapadne. Pro bílou vrstvu se připravuje, stejně se musí chovat i pozdější vysoký sníh
 - [ ] Zamlžená a namrzlá skla

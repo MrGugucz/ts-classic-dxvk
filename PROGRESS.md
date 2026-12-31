@@ -155,6 +155,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [ ] zvířená voda je tmavší a průhlednější, svítí v ní jen lampy
   - [ ] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
   - [x] AO se z ostrého úhlu na okamžik nenatáhne
+  - [ ] mlha a srážky přejdou plynule i tehdy, když hra při přepnutí počasí na chvíli zatuhne (napsané, zbývá přehrát snímky, nainstalovat a vyzkoušet)
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika
@@ -171,6 +172,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Slunce: paprsky, oslnění, záře v mlze
 - [ ] Volumetrické mraky
 - [ ] Měnící se počasí s vlastní oblohou
+- [ ] Přepnutí ročního období bez kousnutí. Hra při něm znovu načítá modely a textury najednou
 - [ ] Vítr ve sněhu a dešti: zafoukané srážky se dostanou i tam, kde nad místem něco je, třeba šikmo pod střechu nebo na nástupiště z boku, čím silnější vítr, tím dál. Za překážkou po větru zůstane méně sněhu, před ní závěj
 - [ ] Vlastní počasí místo herního: launcher ho půjde vynutit a autoři tratí a scénářů do něj budou moct převést to svoje (až později)
 - [ ] Plynulé přepínání úrovní detailu, bez poskočení

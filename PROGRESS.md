@@ -100,33 +100,34 @@ Samo o sobě to obraz moc nezmění. Má to připravit místo pro grafiku z dáv
 
 Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek kreslení přes nás, 3. světlo (stíny, AO, PBR, odrazy), 4. počasí.
 
-- [ ] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Společný popis snímku pro všechny efekty: kamera, slunce, mlha, světla (31. 12. ověřeno ve hře)
 - [x] Obraz s větším rozsahem jasu, aby se překrytá světla neořízla dřív, než se k nim dostane bloom
 - [x] Vlastní mlha, zatím se stejným vzhledem jako ve hře
-- [ ] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně (31. 12. ověřeno ve hře)
+- [x] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat (31. 12. ověřeno ve hře)
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost a roční období trati. Vychází z počasí hry a čtou ho všechny efekty (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem. Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS). Déšť a sníh s větrem a sklonem podle rychlosti hotové, 29. 12. ověřeno ve hře. Proudění kolem jedoucího vlaku a víry za ním jsou hotové, čekají na vyzkoušení ve hře
+- [x] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost a roční období trati. Vychází z počasí hry a čtou ho všechny efekty (31. 12. ověřeno ve hře)
+- [x] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem. Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS). Déšť a sníh s větrem a sklonem podle rychlosti hotové, 29. 12. ověřeno ve hře. Proudění kolem jedoucího vlaku a víry za ním 31. 12. ověřeno ve hře
 - [x] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu). Déšť zastaví i prosklená střecha a pod úzkými věcmi nezůstávají suché obrysy. 29. 12. ověřeno ve hře
-- [ ] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně. Mokro, louže a sníh hotové, 29. 12. ověřeno ve hře. Paměť u každého vozu zvlášť (vzor drží na voze, pod střechou se mění postupně), paměť země pod stojícím vlakem do 256 m a zem zasněžená celá bez meze sklonu jsou hotové, čekají na vyzkoušení ve hře
-- [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně. Mokro, louže a sníh hotové, 29. 12. ověřeno ve hře. Paměť u každého vozu zvlášť (vzor drží na voze, pod střechou se mění postupně), paměť země pod stojícím vlakem do 256 m a zem zasněžená celá bez meze sklonu 31. 12. ověřeno ve hře
+- [x] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem (31. 12. ověřeno ve hře)
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry (první verze hotová, čeká na vyzkoušení ve hře)
 - [x] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku
 - [ ] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Základ AO: výpočet v plném rozlišení, skládaný z více snímků (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Základ AO: výpočet v plném rozlišení, skládaný z více snímků (31. 12. ověřeno ve hře)
 - [x] Základ odrazů: obraz okolí pro mokré vozy a louže se bere z toho, co je v záběru. 29. 12. ověřeno ve hře
-- [ ] Displeje a kontrolky v kabině jako zdroj světla. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Displeje a kontrolky v kabině jako zdroj světla. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny (31. 12. ověřeno ve hře)
 - [x] Oprava: při rychlé změně pohledu problikávaly kontrolky. Zapnutí každého dílu se teď ověřuje v každém snímku (28. 12. ověřeno ve hře)
 - [x] Oprava: při rychlé změně pohledu visela lyžina sběrače chvíli ve vzduchu. Poloha každého dílu se teď ověřuje v každém snímku (28. 12. ověřeno ve hře)
 - [x] Oprava: v noci na nádraží v lesích spadlo FPS na polovinu, protože se stromy kreslily znovu do stínů uvnitř kabiny. Na stejném místě teď 30 → 61 FPS
 - [ ] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (hotové, čeká na vyzkoušení ve hře)
-- [ ] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (hotové, čeká na vyzkoušení ve hře)
-- [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. První verze byla tak slabá, že nešla vidět (hotové, čeká na vyzkoušení ve hře)
+- [x] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (31. 12. ověřeno ve hře)
+- [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje a síla sedí, ale záře problikávala a u reflektorů vlaků skákala, když kamera letěla kolem. Záře se teď počítá podél celého paprsku, tenké sloupy se z výpočtu neztrácejí, vzdálené lampy zeslábnou postupně a světla na jedoucím vlaku mají polohu každý snímek (hotové, čeká na vyzkoušení ve hře)
 - [ ] Vysílačky v kabině nesvítí. Příčina zatím není známá
-- [ ] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (hotové, čeká na vyzkoušení ve hře)
-- [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp. První verze ve hře neprošla: stíny měly zubaté okraje a za jízdy poskakovaly. Druhá počítá pro každou lampu skutečnou mapu stínu se střechou, stěnami i sloupky (hotové, čeká na vyzkoušení ve hře)
+- [x] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (31. 12. ověřeno ve hře)
+- [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp se skutečnou mapou stínu pro každou lampu. Druhá verze má ve hře hladké okraje, ale stíny pomalu ujížděly a po pár centimetrech cvakly zpátky: i stojící lokomotiva se pořád nepatrně plazí. Poloha dílů kabiny se teď počítá přesně v každém snímku (hotové, čeká na vyzkoušení ve hře)
+- [ ] Světlo displejů a odraz lamp v kabině se počítá na čtvrtině bodů. Dohromady stály přes 3 ms na snímek ve 4K (hotové, čeká na vyzkoušení ve hře)
 - [x] Opravy po zkoušce deště a sněhu, 29. 12. ověřeno ve hře:
   - [x] kapky při rychlé jízdě letěly jiným směrem, než mířila jejich čárka
   - [x] tmavé čáry přes celý obraz za rychlého letu v dešti: kapka s jedním koncem za kamerou se roztáhla přes obrazovku
@@ -149,7 +150,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
   - [x] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
   - [x] stěny tunelu nejsou zevnitř bílé. 31. 12. ověřeno ve hře
-- [ ] Opravy po čtvrté zkoušce. Sníh i déšť jsou 31. 12. ověřené ve hře, zbývají poslední dva body:
+- [x] Opravy po čtvrté zkoušce, 31. 12. ověřeno ve hře:
   - [x] v tunelu jsou okna kabiny tmavá, ne šedá. Hra vrstvě s kapkami na oknech nedává vědět, že je v tunelu (`sklo_tunel=90`)
   - [x] kolik sněhu vlak smete z koleje, záleží na rychlosti
   - [x] vozy mají paměť, i když je hra zrovna neposílá: drží se sousedů v soupravě. Sníh jim v dešti roztaje a víření ani mlha neodskočí stranou nebo na vedlejší kolej
@@ -158,8 +159,8 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] zvířená voda je tmavší a průhlednější, svítí v ní jen lampy
   - [x] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
   - [x] AO se z ostrého úhlu na okamžik nenatáhne
-  - [ ] mlha a srážky přejdou plynule i tehdy, když hra při přepnutí počasí na chvíli zatuhne (hotové, čeká na vyzkoušení ve hře)
-  - [ ] víření a sněhová mlha za vlakem začínají až kolem 40 km/h, volba `vir_od` (hotové, čeká na vyzkoušení ve hře)
+  - [x] mlha a srážky přejdou plynule i tehdy, když hra při přepnutí počasí na chvíli zatuhne (31. 12. ověřeno ve hře)
+  - [x] víření a sněhová mlha za vlakem začínají až kolem 40 km/h, volba `vir_od` (31. 12. ověřeno ve hře)
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika

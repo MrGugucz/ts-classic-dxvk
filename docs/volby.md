@@ -81,6 +81,8 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 | `ao_dosah` | cm | 150 | 150 | Do jaké vzdálenosti AO hledá, co místo zakrývá. |
 | `reflektor` | 0–100 % | 35 | 35 | Jak dobře reflektor osvětlí ploché věci v dálce: výhybky, štěrk, silnice. 0 = jako hra. |
 | `mlha` | 0 / 1 | 1 | 1 | Mlhu kreslí náš shader, zatím se stejným vzhledem jako hra. |
+| `bloom` | 0 / 1 | 1 | 1 | Záře kolem světel si drží barvu lampy, herní bloom kolem nich dělá červené a zelené kruhy. Funguje jen se zapnutým bloomem ve hře. 0 = jako hra. |
+| `prepaly` | 0–100 % | 100 | 100 | Silné světlo (třeba lampa na sněhu) si nechá odstín a jen zbledne, nepřeteče do žluté. Potřebuje `rozsah_jasu=1`. 0 = vypnuto. |
 | `rozsah_jasu` | 0 / 1 | 1 | 1 | Větší rozsah jasu pro budoucí bloom. Při 2560 × 1440 zabere 15 MB paměti grafiky. |
 
 ## Počasí (`rw_stiny.ini`)
@@ -89,7 +91,7 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 |---|---|---|---|---|
 | `srazky` | 0 / 1 | 1 | 1 | Déšť, sníh a kroupy kreslí naše DXVK, pod střechou neprší. 0 = jako hra. |
 | `srazky_mnozstvi` | 0–300 % | 100 | 100 | Kolik kapek a vloček. |
-| `srazky_vlak` | 0–300 % | 100 | 100 | Jak silně jedoucí vlak víří déšť a sníh kolem sebe a za sebou. 0 = vypnuto. |
+| `srazky_vlak` | 0–300 % | 100 | 100 | Jak silně jedoucí vlak víří déšť a sníh kolem sebe a za sebou, zvedá ho ze země a smetá z koleje. 0 = vypnuto. |
 | `srazky_svetla` | 0–400 % | 100 | 100 | Jak moc na ně svítí lampy. |
 | `povrch_snih` | 0–100 % | 100 | 100 | Nejvyšší síla sněhu na zemi a věcech. |
 | `voda` | 0 / 1 | 1 | 1 | Vodní hladinu kreslí náš shader, za deště s kruhy od kapek. |

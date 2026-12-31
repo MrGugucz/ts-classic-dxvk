@@ -89,6 +89,7 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 |---|---|---|---|---|
 | `srazky` | 0 / 1 | 1 | 1 | Déšť, sníh a kroupy kreslí naše DXVK, pod střechou neprší. 0 = jako hra. |
 | `srazky_mnozstvi` | 0–300 % | 100 | 100 | Kolik kapek a vloček. |
+| `srazky_vlak` | 0–300 % | 100 | 100 | Jak silně jedoucí vlak víří déšť a sníh kolem sebe a za sebou. 0 = vypnuto. |
 | `srazky_svetla` | 0–400 % | 100 | 100 | Jak moc na ně svítí lampy. |
 | `povrch_snih` | 0–100 % | 100 | 100 | Nejvyšší síla sněhu na zemi a věcech. |
 | `voda` | 0 / 1 | 1 | 1 | Vodní hladinu kreslí náš shader, za deště s kruhy od kapek. |
@@ -102,7 +103,7 @@ Tyhle tři věci nejsou v ini. Mění se přímo v rozjeté jízdě a po jejím 
 |---|---|---|
 | Počasí | poskytovatel, produkt a soubor | řádek `poskytovatel\|produkt\|soubor` v `rw_pocasi.txt` |
 | Sezóna | 1 jaro, 2 léto, 4 podzim, 8 zima | řádek `obdobi 1`, `obdobi 2`, `obdobi 4` nebo `obdobi 8` v `rw_pocasi.txt` |
-| Denní doba | 0:00:00 až 23:59:59 | zatím jen zápisem do paměti hry, povel v souboru chybí |
+| Denní doba | 0:00:00 až 23:59:59 | řádek `cas 18:30` nebo `cas 18:30:00` v `rw_pocasi.txt`, `cas vrat` vrátí původní čas |
 
 **`rw_pocasi.txt`** patří do složky hry. `dinput8.dll` povel do vteřiny provede a do `rwzrychleni.log` napíše řádek `pocasi:` s tím, co hra opravdu nastavila. Soubor obsahuje vždy jeden povel, v kódování Windows (ANSI). Aplikace ho má zapsat pod jiným jménem a pak přejmenovat, aby ho hra nečetla napůl.
 

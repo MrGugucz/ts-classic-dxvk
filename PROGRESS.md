@@ -107,9 +107,9 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Vlastní obloha, kterou jde za jízdy plynule měnit (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost a roční období trati. Vychází z počasí hry a čtou ho všechny efekty (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem. Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS). Déšť a sníh s větrem a sklonem podle rychlosti hotové, 29. 12. ověřeno ve hře. Chybí proudění za jedoucím vlakem
+- [ ] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem. Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS). Déšť a sníh s větrem a sklonem podle rychlosti hotové, 29. 12. ověřeno ve hře. Proudění kolem jedoucího vlaku a víry za ním jsou hotové, čekají na vyzkoušení ve hře
 - [x] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu). Déšť zastaví i prosklená střecha a pod úzkými věcmi nezůstávají suché obrysy. 29. 12. ověřeno ve hře
-- [ ] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně. Mokro, louže a sníh hotové, 29. 12. ověřeno ve hře. Paměť je zatím společná pro celou trať, ne pro každý vůz
+- [ ] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně. Mokro, louže a sníh hotové, 29. 12. ověřeno ve hře. Paměť u každého vozu zvlášť (vzor drží na voze, pod střechou se mění postupně), paměť země pod stojícím vlakem do 256 m a zem zasněžená celá bez meze sklonu jsou hotové, čekají na vyzkoušení ve hře
 - [ ] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry (první verze hotová, čeká na vyzkoušení ve hře)
@@ -130,7 +130,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] kapky a lesk na vozech zmizí, když začne sněžit
   - [x] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
   - [x] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)
-- [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí
+- [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika
 
@@ -140,6 +140,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Sníh zvířený za soupravou a rozfoukaný větrem
 - [ ] Zamlžená a namrzlá skla
 - [ ] Déšť: kapky a stékání po sklech, mokré povrchy, voda zvířená za vlakem
+- [ ] Animované kapky na vozech: přibývají, stékají po bocích a za jízdy je vítr žene dozadu
 - [ ] Slunce: paprsky, oslnění, záře v mlze
 - [ ] Volumetrické mraky
 - [ ] Měnící se počasí s vlastní oblohou
@@ -158,7 +159,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 
 - [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
   - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
-  - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí a sezóna už jdou měnit povelem v souboru, pro čas povel chybí ([popis voleb](docs/volby.md))
+  - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
   - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Po vydání stabilní v1: velký čtverec trati se rozebírá najednou, 30 až 105 ms v jednom snímku. Je to 31 z 32 posledních záseků nad 50 ms při rychlém letu, při běžné jízdě přijde vzácně. Rozdělit do více snímků je riziko, hra by viděla rozpracovaný čtverec

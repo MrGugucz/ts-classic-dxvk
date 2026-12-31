@@ -156,6 +156,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [ ] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
   - [x] AO se z ostrého úhlu na okamžik nenatáhne
   - [ ] mlha a srážky přejdou plynule i tehdy, když hra při přepnutí počasí na chvíli zatuhne (napsané, zbývá přehrát snímky, nainstalovat a vyzkoušet)
+  - [ ] víření a sněhová mlha za vlakem začínají až kolem 40 km/h, volba `vir_od` (napsané, zbývá totéž)
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika

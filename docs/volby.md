@@ -93,6 +93,7 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 | `srazky_mnozstvi` | 0–300 % | 100 | 100 | Kolik kapek a vloček. |
 | `srazky_vlak` | 0–300 % | 100 | 100 | Jak silně jedoucí vlak víří déšť a sníh kolem sebe a za sebou, zvedá ho ze země a smetá z koleje. 0 = vypnuto. |
 | `snih_mlha` | 0–300 % | 100 | 100 | Sněhová mlha podél jedoucího vlaku a za ním, když leží sníh. 0 = vypnuto. |
+| `vir_od` | km/h | 40 | 40 | Od jaké rychlosti vlak víří déšť a sníh a táhne za sebou sněhovou mlhu. 0 = skoro od rozjezdu. |
 | `srazky_svetla` | 0–400 % | 100 | 100 | Jak moc na ně svítí lampy. |
 | `sklo_tunel` | 0–100 % | 90 | 90 | O kolik se v tunelu ztlumí denní světlo na oknech kabiny. 0 = jako hra (okna jsou šedá). |
 | `povrch_snih` | 0–100 % | 100 | 100 | Nejvyšší síla sněhu na zemi a věcech. |

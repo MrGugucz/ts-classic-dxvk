@@ -130,6 +130,15 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] kapky a lesk na vozech zmizí, když začne sněžit
   - [x] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
   - [x] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)
+- [ ] Opravy po druhé zkoušce sněhu, hotové, čekají na vyzkoušení ve hře:
+  - [ ] vločky visí ve světě a kamera mezi nimi proletí, dřív se hýbaly s obrazem
+  - [ ] kolem vysoko položené kamery nezůstává čtverec bez sněhu
+  - [ ] jemnější sníh na malých věcech, třeba na návěstidlech
+  - [ ] zem pod vlakem nebliká mezi bílou a holou
+  - [ ] vůz po průjezdu tunelem neztratí svůj sníh
+  - [ ] okraj sněhu u střech nástupišť je rovný. Zuby dělal starý překladač shaderů
+  - [ ] s vypnutým bloomem sněží také náš sníh a zastaví ho střecha
+- [ ] Za sněhu jsou stěny tunelu zevnitř bílé. Příčina se hledá
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika

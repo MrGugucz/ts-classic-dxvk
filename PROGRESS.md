@@ -130,22 +130,31 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] kapky a lesk na vozech zmizí, když začne sněžit
   - [x] sníh drží do sklonu 60° a od 25° ho pomalu ubývá
   - [x] když leží sníh, je obraz o něco světlejší (`snih_jas=15`)
-- [ ] Opravy po druhé zkoušce sněhu, hotové, čekají na vyzkoušení ve hře:
-  - [ ] vločky visí ve světě a kamera mezi nimi proletí, dřív se hýbaly s obrazem
-  - [ ] kolem vysoko položené kamery nezůstává čtverec bez sněhu
-  - [ ] jemnější sníh na malých věcech, třeba na návěstidlech
-  - [ ] zem pod vlakem nebliká mezi bílou a holou, ani když vlak dlouho stojí
+- [ ] Opravy po druhé zkoušce sněhu, zbývá vyzkoušet jen paměť vozů:
+  - [x] vločky visí ve světě a kamera mezi nimi proletí, dřív se hýbaly s obrazem. 31. 12. ověřeno ve hře
+  - [x] kolem vysoko položené kamery nezůstává čtverec bez sněhu. 31. 12. ověřeno ve hře
+  - [x] jemnější sníh na malých věcech, třeba na návěstidlech. 31. 12. ověřeno ve hře
+  - [x] zem pod vlakem nebliká mezi bílou a holou, ani když vlak dlouho stojí. 31. 12. ověřeno ve hře
   - [ ] vůz po průjezdu tunelem neztratí svůj sníh
   - [x] okraj sněhu u střech nástupišť je rovný. Zuby dělal starý překladač shaderů. 31. 12. ověřeno ve hře
-  - [ ] po kraji nástupiště podél vlaku nejezdí s kamerou zuby
-  - [ ] s vypnutým bloomem sněží také náš sníh a zastaví ho střecha
-- [ ] Opravy po třetí zkoušce, hotové, čekají na vyzkoušení ve hře:
-  - [ ] AO za jízdy nedělá na vozech tmavé stíny, které po nich jezdí
+  - [x] po kraji nástupiště podél vlaku nejezdí s kamerou zuby. 31. 12. ověřeno ve hře
+  - [x] s vypnutým bloomem sněží také náš sníh a zastaví ho střecha. 31. 12. ověřeno ve hře
+- [ ] Opravy po třetí zkoušce, zbytek se dodělává ve čtvrtém kole:
+  - [x] AO za jízdy nedělá na vozech tmavé stíny, které po nich jezdí. 31. 12. ověřeno ve hře
   - [ ] sníh se víří kolem celého vlaku najednou, ne u každého vozu zvlášť
-  - [ ] vločky a zvířený sníh jsou bílé, dřív měly modrý odstín mlhy
+  - [x] vločky a zvířený sníh jsou bílé, dřív měly modrý odstín mlhy. 31. 12. ověřeno ve hře
   - [ ] sněhová mlha podél jedoucího vlaku a za ním (`snih_mlha=100`)
   - [ ] v tunelu je za sněhu tma, světlejší je jen okolí pod širým nebem
-  - [ ] stěny tunelu nejsou zevnitř bílé
+  - [x] stěny tunelu nejsou zevnitř bílé. 31. 12. ověřeno ve hře
+- [ ] Opravy po čtvrté zkoušce, napsané, čekají na přehrání snímků a na vyzkoušení ve hře:
+  - [ ] v tunelu jsou okna kabiny tmavá, ne šedá. Hra na skle nechávala 15 % denního světla (`sklo_tunel=90`)
+  - [ ] kolik sněhu vlak smete z koleje, záleží na rychlosti
+  - [ ] vozy mají paměť, i když je hra zrovna neposílá: drží se sousedů v soupravě. Sníh jim v dešti roztaje a víření ani mlha neodskočí stranou nebo na vedlejší kolej
+  - [ ] zvířený sníh je hustší, z větších a průhledných chomáčů, a je vidět na dvojnásobnou dálku
+  - [ ] sněhová mlha sahá podél celého vlaku a za posledním vozem se ohýbá podle trati
+  - [ ] zvířená voda je tmavší a průhlednější, svítí v ní jen lampy
+  - [ ] sníh pod vlakem v dešti roztaje za pár minut, dřív za čtvrt hodiny
+  - [ ] AO se z ostrého úhlu na okamžik nenatáhne
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
 
 ### Dávka 5: grafika

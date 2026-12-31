@@ -94,6 +94,7 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 | `srazky_vlak` | 0–300 % | 100 | 100 | Jak silně jedoucí vlak víří déšť a sníh kolem sebe a za sebou, zvedá ho ze země a smetá z koleje. 0 = vypnuto. |
 | `snih_mlha` | 0–300 % | 100 | 100 | Sněhová mlha podél jedoucího vlaku a za ním, když leží sníh. 0 = vypnuto. |
 | `srazky_svetla` | 0–400 % | 100 | 100 | Jak moc na ně svítí lampy. |
+| `sklo_tunel` | 0–100 % | 90 | 90 | O kolik se v tunelu ztlumí denní světlo na oknech kabiny. 0 = jako hra (okna jsou šedá). |
 | `povrch_snih` | 0–100 % | 100 | 100 | Nejvyšší síla sněhu na zemi a věcech. |
 | `voda` | 0 / 1 | 1 | 1 | Vodní hladinu kreslí náš shader, za deště s kruhy od kapek. |
 | `hloubka_vse` | 0 / 1 | 1 | 1 | Déšť a sníh správně zmizí i za dráty, zábradlím a skly. |

@@ -123,7 +123,8 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Oprava: v noci na nádraží v lesích spadlo FPS na polovinu, protože se stromy kreslily znovu do stínů uvnitř kabiny. Na stejném místě teď 30 → 61 FPS
 - [ ] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (hotové, čeká na vyzkoušení ve hře)
 - [ ] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (hotové, čeká na vyzkoušení ve hře)
-- [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. První verze byla tak slabá, že nešla vidět (zesílené, zbývá přehrát snímky, nainstalovat a vyzkoušet)
+- [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. První verze byla tak slabá, že nešla vidět (zesílené a vyzkoušené mimo hru, zbývá nainstalovat a vyzkoušet)
+- [ ] Vysílačky v kabině nesvítí. Příčina zatím není známá
 - [ ] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (napsané, zbývá totéž)
 - [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp. První verze ve hře neprošla: stíny měly zubaté okraje a za jízdy poskakovaly. Druhá počítá pro každou lampu skutečnou mapu stínu se střechou, stěnami i sloupky (napsané, zbývá přehrát snímky, nainstalovat a vyzkoušet)
 - [x] Opravy po zkoušce deště a sněhu, 29. 12. ověřeno ve hře:

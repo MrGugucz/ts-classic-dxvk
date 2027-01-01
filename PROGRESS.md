@@ -129,7 +129,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] U světel vlaků je ve dne vidět lehké problikávání ploch (z-fighting). Dělá to hra sama: rozsvícené světlo je ploška těsně u skla lampy a hloubka pro průhledné věci není dost přesná. Oprava (`svetla_vpred`) je napsaná, čeká na zkoušku mimo hru a ve hře
 - [ ] AO dělá při couvání asi do 40 km/h na voze pruhy a stopy, nejspíš když je vůz u kraje obrazu. Příčina zatím není známá
 - [x] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (31. 12. ověřeno ve hře)
-- [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp se skutečnou mapou stínu pro každou lampu. Druhá verze má ve hře hladké okraje, ale stíny pomalu ujížděly a po pár centimetrech cvakly zpátky: i stojící lokomotiva se pořád nepatrně plazí. Poloha dílů kabiny se teď počítá přesně v každém snímku (hotové, čeká na vyzkoušení ve hře)
+- [x] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp se skutečnou mapou stínu pro každou lampu. Druhá verze má ve hře hladké okraje, ale stíny pomalu ujížděly a po pár centimetrech cvakly zpátky: i stojící lokomotiva se pořád nepatrně plazí. Poloha dílů kabiny se teď počítá přesně v každém snímku (1. 1. 2027 ověřeno ve hře, stíny drží)
 - [ ] Světlo displejů a odraz lamp v kabině se počítá na čtvrtině bodů. Dohromady stály přes 3 ms na snímek ve 4K (hotové, čeká na vyzkoušení ve hře)
 - [x] Opravy po zkoušce deště a sněhu, 29. 12. ověřeno ve hře:
   - [x] kapky při rychlé jízdě letěly jiným směrem, než mířila jejich čárka
@@ -189,6 +189,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Měkké stíny a doladění vzhledu AO
 - [ ] Co využije PBR: mokré povrchy, námraza, lesk laku, skla a kolejnic
 - [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor
+- [ ] Světlo od lamp má barvu té lampy: v kabině, na zemi i ve vzduchu. Lampy u trati mají ve hře často nastavené čistě bílé světlo, i když samy svítí třeba do žluta. Barva se proto musí vzít ze vzhledu lampy
 - [ ] Rozmazání pohybem, s vypínačem
 - [ ] Nový bloom: když se v obraze překryje víc světel (lampy, reflektory vlaku), nesmí se slít do bílé nebo do čisté červené. Světla se musí sčítat s rezervou jasu a teprve nakonec stlačit tak, aby jim zůstala barva. První krok je připravený: záře si drží barvu lampy (`bloom`, `prepaly`), čeká na vyzkoušení ve hře
 - [ ] Další efekty: expozice, odrazy, vyhlazování hran

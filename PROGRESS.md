@@ -172,6 +172,9 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 ### Dávka 5: grafika
 
 - [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem. Sněhová mlha za vlakem (`snih_mlha`) už se počítá ve stejném prostoru a má se s ní spojit do jedné. V noci je teď mlha moc světlá, má být tmavá a svítit jen kolem lamp a reflektorů
+- [ ] Mlha podle krajiny: drží se v údolích, nad řekou a v zářezech, kopce z ní vyčnívají. Počítá se z výšek terénu, které už čteme kvůli lesům v dálce (bod po 8 m)
+  - [ ] tekoucí mlha: vítr a sklon svahu ji ženou, přelévá se přes hřebeny a stéká do údolí. Zjednodušený výpočet shora jako u mělké vody, žádná plná simulace proudění
+  - [ ] ráno se v údolích drží nejdéle a se sluncem se pomalu rozpustí, projíždějící vlak ji rozhrne
 - [ ] Sníh, který se opravdu usazuje: na náraznících, střechách vozů a na okolí
 - [ ] Vysoký sníh: skutečná vrstva 20 až 30 cm i víc, ne jen bílá barva. Výška a síla sněhu půjde nastavit. Kde chodí lidé (perony, přechody, cesty), tam sníh není nebo je vyšlapaný, a koleje zůstanou vyjeté. Ostrá mez sklonu (asi 35°) platí až pro něj, bílá barva sahá do 60° a pomalu slábne
 - [ ] Sníh zvířený za soupravou a rozfoukaný větrem. Základ je hotový v dávce 4, zbývá vítr a doladit průhlednost

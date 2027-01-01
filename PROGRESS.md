@@ -112,7 +112,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Vrstva na povrchu věcí (sníh, voda, námraza), u každého vozu zvlášť a s pamětí, aby přibývala a ubývala postupně. Mokro, louže a sníh hotové, 29. 12. ověřeno ve hře. Paměť u každého vozu zvlášť (vzor drží na voze, pod střechou se mění postupně), paměť země pod stojícím vlakem do 256 m a zem zasněžená celá bez meze sklonu 31. 12. ověřeno ve hře
 - [x] Pohyb každého bodu mezi snímky a paměť minulých snímků, potřebuje je AO, mraky i rozmazání pohybem (31. 12. ověřeno ve hře)
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu (první verze hotová, čeká na vyzkoušení ve hře)
-- [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry (1. 1. 2027 ověřeno ve hře)
 - [x] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku
 - [x] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO (1. 1. 2027 ověřeno ve hře)
 - [x] Základ AO: výpočet v plném rozlišení, skládaný z více snímků (31. 12. ověřeno ve hře)
@@ -125,7 +125,8 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (31. 12. ověřeno ve hře)
 - [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje a síla sedí, ale záře problikávala a u reflektorů vlaků skákala, když kamera letěla kolem. Záře se teď počítá podél celého paprsku, tenké sloupy se z výpočtu neztrácejí, vzdálené lampy zeslábnou postupně a světla na jedoucím vlaku mají polohu každý snímek (hotové, čeká na vyzkoušení ve hře)
 - [ ] Vysílačky v kabině nesvítí. Příčina zatím není známá
-- [ ] U světel vlaků je ve dne vidět lehké problikávání ploch (z-fighting). Příčina zatím není známá
+- [ ] U světel vlaků je ve dne vidět lehké problikávání ploch (z-fighting). Dělá to hra sama: rozsvícené světlo je ploška těsně u skla lampy a hloubka pro průhledné věci není dost přesná. Oprava (`svetla_vpred`) je napsaná, čeká na zkoušku mimo hru a ve hře
+- [ ] AO dělá při couvání asi do 40 km/h na voze pruhy a stopy, nejspíš když je vůz u kraje obrazu. Příčina zatím není známá
 - [x] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (31. 12. ověřeno ve hře)
 - [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp se skutečnou mapou stínu pro každou lampu. Druhá verze má ve hře hladké okraje, ale stíny pomalu ujížděly a po pár centimetrech cvakly zpátky: i stojící lokomotiva se pořád nepatrně plazí. Poloha dílů kabiny se teď počítá přesně v každém snímku (hotové, čeká na vyzkoušení ve hře)
 - [ ] Světlo displejů a odraz lamp v kabině se počítá na čtvrtině bodů. Dohromady stály přes 3 ms na snímek ve 4K (hotové, čeká na vyzkoušení ve hře)

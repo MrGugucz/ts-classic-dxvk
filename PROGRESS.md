@@ -181,8 +181,10 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Déšť: kapky a stékání po sklech, mokré povrchy, voda zvířená za vlakem. Zvířená voda je teď skoro neviditelná, najít střed mezi ní a původní moc světlou
 - [ ] Animované kapky na vozech: přibývají, stékají po bocích a za jízdy je vítr žene dozadu
 - [ ] Slunce: paprsky, oslnění, záře v mlze. V denní mlze teď paprsky vidět nejsou
+- [ ] Volumetrické světlo: paprsky slunce, lamp a reflektorů ve vzduchu, které přeruší stín stromu, sloupu nebo střechy. Záře lamp z dávky 4 už ve vzduchu je, ale stíny v ní nejsou
 - [ ] Volumetrické mraky
 - [ ] Hezčí vlastní obloha: barvy, slunce a přechod k obzoru. Základ z dávky 4 je zatím vypnutý (`obloha=0`)
+- [ ] Obloha z HDRI: snímky skutečného nebe s plným rozsahem jasu, které zároveň osvětlují scénu a dávají odrazy. Jen z volně šiřitelných zdrojů
 - [ ] Měnící se počasí s vlastní oblohou
 - [ ] Přepnutí ročního období bez kousnutí. Hra při něm znovu načítá modely a textury najednou
 - [ ] Vítr ve sněhu a dešti: zafoukané srážky se dostanou i tam, kde nad místem něco je, třeba šikmo pod střechu nebo na nástupiště z boku, čím silnější vítr, tím dál. Za překážkou po větru zůstane méně sněhu, před ní závěj
@@ -192,10 +194,15 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Měkké stíny a doladění vzhledu AO. Stíny v kabině jemnější a se silným vyhlazením okrajů
 - [ ] Co využije PBR: mokré povrchy, námraza, lesk laku, skla a kolejnic
   - [ ] odrazy na kolejnicích: ojetá hlava kolejnice se má lesknout a odrážet oblohu a světla. Teď zrcadlí jen louže a mokré vozy, koleje ne
+  - [ ] normálové mapy: drobný reliéf povrchu (spáry, nýty, štěrk), který reaguje na světlo. Kde je model má, vzít ty jeho, jinde odhad z barevné textury, jehož základ je z dávky 4
+  - [ ] mapy drsnosti (roughness): každé místo textury má vlastní lesk, takže lak, rez, beton a sklo odrážejí světlo různě
+  - [ ] rozptyl světla pod povrchem (subsurface scattering): listí, tráva, sníh a lidská kůže trochu prosvítají, hlavně proti slunci
 - [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor
 - [ ] Světlo od lamp má barvu té lampy: v kabině, na zemi i ve vzduchu. Lampy u trati mají ve hře často nastavené čistě bílé světlo, i když samy svítí třeba do žluta. Barva se proto musí vzít ze vzhledu lampy
 - [ ] Rozmazání pohybem, s vypínačem
 - [ ] Nový bloom: když se v obraze překryje víc světel (lampy, reflektory vlaku), nesmí se slít do bílé nebo do čisté červené. Světla se musí sčítat s rezervou jasu a teprve nakonec stlačit tak, aby jim zůstala barva. První krok je připravený: záře si drží barvu lampy (`bloom`, `prepaly`), čeká na vyzkoušení ve hře Nejvíc je to vidět, když se reflektor kříží s jiným světlem, a na displeji vysílačky. Sníh na slunci teď svítí až moc
+- [ ] Planární odrazy: voda, velké louže a skla přesně zrcadlí i to, co není v záběru. Scéna se kvůli nim kreslí podruhé, takže jen pro vybrané plochy a s vypínačem
+- [ ] Barevné ladění obrazu (color grading): kontrast, teplota a nádech barev podle denní doby a počasí, s vypínačem a silou
 - [ ] Další efekty: expozice, odrazy, vyhlazování hran
 
 ### Nakonec

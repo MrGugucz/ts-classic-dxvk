@@ -125,11 +125,11 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (31. 12. ověřeno ve hře)
 - [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje a síla sedí, ale záře problikávala a u reflektorů vlaků skákala, když kamera letěla kolem. Záře se teď počítá podél celého paprsku, tenké sloupy se z výpočtu neztrácejí, vzdálené lampy zeslábnou postupně a světla na jedoucím vlaku mají polohu každý snímek (hotové, čeká na vyzkoušení ve hře)
 - [ ] Záře u všech světel občas na čtvrt vteřiny zesílí nebo zhasne. Hra si světla v seznamu za běhu přehazuje a my ho čteme po částech, takže některé světlo chybělo a jiné se počítalo dvakrát. Opraveno a ověřeno zkouškou mimo hru, čeká na instalaci a vyzkoušení ve hře
-- [ ] Páky, knoflíky a další malé věci v kabině nemají stín od lamp. Do mapy stínů se braly jen díly větší než 40 cm. Opraveno, čeká na instalaci a vyzkoušení ve hře
+- [ ] Páky, knoflíky a další malé věci v kabině nemají stín od lamp. Do mapy stínů se braly jen díly větší než 40 cm. Opraveno a nainstalováno, čeká na vyzkoušení ve hře
 - [ ] Displej vysílačky v kabině svítí, ale okolí skoro neosvětlí a jeho bílé čáry přepálí bloom. Zbývá upřesnit, co na něm má být jinak
 - [ ] U světel vlaků je ve dne vidět lehké problikávání ploch (z-fighting). Dělá to hra sama: rozsvícené světlo je ploška těsně u skla lampy a hloubka pro průhledné věci není dost přesná. Oprava (`svetla_vpred`) je napsaná, čeká na zkoušku mimo hru a ve hře
 - [ ] AO dělalo při couvání asi do 40 km/h na čele vozu pruhy. 1. 1. 2027 už ve hře vidět nebyly, příčina není prokázaná. Pro jistotu se k jedoucímu vozu počítají i vyčnívající nárazníky, zkontrolovat s novou verzí
-- [ ] AO u sběrače dělá za jízdy rozmazané skvrny a z některých pohledů chybí jeho stín na střeše. Hra kreslí sběrač jako ovladač, ne jako díl vozu, hledá se, jestli to s tím souvisí
+- [ ] AO u sběrače dělá za jízdy rozmazané skvrny a z některých pohledů chybí na střeše jemné stíny, i od sběrače. Ve snímku ze hry sběrač mezi stíny je a při přehrání mimo hru je vidět i jeho stín, takže chyba vzniká až za běhu hry
 - [x] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (31. 12. ověřeno ve hře)
 - [x] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp se skutečnou mapou stínu pro každou lampu. Druhá verze má ve hře hladké okraje, ale stíny pomalu ujížděly a po pár centimetrech cvakly zpátky: i stojící lokomotiva se pořád nepatrně plazí. Poloha dílů kabiny se teď počítá přesně v každém snímku (1. 1. 2027 ověřeno ve hře, stíny drží)
 - [ ] Světlo displejů a odraz lamp v kabině se počítá na čtvrtině bodů. Dohromady stály přes 3 ms na snímek ve 4K (hotové, čeká na vyzkoušení ve hře)
@@ -194,7 +194,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor
 - [ ] Světlo od lamp má barvu té lampy: v kabině, na zemi i ve vzduchu. Lampy u trati mají ve hře často nastavené čistě bílé světlo, i když samy svítí třeba do žluta. Barva se proto musí vzít ze vzhledu lampy
 - [ ] Rozmazání pohybem, s vypínačem
-- [ ] Nový bloom: když se v obraze překryje víc světel (lampy, reflektory vlaku), nesmí se slít do bílé nebo do čisté červené. Světla se musí sčítat s rezervou jasu a teprve nakonec stlačit tak, aby jim zůstala barva. První krok je připravený: záře si drží barvu lampy (`bloom`, `prepaly`), čeká na vyzkoušení ve hře Nejvíc je to vidět, když se reflektor kříží s jiným světlem, a na displeji vysílačky
+- [ ] Nový bloom: když se v obraze překryje víc světel (lampy, reflektory vlaku), nesmí se slít do bílé nebo do čisté červené. Světla se musí sčítat s rezervou jasu a teprve nakonec stlačit tak, aby jim zůstala barva. První krok je připravený: záře si drží barvu lampy (`bloom`, `prepaly`), čeká na vyzkoušení ve hře Nejvíc je to vidět, když se reflektor kříží s jiným světlem, a na displeji vysílačky. Sníh na slunci teď svítí až moc
 - [ ] Další efekty: expozice, odrazy, vyhlazování hran
 
 ### Nakonec

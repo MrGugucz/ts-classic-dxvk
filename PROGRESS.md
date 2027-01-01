@@ -188,6 +188,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Ploché 2D stromy zblízka jako 3D modely, které už má hráč nainstalované
 - [ ] Měkké stíny a doladění vzhledu AO
 - [ ] Co využije PBR: mokré povrchy, námraza, lesk laku, skla a kolejnic
+  - [ ] odrazy na kolejnicích: ojetá hlava kolejnice se má lesknout a odrážet oblohu a světla. Teď zrcadlí jen louže a mokré vozy, koleje ne
 - [ ] Noc v kabině: displeje a kontrolky svítí na pult a páčky, obrazovky se odrážejí v desce, tunel osvětluje jen reflektor
 - [ ] Světlo od lamp má barvu té lampy: v kabině, na zemi i ve vzduchu. Lampy u trati mají ve hře často nastavené čistě bílé světlo, i když samy svítí třeba do žluta. Barva se proto musí vzít ze vzhledu lampy
 - [ ] Rozmazání pohybem, s vypínačem

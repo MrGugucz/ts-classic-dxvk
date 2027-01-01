@@ -123,7 +123,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Oprava: v noci na nádraží v lesích spadlo FPS na polovinu, protože se stromy kreslily znovu do stínů uvnitř kabiny. Na stejném místě teď 30 → 61 FPS
 - [x] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (1. 1. 2027 ověřeno ve hře)
 - [x] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (31. 12. ověřeno ve hře)
-- [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje, síla sedí a jas deště už nebliká. Záře ale ještě mizela podle pohledu kamery, protože ji na obloze zakryly 3D mraky, které hra kreslí až po ní. Teď se přidává až za mraky (`svetlo_nakonec`), čeká na vyzkoušení
+- [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje, síla sedí a jas deště už nebliká. Záře ale ještě mizela podle pohledu kamery, protože ji na obloze zakryly 3D mraky, které hra kreslí až po ní. Teď se přidává až za mraky (`svetlo_nakonec`). Nainstalováno, čeká na vyzkoušení ve hře
 - [ ] Záře u všech světel občas na čtvrt vteřiny zesílí nebo zhasne. Hra si světla v seznamu za běhu přehazuje a my ho čteme po částech, takže některé světlo chybělo a jiné se počítalo dvakrát. Opraveno a ověřeno zkouškou mimo hru, čeká na instalaci a vyzkoušení ve hře
 - [ ] Páky, knoflíky a další malé věci v kabině nemají stín od lamp. Do mapy stínů se braly jen díly větší než 40 cm. Opraveno a nainstalováno, čeká na vyzkoušení ve hře
 - [ ] Displej vysílačky v kabině svítí, ale okolí skoro neosvětlí a jeho bílé čáry přepálí bloom. Zbývá upřesnit, co na něm má být jinak

@@ -105,7 +105,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Vlastní mlha, zatím se stejným vzhledem jako ve hře
 - [x] Průhledné věci v našem DXVK: skla vozidel, průhledné části domů, a přesná hloubka i pro ně (31. 12. ověřeno ve hře)
 - [x] Voda, obloha, světla a herní efekty (kouř, déšť, sníh) kreslené přes nás. Malá světla přitom nesmí v dálce zhasínat (31. 12. ověřeno ve hře)
-- [ ] Vlastní obloha, kterou jde za jízdy plynule měnit (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Vlastní obloha, kterou jde za jízdy plynule měnit (1. 1. 2027 ověřeno ve hře)
 - [x] Jeden společný stav počasí: déšť, sníh, mokro, teplota, vítr, oblačnost a roční období trati. Vychází z počasí hry a čtou ho všechny efekty (31. 12. ověřeno ve hře)
 - [x] Vlastní systém částic na grafické kartě: vítr, proudění za jedoucím vlakem, náraz o zem, osvětlení lampami a reflektorem. Pomůže i FPS: déšť 3D počasí stojí na procesoru asi 3 ms na snímek a jeho mraky dalších 1,6 ms (naměřeno 103 → 68 FPS). Déšť a sníh s větrem a sklonem podle rychlosti hotové, 29. 12. ověřeno ve hře. Proudění kolem jedoucího vlaku a víry za ním 31. 12. ověřeno ve hře
 - [x] Mapa zakrytí shora: kam prší a sněží, a kde je sucho (pod střechou, mostem, v tunelu). Déšť zastaví i prosklená střecha a pod úzkými věcmi nezůstávají suché obrysy. 29. 12. ověřeno ve hře
@@ -114,17 +114,18 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Světlo v prostoru: mlha, lampy, slunce a mraky ze stejného výpočtu (první verze hotová, čeká na vyzkoušení ve hře)
 - [ ] Vlastní stíny s vrstvami nezávislými na nastavení hry. Ovladače kabiny se pak budou do vrstev dělit podle dosahu a velikosti bodu, ne podle pořadí vrstev hry (první verze hotová, čeká na vyzkoušení ve hře)
 - [x] Barvy země v dálce: za načteným terénem hra kreslí zem jen jednou barvou. Které textury kde leží, je uložené v souborech trati (`MixMap`), takže se z nich dá složit barevná mapa až k obzoru. Kde trať malovaná není, použije se barva trávy, kterou hra dává nablízku
-- [ ] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO (první verze hotová, čeká na vyzkoušení ve hře)
+- [x] Základ PBR: výška, normály a lesklost odhadnuté z textur ([návrh](docs/dxvk.md#napodobené-pbr)) a světlo, které s nimi počítá. Až po stínech a AO (1. 1. 2027 ověřeno ve hře)
 - [x] Základ AO: výpočet v plném rozlišení, skládaný z více snímků (31. 12. ověřeno ve hře)
 - [x] Základ odrazů: obraz okolí pro mokré vozy a louže se bere z toho, co je v záběru. 29. 12. ověřeno ve hře
 - [x] Displeje a kontrolky v kabině jako zdroj světla. Displej se má poznat sám podle toho, že svítí a mění obsah, ne podle mašiny (31. 12. ověřeno ve hře)
 - [x] Oprava: při rychlé změně pohledu problikávaly kontrolky. Zapnutí každého dílu se teď ověřuje v každém snímku (28. 12. ověřeno ve hře)
 - [x] Oprava: při rychlé změně pohledu visela lyžina sběrače chvíli ve vzduchu. Poloha každého dílu se teď ověřuje v každém snímku (28. 12. ověřeno ve hře)
 - [x] Oprava: v noci na nádraží v lesích spadlo FPS na polovinu, protože se stromy kreslily znovu do stínů uvnitř kabiny. Na stejném místě teď 30 → 61 FPS
-- [ ] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (hotové, čeká na vyzkoušení ve hře)
+- [x] Oprava: po vypnutí a zapnutí vlastních lesů za jízdy zůstaly lesy prořídlé (1. 1. 2027 ověřeno ve hře)
 - [x] Oprava: světlo z lamp mělo na budících ostrý okraj. Úprava pro šikmé světlo teď u blízkých lamp skoro neplatí (31. 12. ověřeno ve hře)
 - [ ] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje a síla sedí, ale záře problikávala a u reflektorů vlaků skákala, když kamera letěla kolem. Záře se teď počítá podél celého paprsku, tenké sloupy se z výpočtu neztrácejí, vzdálené lampy zeslábnou postupně a světla na jedoucím vlaku mají polohu každý snímek (hotové, čeká na vyzkoušení ve hře)
 - [ ] Vysílačky v kabině nesvítí. Příčina zatím není známá
+- [ ] U světel vlaků je ve dne vidět lehké problikávání ploch (z-fighting). Příčina zatím není známá
 - [x] Stíny vlaku při velmi pomalé jízdě a couvání neblikají ani nezůstávají pozadu. Vůz pomalejší než asi 2 km/h se bral jako stojící (31. 12. ověřeno ve hře)
 - [ ] Světlo lamp neprochází střechou a stěnami kabiny. Hra u lamp žádné zakrytí nepočítá, vyřeší to vlastní stíny lamp se skutečnou mapou stínu pro každou lampu. Druhá verze má ve hře hladké okraje, ale stíny pomalu ujížděly a po pár centimetrech cvakly zpátky: i stojící lokomotiva se pořád nepatrně plazí. Poloha dílů kabiny se teď počítá přesně v každém snímku (hotové, čeká na vyzkoušení ve hře)
 - [ ] Světlo displejů a odraz lamp v kabině se počítá na čtvrtině bodů. Dohromady stály přes 3 ms na snímek ve 4K (hotové, čeká na vyzkoušení ve hře)
@@ -161,7 +162,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] AO se z ostrého úhlu na okamžik nenatáhne
   - [x] mlha a srážky přejdou plynule i tehdy, když hra při přepnutí počasí na chvíli zatuhne (31. 12. ověřeno ve hře)
   - [x] víření a sněhová mlha za vlakem začínají až kolem 40 km/h, volba `vir_od` (31. 12. ověřeno ve hře)
-- [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny všech efektů jsou na jednom řádku v záznamu (hotové, čeká na vyzkoušení ve hře)
+- [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny efektů jsou na jednom řádku v záznamu. Za jasna venku ověřeno 1. 1. 2027, zbývá déšť a kabina a doplnit cenu vlastní oblohy
 
 ### Dávka 5: grafika
 
@@ -176,6 +177,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Animované kapky na vozech: přibývají, stékají po bocích a za jízdy je vítr žene dozadu
 - [ ] Slunce: paprsky, oslnění, záře v mlze
 - [ ] Volumetrické mraky
+- [ ] Hezčí vlastní obloha: barvy, slunce a přechod k obzoru. Základ z dávky 4 je zatím vypnutý (`obloha=0`)
 - [ ] Měnící se počasí s vlastní oblohou
 - [ ] Přepnutí ročního období bez kousnutí. Hra při něm znovu načítá modely a textury najednou
 - [ ] Vítr ve sněhu a dešti: zafoukané srážky se dostanou i tam, kde nad místem něco je, třeba šikmo pod střechu nebo na nástupiště z boku, čím silnější vítr, tím dál. Za překážkou po větru zůstane méně sněhu, před ní závěj

@@ -180,7 +180,12 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
   - [ ] *(Hotová, čeká na vyzkoušení ve skutečné hře.)* Odinstalace po sobě uklidí všechno včetně záznamů a vrátí hru do původního stavu
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
-- [ ] Uzavřené testování: kolem 20 lidí, každý dostane osobní kód na jeden počítač. Nové verze si aplikace stáhne sama a chybu půjde nahlásit tlačítkem
+- [ ] Uzavřené testování: kolem 20 lidí, každý dostane osobní kód na jeden počítač
+  - [ ] *(Hotové, čeká na spuštění serveru.)* Server na vlastním počítači: kódy, jejich uvolnění a zablokování, každou novou verzi si sám stáhne a ověří její podpis
+  - [ ] *(Hotové, čeká na spuštění serveru.)* Aplikace novou verzi nabídne, stáhne a vymění i sama sebe. K předchozí verzi se dá vrátit a výpadek serveru nikomu hraní nevezme
+  - [ ] Mód bez platného kódu se nezapne a hra běží jako bez něj
+  - [ ] Nahlášení chyby tlačítkem v aplikaci
+  - [ ] Návod pro testery
 - [ ] Po veřejném vydání kódy zmizí a aktualizace i hlášení chyb půjdou přes GitHub
 
 ### Dávka 5: grafika

@@ -170,7 +170,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 
 Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební verze. Jakmile budou hotové, začne uzavřené testování (closed beta) a souběžně s ním vývoj dávky 5.
 
-- [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry. Celá v Rustu, jedno malé okno s co nejmíň prvky. Návrh je sepsaný, čeká na schválení
+- [ ] Aplikace **RailWulkan**: instalace, odinstalace a nastavení i za běhu hry. Celá v Rustu, jedno malé okno s co nejmíň prvky. Jen pro 64bitovou hru
   - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
   - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
   - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
@@ -184,6 +184,9 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
 
 ### Dávka 5: grafika
 
+- [ ] Koleje a náspy dál než 2 km. Hra je staví jen v načtených čtvercích trati, takže je v dálce musíme kreslit sami ze souborů trati, stejně jako už stromy a stavby. Dosah až 6 km
+- [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
+- [ ] Dosah v dálce zvlášť pro stromy, stavby a lesy, teď mají jeden společný. V aplikaci budou čtyři posuvníky do 6 km, na Ultra všechny naplno
 - [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem. Sněhová mlha za vlakem (`snih_mlha`) už se počítá ve stejném prostoru a má se s ní spojit do jedné. V noci je teď mlha moc světlá, má být tmavá a svítit jen kolem lamp a reflektorů
 - [ ] Mlha podle krajiny: drží se v údolích, nad řekou a v zářezech, kopce z ní vyčnívají. Počítá se z výšek terénu, které už čteme kvůli lesům v dálce (bod po 8 m)
   - [ ] tekoucí mlha: vítr a sklon svahu ji ženou, přelévá se přes hřebeny a stéká do údolí. Zjednodušený výpočet shora jako u mělké vody, žádná plná simulace proudění
@@ -244,7 +247,6 @@ Až bude hotová grafika a bude jasné, co kolik stojí. Stav před dávkou 5 na
 
 - [ ] Panel s nastavením přímo přes obraz hry, se stejnými volbami jako aplikace
 - [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows. Hotové a mimo hru ověřené: profily kolejí a silnic (přes tisíc souborů) na víc jádrech (`prurezy=1`). Zbývá zjistit, na co hra asi 2 s jen čeká
-- [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
 - [ ] Úrovně detailu v lese pro každý strom zvlášť
 - [ ] Velký čtverec trati se rozebírá najednou, 30 až 105 ms v jednom snímku. Je to 31 z 32 posledních záseků nad 50 ms při rychlém letu, při běžné jízdě přijde vzácně. Rozdělit do více snímků je riziko, hra by viděla rozpracovaný čtverec
 - [ ] Nápad: stavba tratí ve víc lidech po síti. Nejdřív scenérie, protože ji už kreslí DXVK. Koleje, návěstidla a terén jsou těžší, počítá s nimi simulace

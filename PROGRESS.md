@@ -170,7 +170,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 
 Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební verze. Jakmile budou hotové, začne uzavřené testování (closed beta) a souběžně s ním vývoj dávky 5.
 
-- [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
+- [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry. Celá v Rustu, jedno malé okno s co nejmíň prvky. Návrh je sepsaný, čeká na schválení
   - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
   - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
   - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
@@ -179,7 +179,8 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
   - [ ] Odinstalace po sobě uklidí všechno včetně záznamů a vrátí hru do původního stavu
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
-- [ ] Uzavřené testování: komu se verze dá, jak se dostanou k nové a jak budou hlásit chyby. Ještě se domluví
+- [ ] Uzavřené testování: kolem 20 lidí, každý dostane osobní kód na jeden počítač. Nové verze si aplikace stáhne sama a chybu půjde nahlásit tlačítkem
+- [ ] Po veřejném vydání kódy zmizí a aktualizace i hlášení chyb půjdou přes GitHub
 
 ### Dávka 5: grafika
 
@@ -241,6 +242,7 @@ Až bude hotová grafika a bude jasné, co kolik stojí. Stav před dávkou 5 na
 
 ### Dávka 6: po vydání v1
 
+- [ ] Panel s nastavením přímo přes obraz hry, se stejnými volbami jako aplikace
 - [ ] Kratší načítací obrazovka: modely a textury, které kreslíme sami, už nemusí načítat hra. Simulaci (koleje, vlaky, skripty, scénář) si hra načítá dál. Čtení všech modelů a textur jedné velké trati trvá na 4 vláknech asi 3 s, měřeno bez nahrání do karty a nejspíš z mezipaměti Windows. Hotové a mimo hru ověřené: profily kolejí a silnic (přes tisíc souborů) na víc jádrech (`prurezy=1`). Zbývá zjistit, na co hra asi 2 s jen čeká
 - [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
 - [ ] Úrovně detailu v lese pro každý strom zvlášť

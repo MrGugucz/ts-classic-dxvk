@@ -126,7 +126,7 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [x] Lampy osvítí i vzduch kolem sebe v dešti, sněhu a mlze. Ve hře to funguje, síla sedí a jas deště už nebliká. Záře ale ještě mizela podle pohledu kamery, protože ji na obloze zakryly 3D mraky, které hra kreslí až po ní. Teď se přidává až za mraky (`svetlo_nakonec`). Ve velké stanici ale měla záři jen část lamp a občas byla ostře uříznutá: chyba v našem shaderu, kvůli které paprsek po minutí jedné lampy přišel i o další. Opraveno, záře má dohled 300 m (1. 1. 2027 ověřeno ve hře)
 - [x] Lampy v kabině: světlo občas samo zhaslo, protože ho zakryla vnější skříň vlastního vozu. Opraveno (1. 1. 2027 ve hře po přepínání pohledů drží)
 - [ ] Stíny přepínačů, které jsou blízko sebe, se slévají dohromady. Opraveno a nainstalováno (`strecha_okraj=1`), čeká na vyzkoušení ve hře
-- [ ] Rozsvícená kabina bere FPS (ve stejném pohledu zhasnuto 55, rozsvíceno 44 až 45). Hra pro lampu pod stropem připravovala i stíny věcí stovky metrů daleko, i když lampa svítí jen na 4 m. To je opravené (`bodove_orez=2`) a kreslení je třetina, ale FPS to podle měření ve hře nepřidalo, brzdí grafická karta. Podezřelý je herní shader té lampy: pro každý bod kabiny čte stíny 36krát, i tam, kam lampa nesvítí. Rychlejší náhrada se stejným výpočtem (`bodove_rychle`) je napsaná, čeká na zkoušku mimo hru a ve hře
+- [ ] Rozsvícená kabina bere FPS (ve stejném pohledu zhasnuto 55, rozsvíceno 44 až 45). Hra pro lampu pod stropem připravovala i stíny věcí stovky metrů daleko, i když lampa svítí jen na 4 m. To je opravené (`bodove_orez=2`) a kreslení je třetina, ale FPS to podle měření ve hře nepřidalo, brzdí grafická karta. Brzdil herní shader té lampy: pro každý bod kabiny četl stíny 36krát, i tam, kam lampa nesvítí. Rychlejší náhrada (`bodove_rychle`) má při zkoušce mimo hru stejný obraz a lampa s ní stojí 0,5 ms místo 1,7 ms. Nainstalováno, čeká na změření ve hře
 - [x] Záře u všech světel občas na čtvrt vteřiny zesílí nebo zhasne. Hra si světla v seznamu za běhu přehazuje a my ho čteme po částech, takže některé světlo chybělo a jiné se počítalo dvakrát. Opraveno (1. 1. 2027 ověřeno ve hře)
 - [x] Páky, knoflíky a další malé věci v kabině nemají stín od lamp. Do mapy stínů se braly jen díly větší než 40 cm. Opraveno (1. 1. 2027 ověřeno ve hře)
 - [ ] Displej vysílačky v kabině svítí, ale okolí skoro neosvětlí a jeho bílé čáry přepálí bloom. Zbývá upřesnit, co na něm má být jinak
@@ -209,6 +209,16 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 - [ ] Planární odrazy: voda, velké louže a skla přesně zrcadlí i to, co není v záběru. Scéna se kvůli nim kreslí podruhé, takže jen pro vybrané plochy a s vypínačem
 - [ ] Barevné ladění obrazu (color grading): kontrast, teplota a nádech barev podle denní doby a počasí, s vypínačem a silou
 - [ ] Další efekty: expozice, odrazy, vyhlazování hran
+
+### Velká optimalizace (po dávce 5)
+
+Až bude hotová grafika a bude jasné, co kolik stojí. Stav před dávkou 5 na porovnání: kabina v noci za jasna ve 4K, zhasnuto, 55 FPS. Karta jede na 100 % a snímek jí trvá 18,4 ms: věci 6,8, stíny a světla 8,6, zbytek 3,0. Z toho naše vlastní efekty 4,3 ms.
+
+- [ ] Stíny a světla (8,6 ms): projít herní shadery jeden po druhém, změřit je a ty drahé nahradit levnějšími se stejným obrazem, jako u lampy v kabině
+- [ ] Naše efekty (4,3 ms a k tomu všechno z dávky 5): zastínění koutů (AO) 2,1, odraz lamp 1,0, displeje a střecha 0,7, světlo v prostoru 0,3, mlha 0,2
+- [ ] Věci (6,8 ms): co je zakryté nebo mimo záběr, nekreslit
+- [ ] Déšť, sníh a venkovní pohled: totéž měření a nejdražší kusy
+- [ ] Procesor: znovu změřit, co brzdí, až bude mít karta rezervu
 
 ### Nakonec
 

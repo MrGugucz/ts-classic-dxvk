@@ -183,9 +183,10 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
 - [ ] Uzavřené testování: kolem 20 lidí, každý dostane osobní kód na jeden počítač
   - [ ] *(Hotové, čeká na spuštění serveru.)* Server na vlastním počítači: kódy, jejich uvolnění a zablokování, každou novou verzi si sám stáhne a ověří její podpis
   - [ ] *(Hotové, čeká na spuštění serveru.)* Aplikace novou verzi nabídne, stáhne a vymění i sama sebe. K předchozí verzi se dá vrátit a výpadek serveru nikomu hraní nevezme
-  - [ ] Mód bez platného kódu se nezapne a hra běží jako bez něj
-  - [ ] Nahlášení chyby tlačítkem v aplikaci
-  - [ ] Návod pro testery
+  - [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Mód bez platného kódu se nezapne a hra běží jako bez něj. Kontroluje se jen při startu, za jízdy nikdy. Totéž, když hru aktualizují nebo karta neumí Vulkan, a aplikace řekne proč
+  - [ ] *(Hotové, čeká na spuštění serveru.)* Nahlášení chyby tlačítkem v aplikaci. Před odesláním jde vidět, co přesně odejde, a jméno uživatele se odstraní
+  - [ ] *(Hotové, čeká na spuštění serveru.)* Návod pro testery na stránce, ze které se aplikace stahuje
+  - [ ] Vyzkoušet na cizím počítači, nejlépe s kartou AMD
 - [ ] Po veřejném vydání kódy zmizí a aktualizace i hlášení chyb půjdou přes GitHub
 
 ### Dávka 5: grafika

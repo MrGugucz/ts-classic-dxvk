@@ -184,11 +184,14 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
   - [ ] *(Běží a první verzi si stáhl, zbývá vyzkoušet kódy.)* Server na vlastním počítači: kódy, jejich uvolnění a zablokování, každou novou verzi si sám stáhne a ověří její podpis. Žádnou stránku nemá, mluví jen s aplikací
   - [ ] *(Hotové, čeká na vyzkoušení se skutečným serverem.)* Aplikace novou verzi nabídne, stáhne a vymění i sama sebe. K předchozí verzi se dá vrátit a výpadek serveru nikomu hraní nevezme
   - [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Mód bez platného kódu se nezapne a hra běží jako bez něj. Kontroluje se jen při startu, za jízdy nikdy. Totéž, když hru aktualizují nebo karta neumí Vulkan, a aplikace řekne proč
-  - [ ] *(Hotové, čeká na vyzkoušení se skutečným serverem.)* Nahlášení chyby tlačítkem v aplikaci. Před odesláním jde vidět, co přesně odejde, a jméno uživatele se odstraní
+  - [x] Nahlášení chyby tlačítkem v aplikaci (2. 1. 2027 přišlo první hlášení od testera). Před odesláním jde vidět, co přesně odejde, a jméno uživatele se odstraní
   - [x] [Návod pro testery](docs/navod-pro-testery.md) a aplikace ke stažení tady na GitHubu. Mód vydá až server, a jen s platným kódem
-  - [ ] Vyzkoušet na cizím počítači, nejlépe s kartou AMD
+  - [x] Vyzkoušet na cizím počítači: mód se na něm nainstaloval a běží (2. 1. 2027, NVIDIA)
+  - [ ] Vyzkoušet s kartou AMD
 - [x] Aplikace 0.4.3: nová verze se nabídne ještě před zadáním kódu, kód jde zkopírovat a vložit, spojení se serverem už náhodně nepadá
+- [ ] *(Hotové, čeká na vyzkoušení u testera.)* Aplikace 0.4.4: s upravenými shadery (RW Enhancer) nefunguje počasí, mlha ani světla módu. Aplikace je pozná podle otisků, uloží a vrátí původní, po vypnutí nebo odebrání módu je dá zpátky
 - [ ] Další verze aplikace
+  - [ ] Mód sám ohlásí, když se některý efekt ve hře nechytil, i z jiného důvodu než kvůli shaderům (třeba vypnuté dynamické osvětlení v nastavení hry), a aplikace poradí, co s tím
   - [ ] Hlášení o pádu se pošle na server samo. Teď odejde, jen když na něj tester klikne. Zároveň upravit návod, který slibuje, že se nic samo neposílá
   - [ ] Dvě větve: veřejná (zatím třeba jen výkon) a soukromá, ve které se zkouší dávka 5
 - [ ] Po veřejném vydání kódy zmizí a aktualizace i hlášení chyb půjdou přes GitHub

@@ -18,7 +18,7 @@ Mód pro Train Simulator Classic, který přebírá kreslení hry. Neoficiální
 4. Aplikace najde hru sama. Klikni na **Nainstalovat**.
 5. Klikni na **Spustit hru**. Příště můžeš hru pouštět i přímo ze Steamu, jen vždycky 64bitovou.
 
-Soubory hry se nemění. Mód k nim jen přidá svoje a při odebrání je zase smaže. Nové verze pak nabídne sama aplikace, sem se pro ně vracet nemusíš.
+Soubory hry se nemění, mód k nim jen přidá svoje a při odebrání je zase smaže. Jediná výjimka jsou shadery z RW Enhanceru, viz níž, a na ty se aplikace nejdřív zeptá. Nové verze pak nabídne sama aplikace, sem se pro ně vracet nemusíš.
 
 ## Nastavení
 
@@ -35,13 +35,14 @@ Chceš vědět, jestli to dělá mód, nebo hra sama? Zavři hru, v okně klikni
 - **Povolení vypršelo.** Mód potřebuje aspoň jednou za 14 dní internet. Stačí otevřít okno RailWulkan. Uprostřed jízdy se nikdy nevypne.
 - **Hra běží bez módu.** Okno napíše proč. Nejčastěji se spustila 32bitová verze hry.
 - **Hra se aktualizovala.** Mód se na neznámé verzi sám nezapne a hra běží jako bez něj. Novou verzi módu ti okno nabídne.
+- **Nefunguje počasí, mlha ani světla.** Nejspíš máš ve hře upravené shadery, třeba z RW Enhanceru, a s těmi se mód nesnese. Aplikace od verze 0.4.4 to pozná a nabídne **Vrátit původní shadery**. Upravené si uloží, a když mód vypneš nebo odebereš, dá je zpátky. Jde to i ručně: v RW Enhanceru klikni na **Restore Original Shaders**.
 - **Nová verze zlobí.** Pod třemi tečkami jde vrátit ta předchozí.
 
 ## Co o sobě posíláš
 
 - Při otevření okna: svoje povolení, otisk počítače (číslo, ze kterého nejde poznat, čí je) a verzi módu a aplikace. Server si k tvé přezdívce pamatuje, kdy se aplikace naposledy ozvala.
 - Než zadáš kód, nebo když server neodpovídá, podívá se aplikace po nové verzi sem na GitHub. Nic o tobě přitom neposílá.
-- S hlášením chyby: tvůj popis, záznamy módu, jeho nastavení a údaje o počítači (Windows, procesor, paměť, karta a ovladač). Jméno uživatele, jméno počítače a číslo účtu Steam se předem odstraní. V okně si jde prohlédnout, co přesně odejde, a co nechceš poslat, můžeš ze složky smazat.
+- S hlášením chyby: tvůj popis, záznamy módu, jeho nastavení, údaje o počítači (Windows, procesor, paměť, karta a ovladač) a které shadery hry jsou upravené. Jméno uživatele, jméno počítače a číslo účtu Steam se předem odstraní. V okně si jde prohlédnout, co přesně odejde, a co nechceš poslat, můžeš ze složky smazat.
 - Nic jiného. Hlášení se nikdy neodešle samo. Obrázky ze hry se neposílají.
 
 ## Co se zatím ví

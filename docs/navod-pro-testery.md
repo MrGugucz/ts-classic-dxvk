@@ -14,7 +14,7 @@ Mód pro Train Simulator Classic, který přebírá kreslení hry. Neoficiální
 
 1. **[Stáhni RailWulkan.exe](https://github.com/MrGugucz/RailWulkan/releases/latest/download/RailWulkan.exe)** a spusť ho.
 2. Windows nejspíš ukážou modré okno, že program neznají. Není podepsaný placeným certifikátem. Klikni na **Další informace** a pak **Přesto spustit**.
-3. Zadej svůj kód.
+3. Zadej svůj kód, jde i vložit přes Ctrl+V.
 4. Aplikace najde hru sama. Klikni na **Nainstalovat**.
 5. Klikni na **Spustit hru**. Příště můžeš hru pouštět i přímo ze Steamu, jen vždycky 64bitovou.
 
@@ -40,6 +40,7 @@ Chceš vědět, jestli to dělá mód, nebo hra sama? Zavři hru, v okně klikni
 ## Co o sobě posíláš
 
 - Při otevření okna: svoje povolení, otisk počítače (číslo, ze kterého nejde poznat, čí je) a verzi módu a aplikace. Server si k tvé přezdívce pamatuje, kdy se aplikace naposledy ozvala.
+- Než zadáš kód, nebo když server neodpovídá, podívá se aplikace po nové verzi sem na GitHub. Nic o tobě přitom neposílá.
 - S hlášením chyby: tvůj popis, záznamy módu, jeho nastavení a údaje o počítači (Windows, procesor, paměť, karta a ovladač). Jméno uživatele, jméno počítače a číslo účtu Steam se předem odstraní. V okně si jde prohlédnout, co přesně odejde, a co nechceš poslat, můžeš ze složky smazat.
 - Nic jiného. Hlášení se nikdy neodešle samo. Obrázky ze hry se neposílají.
 

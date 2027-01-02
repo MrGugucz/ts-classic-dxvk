@@ -171,10 +171,11 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
 Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební verze. Jakmile budou hotové, začne uzavřené testování (closed beta) a souběžně s ním vývoj dávky 5.
 
 - [ ] Aplikace **RailWulkan**: instalace, odinstalace a nastavení i za běhu hry. Celá v Rustu, jedno malé okno s co nejmíň prvky. Jen pro 64bitovou hru
-  - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
-  - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
+  - [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „Podrobné nastavení“ každý dohled zvlášť, u stínů dosah a velikost každé vrstvy, zastínění, déšť a sníh
+  - [ ] Změřit, kolik FPS stojí každá ze čtyř kvalit, a podle toho je doladit
+  - [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Počasí, denní doba a sezóna přímo z aplikace, za jízdy. Před první změnou se zeptá, jestli je jízda uložená
   - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
-  - [ ] Vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, má to být jeden přepínač
+  - [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, v aplikaci je to jeden přepínač
   - [ ] *(Hotová, čeká na vyzkoušení ve skutečné hře.)* Instalace sama najde hru, uloží, co v ní bylo předtím, a obě knihovny vymění vždy společně. Zapíše všechny volby, protože bez nich je většina zrychlení vypnutá
   - [ ] *(Hotová, čeká na vyzkoušení ve skutečné hře.)* Odinstalace po sobě uklidí všechno včetně záznamů a vrátí hru do původního stavu
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
@@ -186,7 +187,7 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
 
 - [ ] Koleje a náspy dál než 2 km. Hra je staví jen v načtených čtvercích trati, takže je v dálce musíme kreslit sami ze souborů trati, stejně jako už stromy a stavby. Dosah až 6 km
 - [ ] Husté lesy až do 6 km: v okolí 11 × 11 km může být i 10 milionů stromů, takže vzdálené části bude potřeba kreslit řidší
-- [ ] Dosah v dálce zvlášť pro stromy, stavby a lesy, teď mají jeden společný. V aplikaci budou čtyři posuvníky do 6 km, na Ultra všechny naplno
+- [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Dosah v dálce zvlášť pro stromy, stavby a lesy. V aplikaci jsou čtyři posuvníky do 6 km, na Ultra všechny naplno. Koleje zatím končí na 2 km
 - [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem. Sněhová mlha za vlakem (`snih_mlha`) už se počítá ve stejném prostoru a má se s ní spojit do jedné. V noci je teď mlha moc světlá, má být tmavá a svítit jen kolem lamp a reflektorů
 - [ ] Mlha podle krajiny: drží se v údolích, nad řekou a v zářezech, kopce z ní vyčnívají. Počítá se z výšek terénu, které už čteme kvůli lesům v dálce (bod po 8 m)
   - [ ] tekoucí mlha: vítr a sklon svahu ji ženou, přelévá se přes hřebeny a stéká do údolí. Zjednodušený výpočet shora jako u mělké vody, žádná plná simulace proudění

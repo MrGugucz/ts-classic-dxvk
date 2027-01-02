@@ -41,8 +41,9 @@ Vypnuto zapíše všude 0. Dohledy níž pak neplatí a hra kreslí sama.
 | `dohled_budov` | 0–3000 m | 0 | 1500 | Stavby s poloměrem aspoň 5 m. 0 = jako hra. |
 | `dohled_lesu` | 0–3000 m | 0 | 1500 | Generované lesy. 0 = jako hra. |
 | `strop_lesu` | 0–4000 m | 0 | 1900 | Nejzazší vzdálenost stromů v lesích, které kreslí hra. S `dlazdice=1` držet pod 2048, jinak pod 1024. |
-| `dohled_trati` | 0–4000 m | 0 | 2000 | Koleje, náspy a další kusy trati. Dál než 2 km je hra nestaví. 0 = jako hra (375 až 1 250 m). |
+| `dohled_trati` | 0–6000 m | 0 | 2000 | Koleje, náspy a další kusy trati. Dál než 2 km je hra nestaví, takže víc zatím nic nepřidá. 0 = jako hra (375 až 1 250 m). |
 | `krajina_dohled` | 0–20000 m | 6000 | 6000 | Stromy, stavby a lesy za hranicí načtené trati. |
+| `krajina_dohled_stromu`, `krajina_dohled_budov`, `krajina_dohled_lesu` | 0–20000 m | jako `krajina_dohled` | – | Totéž zvlášť pro stromy a keře, pro stavby a pro generované lesy. |
 | `krajina_stromu` | 0–8000000 | 3000000 | 3000000 | Nejvíc stromů v paměti grafiky, milion zabere 64 MB. Když nestačí, chybí ty nejvzdálenější. |
 | `dlazdice` | 0 / 1 | 0 | 1 | 1 = trať se načítá na 2 km místo 1 km a bere víc paměti. Nutné pro dohledy nad 1 000 m. **Platí až po novém startu hry.** |
 

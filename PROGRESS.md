@@ -187,6 +187,9 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
   - [ ] *(Hotové, čeká na vyzkoušení se skutečným serverem.)* Nahlášení chyby tlačítkem v aplikaci. Před odesláním jde vidět, co přesně odejde, a jméno uživatele se odstraní
   - [x] [Návod pro testery](docs/navod-pro-testery.md) a aplikace ke stažení tady na GitHubu. Mód vydá až server, a jen s platným kódem
   - [ ] Vyzkoušet na cizím počítači, nejlépe s kartou AMD
+- [ ] Další verze aplikace
+  - [ ] Hlášení o pádu se pošle na server samo. Teď odejde, jen když na něj tester klikne. Zároveň upravit návod, který slibuje, že se nic samo neposílá
+  - [ ] Dvě větve: veřejná (zatím třeba jen výkon) a soukromá, ve které se zkouší dávka 5
 - [ ] Po veřejném vydání kódy zmizí a aktualizace i hlášení chyb půjdou přes GitHub
 
 ### Dávka 5: grafika

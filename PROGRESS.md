@@ -6,7 +6,7 @@ Stav k 2. 1. 2027.
 
 ## Právě teď: vlastní DXVK
 
-Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Pořadí: nejdřív kreslení všech objektů, vzhled až potom.
+Cíl: hra dělá simulaci, kreslení postupně přebírá celé naše DXVK. Pořadí: kreslení všech objektů (hotové), technický základ efektů (dávka 4, dokončuje se), aplikace s instalací pro uzavřené testování, souběžně s testováním grafika (dávka 5), velká optimalizace a vydání v1.
 
 ### Důležité, na řadě jako první
 
@@ -166,6 +166,21 @@ Pořadí: 1. společný základ, vlastní mlha a barvy země v dálce, 2. zbytek
   - [x] víření a sněhová mlha za vlakem začínají až kolem 40 km/h, volba `vir_od` (31. 12. ověřeno ve hře)
 - [ ] Každý efekt s vlastním vypínačem a měřením, kolik stojí. Ceny efektů jsou na jednom řádku v záznamu. Za jasna venku a v noci v kabině ověřeno, zbývá déšť
 
+### Aplikace a uzavřené testování (před dávkou 5)
+
+Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební verze. Jakmile budou hotové, začne uzavřené testování (closed beta) a souběžně s ním vývoj dávky 5.
+
+- [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
+  - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
+  - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
+  - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
+  - [ ] Vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, má to být jeden přepínač
+  - [ ] Instalace sama najde hru, uloží, co v ní bylo předtím, a obě knihovny vymění vždy společně. Zapíše všechny volby, protože bez nich je většina zrychlení vypnutá
+  - [ ] Odinstalace po sobě uklidí všechno včetně záznamů a vrátí hru do původního stavu
+- [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
+- [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
+- [ ] Uzavřené testování: komu se verze dá, jak se dostanou k nové a jak budou hlásit chyby. Ještě se domluví
+
 ### Dávka 5: grafika
 
 - [ ] Vzhled vlastní mlhy, mlha osvětlená lampami a sluncem. Sněhová mlha za vlakem (`snih_mlha`) už se počítá ve stejném prostoru a má se s ní spojit do jedné. V noci je teď mlha moc světlá, má být tmavá a svítit jen kolem lamp a reflektorů
@@ -218,15 +233,11 @@ Až bude hotová grafika a bude jasné, co kolik stojí. Stav před dávkou 5 na
 - [ ] Vzdálené vrstvy našich stínů se překreslují po 8, 16 a 32 snímcích, blízké a pohyblivé věci každý snímek (`mezipamet=1`). Mimo hru ušetří asi 1 ms na snímek, ve hře zatím jen 0,23 ms, protože se obnovují zbytečně často. Po opravě se obnovují skoro tak zřídka, jak mají, ale od té doby, co stíny běží na jiném jádru, to snímek nezkracuje (13,4 ms zapnuté, 12,7 ms vypnuté, kolísání asi 1 ms). Změřit znovu a případně vypnout
 - [ ] Víc jader pro procházení scenérie
 
-### Nakonec: vydání v1
+### Vydání v1 (po velké optimalizaci)
 
-- [ ] Aplikace: instalace, odinstalace a nastavení i za běhu hry
-  - [ ] Jedno exe na nastavení, ve kterém se vyzná začátečník i pokročilý: nahoře předvolby nízké až ultra, pod „pokročilé“ každý dohled zvlášť a u stínů dosah a rozlišení každé vrstvy zvlášť (vrstvy až budou stíny nezávislé na nastavení hry)
-  - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
-  - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
-  - [ ] Vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, má to být jeden přepínač
-- [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
-- [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
+- [ ] Opravit, co najde uzavřené testování
+- [ ] Doplnit do aplikace volby z dávky 5
+- [ ] Veřejné vydání
 
 ### Dávka 6: po vydání v1
 
@@ -260,6 +271,6 @@ Až bude hotová grafika a bude jasné, co kolik stojí. Stav před dávkou 5 na
 - [x] ~~Levnější herní stíny~~ Nahradily je vlastní stíny v DXVK
 - [x] Cukání při načítání, rušení kolizí: 2 000 zrušení 64,6 → 0,08 ms (mimo hru), ve hře ze záseků zmizely
 - [x] ~~Zbylé krátké záseky při rychlém letu nad tratí~~ Řeší bod „Zbylé cukání při letu“ nahoře
-- [x] ~~Ověřit na jiné verzi hry a jiném počítači~~ Je v části „Nakonec“
+- [x] ~~Ověřit na jiné verzi hry a jiném počítači~~ Je v části „Aplikace a uzavřené testování“
 
 FPS jsou z různých míst a nastavení, takže se nedají sčítat ani porovnávat mezi řádky.

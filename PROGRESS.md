@@ -181,11 +181,11 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [ ] Uzavřené testování: kolem 20 lidí, každý dostane osobní kód na jeden počítač
-  - [ ] *(Hotové, čeká na spuštění serveru.)* Server na vlastním počítači: kódy, jejich uvolnění a zablokování, každou novou verzi si sám stáhne a ověří její podpis
-  - [ ] *(Hotové, čeká na spuštění serveru.)* Aplikace novou verzi nabídne, stáhne a vymění i sama sebe. K předchozí verzi se dá vrátit a výpadek serveru nikomu hraní nevezme
+  - [ ] *(Běží, zbývá první stažená verze.)* Server na vlastním počítači: kódy, jejich uvolnění a zablokování, každou novou verzi si sám stáhne a ověří její podpis. Žádnou stránku nemá, mluví jen s aplikací
+  - [ ] *(Hotové, čeká na vyzkoušení se skutečným serverem.)* Aplikace novou verzi nabídne, stáhne a vymění i sama sebe. K předchozí verzi se dá vrátit a výpadek serveru nikomu hraní nevezme
   - [ ] *(Hotové, čeká na vyzkoušení ve skutečné hře.)* Mód bez platného kódu se nezapne a hra běží jako bez něj. Kontroluje se jen při startu, za jízdy nikdy. Totéž, když hru aktualizují nebo karta neumí Vulkan, a aplikace řekne proč
-  - [ ] *(Hotové, čeká na spuštění serveru.)* Nahlášení chyby tlačítkem v aplikaci. Před odesláním jde vidět, co přesně odejde, a jméno uživatele se odstraní
-  - [ ] *(Hotové, čeká na spuštění serveru.)* Návod pro testery na stránce, ze které se aplikace stahuje
+  - [ ] *(Hotové, čeká na vyzkoušení se skutečným serverem.)* Nahlášení chyby tlačítkem v aplikaci. Před odesláním jde vidět, co přesně odejde, a jméno uživatele se odstraní
+  - [x] [Návod pro testery](docs/navod-pro-testery.md) a aplikace ke stažení tady na GitHubu. Mód vydá až server, a jen s platným kódem
   - [ ] Vyzkoušet na cizím počítači, nejlépe s kartou AMD
 - [ ] Po veřejném vydání kódy zmizí a aktualizace i hlášení chyb půjdou přes GitHub
 

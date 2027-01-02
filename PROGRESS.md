@@ -175,8 +175,8 @@ Aplikace i instalace mají být rovnou v podobě pro vydání, ne zkušební ver
   - [ ] Počasí, denní doba a sezóna přímo z aplikace. Počasí, sezónu i denní dobu už jde měnit povelem v souboru ([popis voleb](docs/volby.md))
   - [ ] Síla světel v noci jako volba, teď jsou o něco silnější, než by měla být
   - [ ] Vlastní lesy fungují jen spolu s převzetím kreslení a krajinou do dálky, má to být jeden přepínač
-  - [ ] Instalace sama najde hru, uloží, co v ní bylo předtím, a obě knihovny vymění vždy společně. Zapíše všechny volby, protože bez nich je většina zrychlení vypnutá
-  - [ ] Odinstalace po sobě uklidí všechno včetně záznamů a vrátí hru do původního stavu
+  - [ ] *(Hotová, čeká na vyzkoušení ve skutečné hře.)* Instalace sama najde hru, uloží, co v ní bylo předtím, a obě knihovny vymění vždy společně. Zapíše všechny volby, protože bez nich je většina zrychlení vypnutá
+  - [ ] *(Hotová, čeká na vyzkoušení ve skutečné hře.)* Odinstalace po sobě uklidí všechno včetně záznamů a vrátí hru do původního stavu
 - [ ] Balíček a zkouška na jiném počítači, pokud to půjde i na jiné verzi hry
 - [ ] Zkontrolovat zrychlení materiálů ve dne, v dešti, v mlze a na dalších tratích
 - [ ] Uzavřené testování: kolem 20 lidí, každý dostane osobní kód na jeden počítač. Nové verze si aplikace stáhne sama a chybu půjde nahlásit tlačítkem
